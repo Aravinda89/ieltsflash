@@ -1,0 +1,382 @@
+[
+  {
+    "id": "tech-001",
+    "front": "technological advances",
+    "back": "new developments in technology",
+    "examples": [
+      "{{Technological advances}} have transformed the way people communicate.",
+      "Recent {{technological advances}} have made solar panels much cheaper."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-002",
+    "front": "be heavily reliant on",
+    "back": "to depend a lot on something",
+    "examples": [
+      "Modern businesses {{are heavily reliant on}} digital systems.",
+      "Many older people {{are heavily reliant on}} their families for help with technology."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-003",
+    "front": "the digital divide",
+    "back": "the gap between people who have access to modern technology and those who do not",
+    "examples": [
+      "{{The digital divide}} prevents many rural families from using online services.",
+      "Free public Wi-Fi could help to narrow {{the digital divide}}."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-004",
+    "front": "cutting-edge technology",
+    "back": "the newest and most advanced technology",
+    "examples": [
+      "The hospital uses {{cutting-edge technology}} to diagnose cancer earlier.",
+      "Farmers are using {{cutting-edge technology}} such as drones to monitor their crops."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-005",
+    "front": "automate routine tasks",
+    "back": "to make machines do repetitive work instead of people",
+    "examples": [
+      "Companies increasingly {{automate routine tasks}} in order to cut costs.",
+      "Software can {{automate routine tasks}} like data entry, freeing staff for more creative work."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-006",
+    "front": "replace human workers",
+    "back": "to do jobs that people used to do",
+    "examples": [
+      "Many fear that robots will eventually {{replace human workers}} in factories.",
+      "Self-checkout machines have begun to {{replace human workers}} in supermarkets."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-007",
+    "front": "an invasion of privacy",
+    "back": "an action that takes away someone's right to keep their life private",
+    "examples": [
+      "Some people regard constant online tracking as {{an invasion of privacy}}.",
+      "Many employees see workplace monitoring software as {{an invasion of privacy}}."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-008",
+    "front": "collect personal data",
+    "back": "to gather private information about people",
+    "examples": [
+      "Tech companies {{collect personal data}} in order to target advertisements.",
+      "Smart speakers may {{collect personal data}} without users fully realising it."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-009",
+    "front": "be vulnerable to cyberattacks",
+    "back": "to be easy to attack through computer systems",
+    "examples": [
+      "Hospitals and banks {{are vulnerable to cyberattacks}}.",
+      "Power grids that are connected to the internet may {{be vulnerable to cyberattacks}}."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-010",
+    "front": "screen time",
+    "back": "the amount of time spent looking at phones, computers or TVs",
+    "examples": [
+      "Doctors recommend limiting children's {{screen time}} to two hours a day.",
+      "Too much {{screen time}} before bed can disturb sleep."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-011",
+    "front": "become addicted to",
+    "back": "to become unable to stop doing or using something",
+    "examples": [
+      "Many teenagers {{become addicted to}} social media.",
+      "Some children {{become addicted to}} online games at a very young age."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-012",
+    "front": "social media platforms",
+    "back": "websites and apps where people share content and communicate",
+    "examples": [
+      "{{Social media platforms}} have changed the way news spreads.",
+      "Politicians increasingly use {{social media platforms}} to communicate directly with voters."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-013",
+    "front": "spread misinformation",
+    "back": "to share false information, often without knowing it is false",
+    "examples": [
+      "Fake accounts are used to {{spread misinformation}} during elections.",
+      "During the pandemic, some websites continued to {{spread misinformation}} about vaccines."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-014",
+    "front": "face-to-face interaction",
+    "back": "communication with people in person",
+    "examples": [
+      "Online communication can never fully replace {{face-to-face interaction}}.",
+      "Remote workers sometimes miss the {{face-to-face interaction}} of the office."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-015",
+    "front": "the widespread use of",
+    "back": "when something is used by very many people",
+    "examples": [
+      "{{The widespread use of}} smartphones has changed daily life.",
+      "{{The widespread use of}} bank cards has made cash far less common."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-016",
+    "front": "become obsolete",
+    "back": "to be no longer used because something newer exists",
+    "examples": [
+      "Many traditional jobs may {{become obsolete}} within a generation.",
+      "Fax machines {{became obsolete}} with the arrival of email."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-017",
+    "front": "be at the forefront of",
+    "back": "to be in the leading position in an area",
+    "examples": [
+      "South Korea {{is at the forefront of}} robotics research.",
+      "Universities should {{be at the forefront of}} research into artificial intelligence."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-018",
+    "front": "user-friendly",
+    "back": "easy to use",
+    "examples": [
+      "Banking apps have become far more {{user-friendly}} in recent years.",
+      "Government websites should be {{user-friendly}} for elderly citizens."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-019",
+    "front": "a double-edged sword",
+    "back": "something with both advantages and disadvantages",
+    "examples": [
+      "The internet is {{a double-edged sword}} for young people.",
+      "Working from home can be {{a double-edged sword}}: it saves time but can be isolating."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-020",
+    "front": "harness the power of",
+    "back": "to control and use something for a good purpose",
+    "examples": [
+      "Doctors are learning to {{harness the power of}} AI to detect disease.",
+      "Countries with strong winds can {{harness the power of}} nature to produce clean energy."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-021",
+    "front": "computer literacy",
+    "back": "the ability to use computers well",
+    "examples": [
+      "Basic {{computer literacy}} is now essential for almost every job.",
+      "Many older workers take courses to improve their {{computer literacy}}."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-022",
+    "front": "be bombarded with",
+    "back": "to receive far too much of something, such as information or adverts",
+    "examples": [
+      "Internet users {{are bombarded with}} advertisements every day.",
+      "Children {{are bombarded with}} advertisements for unhealthy snacks."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-023",
+    "front": "information overload",
+    "back": "having too much information to understand or use",
+    "examples": [
+      "{{Information overload}} makes it difficult to concentrate.",
+      "Constant notifications contribute to a feeling of {{information overload}}."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-024",
+    "front": "an over-reliance on",
+    "back": "depending on something too much",
+    "examples": [
+      "{{An over-reliance on}} calculators may weaken pupils' mental arithmetic.",
+      "{{An over-reliance on}} GPS may weaken people's sense of direction."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-025",
+    "front": "raise ethical concerns",
+    "back": "to cause worries about what is morally right",
+    "examples": [
+      "Genetic engineering {{raises serious ethical concerns}}.",
+      "The use of facial recognition by the police {{raises ethical concerns}} about privacy."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-026",
+    "front": "revolutionise the way",
+    "back": "to completely change how something is done",
+    "examples": [
+      "Electric vehicles could {{revolutionise the way}} we travel.",
+      "Online banking has {{revolutionised the way}} people manage their money."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-027",
+    "front": "online anonymity",
+    "back": "not showing your real identity on the internet",
+    "examples": [
+      "{{Online anonymity}} encourages some people to behave aggressively.",
+      "Some argue that {{online anonymity}} protects whistle-blowers and political activists."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-028",
+    "front": "the tech giants",
+    "back": "the biggest and most powerful technology companies",
+    "examples": [
+      "Governments are struggling to regulate {{the tech giants}}.",
+      "{{The tech giants}} have been accused of avoiding taxes in many countries."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-029",
+    "front": "be exposed to",
+    "back": "to come into contact with something, often something harmful",
+    "examples": [
+      "Children may {{be exposed to}} violent content online.",
+      "Workers in some factories {{are exposed to}} dangerous chemicals."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-030",
+    "front": "the growth of e-commerce",
+    "back": "the increase in buying and selling goods online",
+    "examples": [
+      "{{The growth of e-commerce}} has forced many small shops to close.",
+      "{{The growth of e-commerce}} has created thousands of jobs in delivery and warehousing."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-031",
+    "front": "an integral part of",
+    "back": "an essential part of something",
+    "examples": [
+      "Smartphones have become {{an integral part of}} everyday life.",
+      "Teamwork is {{an integral part of}} most modern jobs."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-032",
+    "front": "pave the way for",
+    "back": "to make it possible for something to happen later",
+    "examples": [
+      "Early space research {{paved the way for}} satellite navigation.",
+      "The success of the first electric cars {{paved the way for}} cheaper models."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-033",
+    "front": "a data breach",
+    "back": "when private information is stolen or accidentally made public",
+    "examples": [
+      "{{A data breach}} at the company exposed millions of customers' passwords.",
+      "The hospital was fined after {{a data breach}} exposed patients' medical records."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-034",
+    "front": "the advent of",
+    "back": "the arrival or beginning of something important",
+    "examples": [
+      "{{The advent of}} the internet changed the publishing industry for ever.",
+      "{{The advent of}} smartphones has transformed the way we take photographs."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-035",
+    "front": "access to high-speed internet",
+    "back": "being able to use fast internet",
+    "examples": [
+      "Rural areas often lack {{access to high-speed internet}}.",
+      "Students without {{access to high-speed internet}} were at a disadvantage during online learning."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-036",
+    "front": "outweigh the drawbacks",
+    "back": "to be more important than the disadvantages",
+    "examples": [
+      "In my view, the benefits of technology {{outweigh the drawbacks}}.",
+      "For most companies, the advantages of remote working {{outweigh the drawbacks}}."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-037",
+    "front": "labour-saving devices",
+    "back": "machines that make housework or other work easier",
+    "examples": [
+      "{{Labour-saving devices}} such as washing machines have given people more free time.",
+      "Dishwashers and other {{labour-saving devices}} have reduced the time spent on housework."
+    ],
+    "topic": "technology"
+  },
+  {
+    "id": "tech-038",
+    "front": "in the digital age",
+    "back": "in the present time, when computers and the internet are central to life",
+    "examples": [
+      "{{In the digital age}}, privacy is harder to protect than ever.",
+      "{{In the digital age}}, many children learn to use tablets before they can read."
+    ],
+    "topic": "technology"
+  }
+]

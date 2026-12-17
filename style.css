@@ -108,8 +108,21 @@ h2 { margin: 28px 0 10px; color: var(--muted); font-size: .8rem; letter-spacing:
 }
 .choice { flex: 1 1 auto; }
 .choice:has(input:checked), .topic:has(input:checked) { border-color: var(--accent); }
-.topics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.topic small { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.deck {
+  padding: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.deck + .deck { margin-top: 12px; }
+.deck-head { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; font-weight: 600; cursor: pointer; }
+.deck-head small, .topic small { margin-left: auto; color: var(--muted); font-size: .8rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.deck .topic { background: var(--bg); }
+.topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.topic span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 440px) {
+  .deck { padding: 10px 6px; }
+  .deck .topics { gap: 6px; }
+  .deck .topic { gap: 6px; padding: 8px 6px; font-size: .9rem; }
+}
 .hard-list { margin: 0; padding-left: 22px; }
 .hard-list li { margin-bottom: 4px; }
 .hard-list small { color: var(--muted); }
@@ -135,6 +148,7 @@ mark { padding: 0 3px; border-radius: 4px; background: var(--mark); color: inher
 .back { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
 .back p { margin: 0 0 10px; }
 .meaning { font-size: 1.15rem; }
+.back .example { margin: 0 0 10px; padding-left: 12px; border-left: 3px solid var(--border); font-size: 1.05rem; }
 .check-right { color: var(--good); font-weight: 600; }
 .check-wrong { color: var(--again); font-weight: 600; }
 

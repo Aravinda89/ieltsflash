@@ -1,10 +1,16 @@
 [
-  "environment",
-  "education",
-  "technology",
-  "health",
-  "work",
-  "cities",
-  "crime",
-  "government"
+  {
+    "id": "topic-collocations",
+    "name": "IELTS Topic Collocations",
+    "topics": [
+      "environment",
+      "education",
+      "technology",
+      "health",
+      "work",
+      "cities",
+      "crime",
+      "government"
+    ]
+  }
 ]

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "gov-001",
+    "front": "allocate funds to",
+    "back": "to officially decide to give money for a particular purpose",
+    "examples": [
+      "The government has {{allocated funds to}} repairing schools damaged by floods.",
+      "Local councils should {{allocate funds to}} youth services in poorer areas."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-002",
+    "front": "public spending",
+    "back": "the money spent by the government",
+    "examples": [
+      "Cuts in {{public spending}} have hit libraries and youth centres.",
+      "Increased {{public spending}} on roads and railways can create jobs."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-003",
+    "front": "taxpayers' money",
+    "back": "the money the government collects from taxes",
+    "examples": [
+      "{{Taxpayers' money}} should not be wasted on prestige projects.",
+      "Many people believe that {{taxpayers' money}} should be spent on hospitals rather than on weapons."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-004",
+    "front": "implement a policy",
+    "back": "to put a plan into action",
+    "examples": [
+      "Governments often find it harder to {{implement a policy}} than to announce it.",
+      "It takes time and money to {{implement a policy}} across a whole country."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-005",
+    "front": "raise taxes",
+    "back": "to increase taxes",
+    "examples": [
+      "Funding better healthcare may require the government to {{raise taxes}}.",
+      "Politicians rarely promise to {{raise taxes}} before an election."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-006",
+    "front": "the welfare state",
+    "back": "a system in which the government supports people in need",
+    "examples": [
+      "{{The welfare state}} protects citizens from extreme poverty.",
+      "An ageing population is putting pressure on {{the welfare state}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-007",
+    "front": "welfare benefits",
+    "back": "money from the government for people who are unemployed, ill or poor",
+    "examples": [
+      "Some people claim that generous {{welfare benefits}} discourage work.",
+      "Unemployed people may be entitled to {{welfare benefits}} while they look for work."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-008",
+    "front": "income inequality",
+    "back": "the unequal sharing of income between rich and poor",
+    "examples": [
+      "{{Income inequality}} has widened in most developed countries.",
+      "Progressive taxation is one way to reduce {{income inequality}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-009",
+    "front": "live below the poverty line",
+    "back": "to have less money than is needed for basic needs",
+    "examples": [
+      "Millions of children {{live below the poverty line}}.",
+      "Many families who {{live below the poverty line}} cannot afford healthy food."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-010",
+    "front": "government intervention",
+    "back": "when the government acts to change a situation",
+    "examples": [
+      "Some economists believe {{government intervention}} in the housing market is necessary.",
+      "Some people believe that {{government intervention}} in the economy should be kept to a minimum."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-011",
+    "front": "state-funded",
+    "back": "paid for by the government",
+    "examples": [
+      "{{State-funded}} childcare would allow more parents to work.",
+      "Should university education be {{state-funded}} or paid for by students?"
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-012",
+    "front": "the public sector",
+    "back": "services and organisations owned and run by the government",
+    "examples": [
+      "Nurses and teachers make up a large part of {{the public sector}}.",
+      "Jobs in {{the public sector}} usually offer good pensions."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-013",
+    "front": "pass a law",
+    "back": "to officially approve a new law",
+    "examples": [
+      "Parliament {{passed a law}} banning smoking in public places.",
+      "The government plans to {{pass a law}} that protects workers' personal data."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-014",
+    "front": "enforce regulations",
+    "back": "to make sure that official rules are obeyed",
+    "examples": [
+      "Authorities must have the resources to {{enforce regulations}} effectively.",
+      "Environmental agencies need more staff to {{enforce regulations}} on factories."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-015",
+    "front": "civil liberties",
+    "back": "basic rights such as freedom of speech and privacy",
+    "examples": [
+      "Mass surveillance could threaten {{civil liberties}}.",
+      "Some anti-terrorism laws have been criticised for restricting {{civil liberties}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-016",
+    "front": "freedom of speech",
+    "back": "the right to say what you think",
+    "examples": [
+      "{{Freedom of speech}} is a fundamental right in a democracy.",
+      "Social media companies must balance {{freedom of speech}} with the need to remove harmful content."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-017",
+    "front": "in a democratic society",
+    "back": "in a country where people choose their government by voting",
+    "examples": [
+      "{{In a democratic society}}, citizens are free to criticise their leaders.",
+      "{{In a democratic society}}, every adult citizen should have the right to vote."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-018",
+    "front": "exercise one's right to vote",
+    "back": "to use your right to vote in an election",
+    "examples": [
+      "Fewer young people {{exercise their right to vote}} than in the past.",
+      "Online voting could encourage more people to {{exercise their right to vote}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-019",
+    "front": "voter turnout",
+    "back": "the percentage of people who vote in an election",
+    "examples": [
+      "{{Voter turnout}} was the lowest in fifty years.",
+      "In Australia, {{voter turnout}} is high because voting is compulsory."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-020",
+    "front": "political apathy",
+    "back": "a lack of interest in politics",
+    "examples": [
+      "{{Political apathy}} among young people is a growing concern.",
+      "Some blame {{political apathy}} on the feeling that politicians never keep their promises."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-021",
+    "front": "root out corruption",
+    "back": "to find and remove corruption completely",
+    "examples": [
+      "The new president promised to {{root out corruption}}.",
+      "Independent courts are essential to {{root out corruption}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-022",
+    "front": "a lack of transparency",
+    "back": "when people cannot see how decisions are made",
+    "examples": [
+      "{{A lack of transparency}} in government reduces public trust.",
+      "Critics complained about {{a lack of transparency}} in how the contracts were awarded."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-023",
+    "front": "erode public trust in",
+    "back": "to gradually weaken people's trust in someone or something",
+    "examples": [
+      "Repeated scandals {{erode public trust in}} politicians.",
+      "Broken election promises {{erode public trust in}} democracy."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-024",
+    "front": "a budget deficit",
+    "back": "when a government spends more money than it receives",
+    "examples": [
+      "Cutting public services is one way to reduce {{a budget deficit}}.",
+      "Years of high spending have left the country with {{a budget deficit}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-025",
+    "front": "subsidise public transport",
+    "back": "to pay part of the cost of public transport so that it is cheaper",
+    "examples": [
+      "Governments should {{subsidise public transport}} to make it affordable for everyone.",
+      "If governments {{subsidise public transport}}, fewer people will need to drive."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-026",
+    "front": "provide financial incentives",
+    "back": "to offer money to encourage people to do something",
+    "examples": [
+      "The state could {{provide financial incentives}} for companies to hire older workers.",
+      "Governments can {{provide financial incentives}} for people to install solar panels."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-027",
+    "front": "the electorate",
+    "back": "all the people who are allowed to vote",
+    "examples": [
+      "Politicians must listen to the concerns of {{the electorate}}.",
+      "The new tax proved unpopular with {{the electorate}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-028",
+    "front": "the cornerstone of",
+    "back": "the most important part, on which something is based",
+    "examples": [
+      "Free education is {{the cornerstone of}} a fair society.",
+      "Trust is {{the cornerstone of}} any healthy relationship between a government and its citizens."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-029",
+    "front": "a top priority",
+    "back": "the most important thing to deal with",
+    "examples": [
+      "Reducing child poverty must be {{a top priority}} for any government.",
+      "For many voters, healthcare is {{a top priority}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-030",
+    "front": "address the issue of",
+    "back": "to start dealing with a problem",
+    "examples": [
+      "Politicians have failed to {{address the issue of}} rising rents.",
+      "The new law aims to {{address the issue of}} online bullying."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-031",
+    "front": "the nanny state",
+    "back": "a government that interferes too much in people's personal lives",
+    "examples": [
+      "Critics see a sugar tax as an example of {{the nanny state}}.",
+      "Opponents of {{the nanny state}} believe adults should make their own decisions about their health."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-032",
+    "front": "infringe on individual freedom",
+    "back": "to limit people's personal freedom unfairly",
+    "examples": [
+      "Compulsory ID cards may {{infringe on individual freedom}}.",
+      "Some argue that compulsory vaccination would {{infringe on individual freedom}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-033",
+    "front": "in the public interest",
+    "back": "good for society as a whole",
+    "examples": [
+      "Some secret information should be released {{in the public interest}}.",
+      "Journalists may publish private information if it is {{in the public interest}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-034",
+    "front": "social cohesion",
+    "back": "when people in a society get along and feel united",
+    "examples": [
+      "Large income gaps can damage {{social cohesion}}.",
+      "Shared public spaces such as parks and libraries can strengthen {{social cohesion}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-035",
+    "front": "marginalised groups",
+    "back": "groups of people who are treated as unimportant and left out of society",
+    "examples": [
+      "Policies should protect {{marginalised groups}} such as refugees.",
+      "Free legal advice can help {{marginalised groups}} defend their rights."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-036",
+    "front": "it is the government's responsibility to",
+    "back": "the government has the duty to",
+    "examples": [
+      "{{It is the government's responsibility to}} ensure that every child is safe.",
+      "Many people believe that {{it is the government's responsibility to}} provide free healthcare."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-037",
+    "front": "a highly controversial issue",
+    "back": "a topic that people strongly disagree about",
+    "examples": [
+      "Immigration remains {{a highly controversial issue}} in many countries.",
+      "Genetic modification of food is {{a highly controversial issue}}."
+    ],
+    "topic": "government"
+  },
+  {
+    "id": "gov-038",
+    "front": "long-term planning",
+    "back": "planning for the distant future",
+    "examples": [
+      "Governments often neglect {{long-term planning}} in favour of quick wins before elections.",
+      "Climate change requires {{long-term planning}} that goes beyond a single election cycle."
+    ],
+    "topic": "government"
+  }
+]

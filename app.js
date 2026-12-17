@@ -4,7 +4,8 @@
   IELTS Flash: a small spaced-repetition flashcard app.
   Plain JavaScript, no build step, no libraries.
 
-  - Cards come from vocab/decks.json (the list of topics) and vocab/<topic>.json.
+  - vocab/decks.json lists the decks. Each deck has an id, a name and a list of
+    topics; the cards for a topic are in vocab/<deck id>/<topic>.json.
   - Progress is saved in this browser after every answer, and synced to
     data/progress.json in your GitHub repository (see Settings in the app).
 */
@@ -23,10 +24,10 @@ const STORE = {
 
 const state = {
   screen: "home",
-  decks: [],            // [{ name: "environment", cards: [ {id, front, back, example, topic} ] }]
-  cardsById: {},
+  decks: [],            // [{ id, name, topics: [{ key: "deck-id/topic", name, cards: [...] }] }]
+  cardsById: {},        // card: { id, front, back, examples: [two sentences], topic }
   progress: null,       // { version, cards: { [id]: record }, days: { "YYYY-MM-DD": answers } }
-  settings: null,       // { mode: "cloze" | "meaning" | "mixed", newLimit, topics: [names] | null }
+  settings: null,       // { mode: "cloze" | "meaning" | "mixed", newLimit, offTopics: [unticked topic keys] }
   session: null,
   answersSinceSync: 0,
   lastSyncAt: 0,
@@ -143,10 +144,15 @@ function formatInterval(days) {
 // Choosing cards
 // =====================================================================
 
+function allTopics() {
+  return state.decks.flatMap((deck) => deck.topics);
+}
+
+// The keys ("deck-id/topic") of the topics ticked on the home screen.
+// Settings remember the unticked ones, so a deck you add later starts ticked.
 function selectedTopics() {
-  const all = state.decks.map((d) => d.name);
-  const chosen = state.settings.topics;
-  return Array.isArray(chosen) ? all.filter((name) => chosen.includes(name)) : all;
+  const off = state.settings.offTopics;
+  return allTopics().map((t) => t.key).filter((key) => !off.includes(key));
 }
 
 function newCardsStartedToday() {
@@ -160,13 +166,13 @@ function newCardsLeftToday() {
 
 function buildQueue() {
   const today = todayStr();
-  const topics = selectedTopics();
-  const decks = state.decks.filter((d) => topics.includes(d.name));
+  const chosen = selectedTopics();
+  const topics = allTopics().filter((t) => chosen.includes(t.key));
 
   // Reviews: every seen card that is due today or earlier, in random order.
   const reviews = [];
-  for (const deck of decks) {
-    for (const card of deck.cards) {
+  for (const topic of topics) {
+    for (const card of topic.cards) {
       const rec = state.progress.cards[card.id];
       if (rec && rec.due <= today) reviews.push(card.id);
     }
@@ -174,7 +180,7 @@ function buildQueue() {
   shuffle(reviews);
 
   // New cards: in file order, taking one from each topic in turn.
-  const pools = decks.map((d) => d.cards.filter((c) => !state.progress.cards[c.id]));
+  const pools = topics.map((t) => t.cards.filter((c) => !state.progress.cards[c.id]));
   const fresh = [];
   const limit = newCardsLeftToday();
   while (fresh.length < limit && pools.some((p) => p.length)) {
@@ -211,6 +217,17 @@ function parseCloze(example) {
   const match = example.match(/^(.*?)\{\{(.+?)\}\}(.*)$/);
   if (!match) return { before: example, answer: "", after: "" };
   return { before: match[1], answer: match[2], after: match[3] };
+}
+
+// Each card has two example sentences (older cards had one, in "example").
+function examplesOf(card) {
+  return card.examples || [card.example];
+}
+
+// A sentence with the phrase highlighted instead of blanked out.
+function markedSentence(example, className) {
+  const { before, answer, after } = parseCloze(example);
+  return el("p", { class: className }, before, el("mark", {}, answer), after);
 }
 
 function letterHint(answer) {
@@ -452,28 +469,45 @@ function streak() {
 
 function renderHome() {
   const today = todayStr();
-  const topics = selectedTopics();
+  const chosen = selectedTopics();
   let due = 0, unseen = 0, seen = 0, total = 0;
 
-  const list = $("topic-list");
+  const list = $("deck-list");
   list.replaceChildren();
   for (const deck of state.decks) {
-    const chosen = topics.includes(deck.name);
-    let deckSeen = 0;
-    for (const card of deck.cards) {
-      const rec = state.progress.cards[card.id];
-      if (rec) deckSeen++;
-      if (chosen && rec && rec.due <= today) due++;
-      if (chosen && !rec) unseen++;
+    const topicBoxes = [];
+    let deckSeen = 0, deckTotal = 0, deckTicked = 0;
+
+    for (const topic of deck.topics) {
+      const on = chosen.includes(topic.key);
+      let topicSeen = 0;
+      for (const card of topic.cards) {
+        const rec = state.progress.cards[card.id];
+        if (rec) topicSeen++;
+        if (on && rec && rec.due <= today) due++;
+        if (on && !rec) unseen++;
+      }
+      deckSeen += topicSeen;
+      deckTotal += topic.cards.length;
+      if (on) deckTicked++;
+
+      const box = el("input", { type: "checkbox" });
+      box.checked = on;
+      box.addEventListener("change", () => setTopics([topic.key], box.checked));
+      topicBoxes.push(el("label", { class: "topic" },
+        box, el("span", {}, titleCase(topic.name)), el("small", {}, `${topicSeen}/${topic.cards.length}`)));
     }
     seen += deckSeen;
-    total += deck.cards.length;
+    total += deckTotal;
 
-    const box = el("input", { type: "checkbox" });
-    box.checked = chosen;
-    box.addEventListener("change", () => toggleTopic(deck.name, box.checked));
-    list.append(el("label", { class: "topic" },
-      box, el("span", {}, titleCase(deck.name)), el("small", {}, `${deckSeen}/${deck.cards.length}`)));
+    // The deck's own box ticks or unticks all its topics. It shows a dash when only some are ticked.
+    const deckBox = el("input", { type: "checkbox" });
+    deckBox.checked = deckTicked === deck.topics.length;
+    deckBox.indeterminate = deckTicked > 0 && deckTicked < deck.topics.length;
+    deckBox.addEventListener("change", () => setTopics(deck.topics.map((t) => t.key), deckBox.checked));
+    list.append(el("div", { class: "deck" },
+      el("label", { class: "deck-head" }, deckBox, el("span", {}, deck.name), el("small", {}, `${deckSeen}/${deckTotal}`)),
+      el("div", { class: "topics" }, ...topicBoxes)));
   }
 
   const newToday = Math.min(newCardsLeftToday(), unseen);
@@ -485,7 +519,7 @@ function renderHome() {
 
   const count = due + newToday;
   $("start-btn").disabled = count === 0;
-  if (topics.length === 0) {
+  if (chosen.length === 0) {
     $("start-note").textContent = "Pick at least one topic below.";
   } else if (count === 0) {
     $("start-note").textContent = "All done for today. Come back tomorrow!";
@@ -507,10 +541,12 @@ function renderHome() {
     el("li", {}, state.cardsById[id].front, el("small", {}, `  missed ${rec.lapses}×`))));
 }
 
-function toggleTopic(name, on) {
-  const chosen = new Set(selectedTopics());
-  if (on) chosen.add(name); else chosen.delete(name);
-  state.settings.topics = state.decks.map((d) => d.name).filter((n) => chosen.has(n));
+function setTopics(keys, on) {
+  const off = new Set(state.settings.offTopics);
+  for (const key of keys) {
+    if (on) off.delete(key); else off.add(key);
+  }
+  state.settings.offTopics = [...off];
   saveSettings();
   renderHome();
 }
@@ -525,7 +561,7 @@ function showHome() {
 function startSession() {
   const queue = buildQueue();
   if (!queue.length) return;
-  state.session = { queue, card: null, mode: null, isNew: false, revealed: false, answered: 0, newCards: 0, misses: 0 };
+  state.session = { queue, card: null, mode: null, example: 0, isNew: false, revealed: false, answered: 0, newCards: 0, misses: 0 };
   show("study");
   nextCard();
 }
@@ -542,6 +578,8 @@ function nextCard() {
   s.mode = state.settings.mode === "mixed"
     ? (Math.random() < 0.5 ? "cloze" : "meaning")
     : state.settings.mode;
+  // Which example sentence gets the blank: picked at random, so you see both over time.
+  s.example = Math.floor(Math.random() * examplesOf(s.card).length);
   s.revealed = false;
   renderCard();
 }
@@ -549,7 +587,7 @@ function nextCard() {
 function renderCard() {
   const s = state.session;
   const card = s.card;
-  const { before, answer, after } = parseCloze(card.example);
+  const { before, after } = parseCloze(examplesOf(card)[s.example]);
 
   $("study-count").textContent = `${s.queue.length + 1} left`;
   $("study-topic").textContent = card.topic;
@@ -580,7 +618,7 @@ function renderCard() {
 function showHint() {
   const s = state.session;
   if (!s || s.revealed) return;
-  $("blank").textContent = letterHint(parseCloze(s.card.example).answer);
+  $("blank").textContent = letterHint(parseCloze(examplesOf(s.card)[s.example]).answer);
 }
 
 function reveal() {
@@ -588,11 +626,13 @@ function reveal() {
   if (!s || s.revealed) return;
   s.revealed = true;
   const card = s.card;
-  const { before, answer, after } = parseCloze(card.example);
+  const examples = examplesOf(card);
   const back = $("card-back");
 
   if (s.mode === "cloze") {
-    // Fill the blank, then show the dictionary form and whether the typed answer was right.
+    // Fill the blank, show the dictionary form and whether the typed answer was right,
+    // then the other example sentence.
+    const { answer } = parseCloze(examples[s.example]);
     $("blank").replaceWith(el("mark", {}, answer));
     back.append(el("p", {}, "Phrase: ", el("strong", {}, card.front)));
     const typed = $("answer-input").value.trim();
@@ -601,10 +641,11 @@ function reveal() {
         ? el("p", { class: "check-right" }, "✓ Correct")
         : el("p", { class: "check-wrong" }, `✗ You typed: ${typed}`));
     }
+    back.append(...examples.filter((_, i) => i !== s.example).map((ex) => markedSentence(ex, "example")));
   } else {
     back.append(
       el("p", { class: "meaning" }, card.back),
-      el("p", { class: "sentence" }, before, el("mark", {}, answer), after));
+      ...examples.map((ex) => markedSentence(ex, "example")));
   }
 
   // Show when each button would schedule the card next.
@@ -733,11 +774,35 @@ async function fetchJson(url) {
 }
 
 async function loadDecks() {
-  const names = await fetchJson("vocab/decks.json");
-  state.decks = await Promise.all(names.map(async (name) => ({ name, cards: await fetchJson(`vocab/${name}.json`) })));
+  const list = await fetchJson("vocab/decks.json");
+  state.decks = await Promise.all(list.map(async (deck) => ({
+    id: deck.id,
+    name: deck.name,
+    topics: await Promise.all(deck.topics.map(async (topic) => ({
+      key: `${deck.id}/${topic}`,
+      name: topic,
+      cards: await fetchJson(`vocab/${deck.id}/${topic}.json`),
+    }))),
+  })));
   state.cardsById = {};
-  for (const deck of state.decks) {
-    for (const card of deck.cards) state.cardsById[card.id] = card;
+  for (const topic of allTopics()) {
+    for (const card of topic.cards) {
+      if (state.cardsById[card.id]) console.warn(`Two cards share the id ${card.id}; give one a new id.`);
+      state.cardsById[card.id] = card;
+    }
+  }
+}
+
+// Older versions saved the *ticked* topics by name ("environment").
+// Turn that into the list of unticked topic keys used now.
+function upgradeSettings() {
+  const old = state.settings.topics;
+  if (Array.isArray(old)) {
+    state.settings.offTopics = allTopics().filter((t) => !old.includes(t.name)).map((t) => t.key);
+  }
+  if ("topics" in state.settings) {
+    delete state.settings.topics;
+    saveSettings();
   }
 }
 
@@ -790,7 +855,7 @@ function bindEvents() {
 }
 
 async function init() {
-  state.settings = { mode: "cloze", newLimit: DEFAULT_NEW_PER_DAY, topics: null, ...loadLocal(STORE.settings, {}) };
+  state.settings = { mode: "cloze", newLimit: DEFAULT_NEW_PER_DAY, offTopics: [], ...loadLocal(STORE.settings, {}) };
   state.progress = loadLocal(STORE.progress, null) || emptyProgress();
   bindEvents();
 
@@ -805,6 +870,7 @@ async function init() {
     return;
   }
 
+  upgradeSettings();
   showHome();
   syncNow();   // pull the latest progress from GitHub (does nothing if not set up)
 }

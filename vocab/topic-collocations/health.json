@@ -1,0 +1,382 @@
+[
+  {
+    "id": "hea-001",
+    "front": "lead a sedentary lifestyle",
+    "back": "to live in a way that involves very little physical activity",
+    "examples": [
+      "Office workers who {{lead a sedentary lifestyle}} often suffer from back problems.",
+      "Children who {{lead a sedentary lifestyle}} are more likely to become overweight."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-002",
+    "front": "be at risk of",
+    "back": "to be likely to suffer something bad",
+    "examples": [
+      "Smokers {{are at risk of}} developing lung cancer.",
+      "People who regularly sleep less than six hours a night may {{be at risk of}} heart disease."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-003",
+    "front": "a balanced diet",
+    "back": "food with the right amounts of all the types the body needs",
+    "examples": [
+      "Children need {{a balanced diet}} in order to grow properly.",
+      "{{A balanced diet}} includes plenty of fruit, vegetables and whole grains."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-004",
+    "front": "processed food",
+    "back": "food changed by industrial methods, often with added salt, sugar or fat",
+    "examples": [
+      "Eating too much {{processed food}} can lead to weight gain.",
+      "Busy families often rely on {{processed food}} because it is quick to prepare."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-005",
+    "front": "obesity rates",
+    "back": "the percentage of people who are very overweight",
+    "examples": [
+      "{{Obesity rates}} among children have doubled in some countries.",
+      "Some experts link rising {{obesity rates}} to the popularity of fast food."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-006",
+    "front": "chronic diseases",
+    "back": "illnesses that last a long time, such as diabetes",
+    "examples": [
+      "{{Chronic diseases}} such as diabetes are now the leading cause of death worldwide.",
+      "Regular check-ups can help doctors detect {{chronic diseases}} at an early stage."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-007",
+    "front": "place a heavy burden on",
+    "back": "to cause a lot of difficulty or cost for someone or something",
+    "examples": [
+      "An ageing population {{places a heavy burden on}} public health services.",
+      "Caring for elderly parents can {{place a heavy burden on}} working adults."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-008",
+    "front": "preventive healthcare",
+    "back": "medical care that stops illness before it happens",
+    "examples": [
+      "Investing in {{preventive healthcare}} is cheaper than treating disease.",
+      "Regular screening for cancer is an important part of {{preventive healthcare}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-009",
+    "front": "life expectancy",
+    "back": "how long a person is expected to live, on average",
+    "examples": [
+      "{{Life expectancy}} has increased significantly over the last century.",
+      "Women generally have a longer {{life expectancy}} than men."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-010",
+    "front": "suffer from mental health issues",
+    "back": "to have problems with emotional or psychological wellbeing",
+    "examples": [
+      "Growing numbers of students {{suffer from mental health issues}}.",
+      "Many people who {{suffer from mental health issues}} do not seek help."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-011",
+    "front": "work-related stress",
+    "back": "stress caused by your job",
+    "examples": [
+      "{{Work-related stress}} is a common reason for taking sick leave.",
+      "Employers have a duty to reduce {{work-related stress}} among their staff."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-012",
+    "front": "take regular exercise",
+    "back": "to exercise often",
+    "examples": [
+      "Doctors advise adults to {{take regular exercise}} at least three times a week.",
+      "People who {{take regular exercise}} tend to sleep better."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-013",
+    "front": "promote a healthy lifestyle",
+    "back": "to encourage people to live healthily",
+    "examples": [
+      "Schools can {{promote a healthy lifestyle}} by offering nutritious meals.",
+      "The campaign aims to {{promote a healthy lifestyle}} among office workers."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-014",
+    "front": "junk food",
+    "back": "unhealthy food, usually high in fat, salt or sugar",
+    "examples": [
+      "Advertising {{junk food}} to children should be banned.",
+      "Many schools have removed {{junk food}} from their canteens."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-015",
+    "front": "impose a tax on sugary drinks",
+    "back": "to add a tax to drinks that contain a lot of sugar",
+    "examples": [
+      "Several governments have {{imposed a tax on sugary drinks}} to tackle obesity.",
+      "Critics argue that it is unfair to {{impose a tax on sugary drinks}} because it hits poorer families hardest."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-016",
+    "front": "access to basic healthcare",
+    "back": "being able to get simple, essential medical treatment",
+    "examples": [
+      "Millions of people still lack {{access to basic healthcare}}.",
+      "Mobile clinics provide {{access to basic healthcare}} in remote villages."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-017",
+    "front": "universal healthcare",
+    "back": "a system in which every citizen receives medical care",
+    "examples": [
+      "{{Universal healthcare}} ensures that nobody is denied treatment because of cost.",
+      "Supporters of {{universal healthcare}} argue that health is a basic human right."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-018",
+    "front": "long waiting lists",
+    "back": "long lists of patients waiting for treatment",
+    "examples": [
+      "{{Long waiting lists}} for operations are a serious problem in public hospitals.",
+      "Some patients pay for private treatment to avoid {{long waiting lists}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-019",
+    "front": "healthcare professionals",
+    "back": "doctors, nurses and other trained medical workers",
+    "examples": [
+      "There is a global shortage of {{healthcare professionals}}.",
+      "{{Healthcare professionals}} often work long and irregular hours."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-020",
+    "front": "be prone to",
+    "back": "to be likely to suffer from something",
+    "examples": [
+      "Elderly people {{are prone to}} falls and broken bones.",
+      "Children who spend little time outdoors may {{be prone to}} short-sightedness."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-021",
+    "front": "boost the immune system",
+    "back": "to make the body's natural defence against illness stronger",
+    "examples": [
+      "Fresh fruit and vegetables help to {{boost the immune system}}.",
+      "Getting enough sleep helps to {{boost the immune system}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-022",
+    "front": "the spread of infectious diseases",
+    "back": "the way illnesses that pass between people move through a population",
+    "examples": [
+      "Vaccination programmes have slowed {{the spread of infectious diseases}}.",
+      "Washing hands regularly is one of the easiest ways to prevent {{the spread of infectious diseases}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-023",
+    "front": "eradicate a disease",
+    "back": "to destroy a disease completely",
+    "examples": [
+      "Global vaccination campaigns managed to {{eradicate}} smallpox.",
+      "Scientists hope to {{eradicate}} malaria within the next few decades."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-024",
+    "front": "physical and mental wellbeing",
+    "back": "good health of both body and mind",
+    "examples": [
+      "Regular exercise improves both {{physical and mental wellbeing}}.",
+      "Spending time in nature benefits both {{physical and mental wellbeing}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-025",
+    "front": "take responsibility for one's own health",
+    "back": "to accept that you must look after your own health",
+    "examples": [
+      "Individuals must {{take responsibility for their own health}}.",
+      "Health campaigns encourage people to {{take responsibility for their own health}} by eating well and exercising."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-026",
+    "front": "adverse side effects",
+    "back": "harmful effects of a medicine besides the intended one",
+    "examples": [
+      "Some medicines have {{adverse side effects}} such as dizziness.",
+      "All new drugs are tested for {{adverse side effects}} before they are approved."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-027",
+    "front": "cut down on",
+    "back": "to reduce how much you eat, drink or use something",
+    "examples": [
+      "Patients with high blood pressure should {{cut down on}} salt.",
+      "Doctors advise people to {{cut down on}} sugar and red meat."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-028",
+    "front": "a hectic lifestyle",
+    "back": "a very busy life with little free time",
+    "examples": [
+      "{{A hectic lifestyle}} leaves many people with no time to cook healthy meals.",
+      "Many city workers lead {{a hectic lifestyle}} and rarely have time to exercise."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-029",
+    "front": "medical breakthroughs",
+    "back": "important new discoveries in medicine",
+    "examples": [
+      "Recent {{medical breakthroughs}} have made some cancers curable.",
+      "Many {{medical breakthroughs}}, such as penicillin, were discovered by accident."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-030",
+    "front": "alternative medicine",
+    "back": "treatments outside standard medicine, such as acupuncture",
+    "examples": [
+      "Many patients turn to {{alternative medicine}} when conventional treatments fail.",
+      "There is little scientific evidence that {{alternative medicine}} is effective for serious illnesses."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-031",
+    "front": "underlying health conditions",
+    "back": "existing illnesses that make other health problems more dangerous",
+    "examples": [
+      "People with {{underlying health conditions}} are more vulnerable to flu.",
+      "Elderly patients with {{underlying health conditions}} need extra care in hospital."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-032",
+    "front": "make a full recovery",
+    "back": "to become completely healthy again",
+    "examples": [
+      "Most patients {{make a full recovery}} within a few weeks.",
+      "Thanks to early treatment, the patient is expected to {{make a full recovery}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-033",
+    "front": "health-conscious",
+    "back": "careful about what you eat and do because you care about your health",
+    "examples": [
+      "{{Health-conscious}} consumers increasingly read food labels carefully.",
+      "Restaurants are adding healthier options to attract {{health-conscious}} customers."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-034",
+    "front": "excessive consumption of",
+    "back": "eating or drinking too much of something",
+    "examples": [
+      "{{Excessive consumption of}} alcohol damages the liver.",
+      "{{Excessive consumption of}} sugar is a major cause of tooth decay."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-035",
+    "front": "prevention is better than cure",
+    "back": "it is better to stop a problem happening than to fix it later",
+    "examples": [
+      "When it comes to obesity, {{prevention is better than cure}}.",
+      "Governments should invest in health education because {{prevention is better than cure}}."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-036",
+    "front": "public health campaigns",
+    "back": "government programmes that inform people about health",
+    "examples": [
+      "{{Public health campaigns}} have reduced smoking rates significantly.",
+      "{{Public health campaigns}} encouraged millions of people to get vaccinated."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-037",
+    "front": "take a heavy toll on",
+    "back": "to cause serious harm or damage over time",
+    "examples": [
+      "Night shifts can {{take a heavy toll on}} workers' health.",
+      "Years of heavy smoking can {{take a heavy toll on}} the lungs."
+    ],
+    "topic": "health"
+  },
+  {
+    "id": "hea-038",
+    "front": "sleep deprivation",
+    "back": "not getting enough sleep",
+    "examples": [
+      "{{Sleep deprivation}} affects concentration and memory.",
+      "Long-term {{sleep deprivation}} increases the risk of accidents at work."
+    ],
+    "topic": "health"
+  }
+]

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "crime-001",
+    "front": "commit a crime",
+    "back": "to do something illegal",
+    "examples": [
+      "Young people who {{commit a crime}} for the first time should not be sent to prison.",
+      "People who {{commit a crime}} under the influence of alcohol should still face punishment."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-002",
+    "front": "crime rates",
+    "back": "the number of crimes in an area over a period of time",
+    "examples": [
+      "{{Crime rates}} tend to be higher in areas of high unemployment.",
+      "Better street lighting has helped to reduce {{crime rates}} in some neighbourhoods."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-003",
+    "front": "juvenile delinquency",
+    "back": "crime committed by young people",
+    "examples": [
+      "{{Juvenile delinquency}} is often linked to problems at home.",
+      "Youth clubs can help to prevent {{juvenile delinquency}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-004",
+    "front": "repeat offenders",
+    "back": "people who commit crimes again and again",
+    "examples": [
+      "{{Repeat offenders}} are responsible for a large share of crime.",
+      "Longer sentences for {{repeat offenders}} may protect the public."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-005",
+    "front": "reoffend",
+    "back": "to commit a crime again after being punished",
+    "examples": [
+      "Many prisoners {{reoffend}} within two years of their release.",
+      "Prisoners who learn a trade are less likely to {{reoffend}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-006",
+    "front": "act as a deterrent",
+    "back": "to discourage people from doing something",
+    "examples": [
+      "Some argue that harsh sentences {{act as a deterrent}}.",
+      "Speed cameras {{act as a deterrent}} to dangerous drivers."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-007",
+    "front": "serve a prison sentence",
+    "back": "to spend the time in prison that a court has ordered",
+    "examples": [
+      "Offenders who {{serve a prison sentence}} often struggle to find work afterwards.",
+      "Politicians found guilty of corruption should {{serve a prison sentence}} like anyone else."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-008",
+    "front": "rehabilitate offenders",
+    "back": "to help criminals return to a normal, law-abiding life",
+    "examples": [
+      "Prisons should aim to {{rehabilitate offenders}} rather than simply punish them.",
+      "Education programmes in prison help to {{rehabilitate offenders}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-009",
+    "front": "capital punishment",
+    "back": "punishment by death; the death penalty",
+    "examples": [
+      "{{Capital punishment}} has been abolished in most European countries.",
+      "Supporters of {{capital punishment}} claim that it deters serious crime."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-010",
+    "front": "community service",
+    "back": "unpaid work for the community, given as a punishment",
+    "examples": [
+      "Minor offenders could be sentenced to {{community service}} instead of prison.",
+      "Young people caught painting graffiti were ordered to do {{community service}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-011",
+    "front": "law enforcement agencies",
+    "back": "organisations such as the police that make sure laws are obeyed",
+    "examples": [
+      "{{Law enforcement agencies}} need more resources to fight online crime.",
+      "International cooperation between {{law enforcement agencies}} is needed to fight terrorism."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-012",
+    "front": "crack down on",
+    "back": "to take strong action to stop something",
+    "examples": [
+      "Police plan to {{crack down on}} drug dealing in the city centre.",
+      "The government has promised to {{crack down on}} tax evasion."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-013",
+    "front": "petty crime",
+    "back": "minor crime, such as shoplifting or pickpocketing",
+    "examples": [
+      "{{Petty crime}} is common in crowded tourist areas.",
+      "Many young offenders start with {{petty crime}} such as shoplifting."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-014",
+    "front": "violent crime",
+    "back": "crime that involves using force against people",
+    "examples": [
+      "{{Violent crime}} has fallen steadily over the past decade.",
+      "Stricter gun laws aim to reduce {{violent crime}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-015",
+    "front": "fall victim to",
+    "back": "to be harmed by a crime or a bad situation",
+    "examples": [
+      "Elderly people often {{fall victim to}} online fraud.",
+      "Tourists often {{fall victim to}} pickpockets in crowded places."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-016",
+    "front": "abide by the law",
+    "back": "to obey the law",
+    "examples": [
+      "Most citizens {{abide by the law}} without being forced to.",
+      "Everyone, including politicians, must {{abide by the law}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-017",
+    "front": "a criminal record",
+    "back": "an official record of the crimes someone has committed",
+    "examples": [
+      "Having {{a criminal record}} makes it hard to find a job.",
+      "Applicants with {{a criminal record}} may be refused a visa."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-018",
+    "front": "the criminal justice system",
+    "back": "the police, courts and prisons together",
+    "examples": [
+      "{{The criminal justice system}} must treat all citizens equally.",
+      "Many victims feel that {{the criminal justice system}} has let them down."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-019",
+    "front": "under surveillance",
+    "back": "being watched closely, for example by cameras",
+    "examples": [
+      "Public spaces are increasingly {{under surveillance}}.",
+      "Suspected terrorists are kept {{under surveillance}} by the security services."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-020",
+    "front": "turn to crime",
+    "back": "to start committing crimes",
+    "examples": [
+      "Poverty can lead young people to {{turn to crime}}.",
+      "Young people with no job prospects are more likely to {{turn to crime}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-021",
+    "front": "a lenient sentence",
+    "back": "a punishment that is not severe",
+    "examples": [
+      "The judge was criticised for giving the attacker {{a lenient sentence}}.",
+      "Many people felt that the drunk driver had received {{a lenient sentence}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-022",
+    "front": "impose harsher penalties",
+    "back": "to give more severe punishments",
+    "examples": [
+      "Some politicians want to {{impose harsher penalties}} on drunk drivers.",
+      "The government decided to {{impose harsher penalties}} on people who use mobile phones while driving."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-023",
+    "front": "white-collar crime",
+    "back": "crime committed by professionals, such as fraud",
+    "examples": [
+      "{{White-collar crime}} is rarely punished as severely as street crime.",
+      "{{White-collar crime}} such as tax fraud costs governments billions each year."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-024",
+    "front": "be behind bars",
+    "back": "to be in prison",
+    "examples": [
+      "The gang leader will {{be behind bars}} for at least ten years.",
+      "Dangerous criminals should {{be behind bars}} to protect the public."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-025",
+    "front": "anti-social behaviour",
+    "back": "behaviour that harms or annoys other people, such as vandalism",
+    "examples": [
+      "{{Anti-social behaviour}} makes residents feel unsafe in their own streets.",
+      "Late-night drinking is often linked to {{anti-social behaviour}} in town centres."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-026",
+    "front": "drug trafficking",
+    "back": "buying and selling illegal drugs on a large scale",
+    "examples": [
+      "{{Drug trafficking}} fuels violence in many countries.",
+      "Border controls have been tightened to fight {{drug trafficking}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-027",
+    "front": "prison overcrowding",
+    "back": "having too many prisoners for the space available",
+    "examples": [
+      "{{Prison overcrowding}} makes rehabilitation almost impossible.",
+      "Using community service for minor crimes would reduce {{prison overcrowding}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-028",
+    "front": "a life sentence",
+    "back": "a prison sentence for the rest of someone's life or a very long time",
+    "examples": [
+      "Murderers usually receive {{a life sentence}}.",
+      "The terrorist was given {{a life sentence}} for planning the attack."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-029",
+    "front": "stand trial",
+    "back": "to be judged in a court of law",
+    "examples": [
+      "The suspect will {{stand trial}} next month.",
+      "The former minister will {{stand trial}} for accepting bribes."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-030",
+    "front": "the presumption of innocence",
+    "back": "the principle that people are innocent until proven guilty",
+    "examples": [
+      "{{The presumption of innocence}} is a cornerstone of a fair legal system.",
+      "Media coverage of high-profile cases can undermine {{the presumption of innocence}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-031",
+    "front": "law-abiding citizens",
+    "back": "people who obey the law",
+    "examples": [
+      "{{Law-abiding citizens}} should not have to fear the police.",
+      "Surveillance cameras should not treat {{law-abiding citizens}} as suspects."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-032",
+    "front": "identity theft",
+    "back": "stealing someone's personal details in order to commit fraud",
+    "examples": [
+      "{{Identity theft}} has increased with the growth of online shopping.",
+      "Using strong passwords can protect you from {{identity theft}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-033",
+    "front": "fear of crime",
+    "back": "worry about becoming a victim of crime",
+    "examples": [
+      "{{Fear of crime}} is often greater than the actual risk.",
+      "{{Fear of crime}} stops many elderly people from going out at night."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-034",
+    "front": "community policing",
+    "back": "police working closely with local people",
+    "examples": [
+      "{{Community policing}} helps build trust between officers and residents.",
+      "Supporters of {{community policing}} say it helps officers understand local problems."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-035",
+    "front": "high-crime areas",
+    "back": "areas where a lot of crime happens",
+    "examples": [
+      "Police patrols have been increased in {{high-crime areas}}.",
+      "House prices tend to be lower in {{high-crime areas}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-036",
+    "front": "be punishable by",
+    "back": "to be a crime that can be punished with something",
+    "examples": [
+      "In some countries, drug smuggling {{is punishable by}} death.",
+      "Driving without insurance {{is punishable by}} a heavy fine."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-037",
+    "front": "reintegrate into society",
+    "back": "to return to normal life in the community",
+    "examples": [
+      "Education helps former prisoners {{reintegrate into society}}.",
+      "Without support, many former prisoners find it hard to {{reintegrate into society}}."
+    ],
+    "topic": "crime"
+  },
+  {
+    "id": "crime-038",
+    "front": "deter people from",
+    "back": "to make people decide not to do something",
+    "examples": [
+      "Visible police patrols can {{deter people from}} committing crimes.",
+      "High fines may {{deter people from}} dropping litter."
+    ],
+    "topic": "crime"
+  }
+]

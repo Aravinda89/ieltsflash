@@ -1,7 +1,8 @@
 # IELTS Flash
 
-My own flashcard app for IELTS vocabulary: about 300 phrases and collocations across 8 topics,
-studied with spaced repetition (15 new cards a day). Works in the browser on laptop and phone.
+My own flashcard app for IELTS vocabulary, studied with spaced repetition (15 new cards a day).
+The first deck, *IELTS Topic Collocations*, has 304 phrases across 8 topics, each with two example sentences.
+Works in the browser on laptop and phone.
 Progress is saved to `data/progress.json` in this repository, so every device stays in step
 and the commit history shows what I studied.
 
@@ -10,18 +11,44 @@ and the commit history shows what I studied.
 | Path | What it is |
 |---|---|
 | `index.html`, `style.css`, `app.js` | The app (plain HTML/CSS/JS, no build step) |
-| `vocab/decks.json` | The list of topics the app loads |
-| `vocab/<topic>.json` | The cards: `id`, `front` (phrase), `back` (meaning), `example` (with `{{…}}` for the blank), `topic` |
+| `vocab/decks.json` | The list of decks the app loads, and the topics in each |
+| `vocab/<deck>/<topic>.json` | The cards: `id`, `front` (phrase), `back` (meaning), `examples` (two sentences, each with `{{…}}` around the phrase), `topic` |
 | `data/progress.json` | My study progress, written by the app |
 | `grammar/` | Grammar notes (coming next) |
 
-To add a topic: create `vocab/<topic>.json` and add its name to `vocab/decks.json`.
+A card looks like this:
+
+```json
+{
+  "id": "env-002",
+  "front": "pose a serious threat to",
+  "back": "to be a big danger to something",
+  "examples": [
+    "Rising sea levels {{pose a serious threat to}} low-lying coastal cities.",
+    "Invasive species {{pose a serious threat to}} native wildlife on many islands."
+  ],
+  "topic": "environment"
+}
+```
+
+### Adding a deck
+
+1. Make a folder `vocab/<deck-id>/` (e.g. `vocab/academic-words/`) with one JSON file per topic.
+2. Add the deck to `vocab/decks.json`:
+   ```json
+   { "id": "academic-words", "name": "Academic Word List", "topics": ["sublist-1", "sublist-2"] }
+   ```
+   A new deck shows up ticked on the home screen; untick it there if you don't want it yet.
+
+Card `id`s must be unique across all decks (give each deck its own prefix, e.g. `awl-001`).
 Never change a card's `id` once you have studied it: progress is linked to it.
 
 ## How to study
 
 - **Fill the blank**: read the sentence and the meaning, say or type the missing phrase, then press *Show answer*.
-- **Phrase → meaning**: see the phrase and recall what it means.
+  The blank is in one of the two example sentences, picked at random; the answer shows the other one.
+- **Phrase → meaning**: see the phrase and recall what it means. The answer shows the meaning and both sentences.
+- Tick or untick whole decks, or single topics inside a deck, on the home screen.
 - Then rate yourself: **Again** (didn't know it: it comes back in a few cards), **Hard**, **Good**, **Easy**.
   Each button shows when you will see the card next.
 - Laptop keys: `Enter` shows the answer, `1`–`4` rate it.

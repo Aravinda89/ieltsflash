@@ -1,0 +1,382 @@
+[
+  {
+    "id": "env-001",
+    "front": "have a detrimental effect on",
+    "back": "to cause harm or damage to something",
+    "examples": [
+      "Plastic waste {{has a detrimental effect on}} marine ecosystems.",
+      "Noise from airports can {{have a detrimental effect on}} the health of nearby residents."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-002",
+    "front": "pose a serious threat to",
+    "back": "to be a big danger to something",
+    "examples": [
+      "Rising sea levels {{pose a serious threat to}} low-lying coastal cities.",
+      "Invasive species {{pose a serious threat to}} native wildlife on many islands."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-003",
+    "front": "reduce carbon emissions",
+    "back": "to lower the amount of CO2 released into the air",
+    "examples": [
+      "Governments must introduce stricter regulations to {{reduce carbon emissions}} from heavy industry.",
+      "Switching to electric buses is one practical way for cities to {{reduce carbon emissions}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-004",
+    "front": "renewable energy sources",
+    "back": "energy from the sun, wind or water that does not run out",
+    "examples": [
+      "Investing in {{renewable energy sources}} such as solar and wind power could lower energy costs in the long term.",
+      "By 2030, the country aims to generate half of its electricity from {{renewable energy sources}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-005",
+    "front": "take drastic measures",
+    "back": "to take strong, serious action to solve a problem",
+    "examples": [
+      "Unless governments {{take drastic measures}}, many species will become extinct within decades.",
+      "Some cities have had to {{take drastic measures}}, such as banning cars on days of heavy smog."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-006",
+    "front": "raise public awareness of",
+    "back": "to help people know more about an issue",
+    "examples": [
+      "Campaigns that {{raise public awareness of}} recycling have proved effective in several countries.",
+      "Documentaries can {{raise public awareness of}} the damage caused by plastic pollution."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-007",
+    "front": "deplete natural resources",
+    "back": "to use up things from nature, such as water, forests or fish",
+    "examples": [
+      "Overfishing and deforestation {{deplete natural resources}} faster than they can be replaced.",
+      "If consumption continues at this rate, we will {{deplete natural resources}} that future generations depend on."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-008",
+    "front": "suffer irreversible damage",
+    "back": "to be harmed so badly that it can never be fixed",
+    "examples": [
+      "Scientists warn that some coral reefs have already {{suffered irreversible damage}}.",
+      "Without urgent protection, the rainforest could {{suffer irreversible damage}} within a few decades."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-009",
+    "front": "a sustainable alternative to",
+    "back": "another option that does not harm the environment in the long term",
+    "examples": [
+      "Cycling is often promoted as {{a sustainable alternative to}} driving in urban areas.",
+      "Bamboo is increasingly used as {{a sustainable alternative to}} plastic in packaging."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-010",
+    "front": "be held accountable for",
+    "back": "to be made responsible for something bad and face the consequences",
+    "examples": [
+      "Large corporations should {{be held accountable for}} the pollution they produce.",
+      "Companies that dump toxic waste must {{be held accountable for}} the harm they cause."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-011",
+    "front": "combat climate change",
+    "back": "to take action to fight and slow down climate change",
+    "examples": [
+      "International cooperation is essential if we are to {{combat climate change}} effectively.",
+      "Planting trees on a large scale is often suggested as a way to {{combat climate change}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-012",
+    "front": "tackle environmental problems",
+    "back": "to make a serious effort to deal with problems in nature",
+    "examples": [
+      "Local councils often lack the funding to {{tackle environmental problems}} such as air pollution.",
+      "No single country can {{tackle environmental problems}} such as ocean pollution on its own."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-013",
+    "front": "fossil fuel consumption",
+    "back": "the amount of coal, oil and gas that is used",
+    "examples": [
+      "{{Fossil fuel consumption}} has risen sharply in many developing economies.",
+      "Higher petrol prices have led to a slight fall in {{fossil fuel consumption}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-014",
+    "front": "reduce one's carbon footprint",
+    "back": "to lower the amount of CO2 your activities produce",
+    "examples": [
+      "Individuals can {{reduce their carbon footprint}} by eating less meat and flying less often.",
+      "Choosing locally grown food is a simple way to {{reduce your carbon footprint}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-015",
+    "front": "endangered species",
+    "back": "animals or plants that are at risk of disappearing completely",
+    "examples": [
+      "Stricter laws are needed to protect {{endangered species}} from illegal hunting.",
+      "The giant panda is a well-known example of an {{endangered species}} that has been helped by conservation."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-016",
+    "front": "habitat loss",
+    "back": "the destruction of the natural places where animals and plants live",
+    "examples": [
+      "{{Habitat loss}} caused by urban expansion is the main reason for the decline in bird populations.",
+      "Orangutan numbers have fallen sharply because of {{habitat loss}} caused by palm oil plantations."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-017",
+    "front": "be on the verge of extinction",
+    "back": "to be very close to disappearing completely",
+    "examples": [
+      "Several species of tiger {{are on the verge of extinction}}.",
+      "Without conservation programmes, the mountain gorilla would {{be on the verge of extinction}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-018",
+    "front": "preserve biodiversity",
+    "back": "to protect the wide variety of plant and animal life",
+    "examples": [
+      "National parks play a vital role in helping to {{preserve biodiversity}}.",
+      "Protecting wetlands is essential if we want to {{preserve biodiversity}}."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-019",
+    "front": "dispose of waste",
+    "back": "to get rid of rubbish",
+    "examples": [
+      "Many cities struggle to {{dispose of waste}} safely as their populations grow.",
+      "Factories are legally required to {{dispose of waste}} in a safe and responsible way."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-020",
+    "front": "single-use plastics",
+    "back": "plastic items that are used once and then thrown away",
+    "examples": [
+      "Many countries have banned {{single-use plastics}} such as straws and carrier bags.",
+      "Supermarkets could cut down on {{single-use plastics}} by selling fruit and vegetables loose."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-021",
+    "front": "exhaust fumes",
+    "back": "the harmful gases that come out of vehicle engines",
+    "examples": [
+      "{{Exhaust fumes}} from cars are a major cause of poor air quality in city centres.",
+      "Cyclists in busy cities breathe in large amounts of {{exhaust fumes}} every day."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-022",
+    "front": "deteriorating air quality",
+    "back": "air that is becoming dirtier and less healthy",
+    "examples": [
+      "{{Deteriorating air quality}} has been linked to a rise in breathing problems among children.",
+      "Residents of the capital have complained about {{deteriorating air quality}} for years."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-023",
+    "front": "extreme weather events",
+    "back": "very unusual and dangerous weather, such as floods, droughts or storms",
+    "examples": [
+      "Scientists predict that {{extreme weather events}} will become more frequent in the coming decades.",
+      "Insurance costs are rising as {{extreme weather events}} cause more damage to homes."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-024",
+    "front": "impose strict regulations on",
+    "back": "to make strict official rules that someone must follow",
+    "examples": [
+      "The government should {{impose strict regulations on}} factories that release chemicals into rivers.",
+      "Many countries now {{impose strict regulations on}} the disposal of electronic waste."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-025",
+    "front": "introduce a carbon tax",
+    "back": "to start charging a tax on activities that produce CO2",
+    "examples": [
+      "Some economists argue that the most effective policy would be to {{introduce a carbon tax}}.",
+      "Sweden was one of the first countries to {{introduce a carbon tax}}, in 1991."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-026",
+    "front": "phase out fossil fuels",
+    "back": "to gradually stop using coal, oil and gas",
+    "examples": [
+      "Many countries have pledged to {{phase out fossil fuels}} by 2050.",
+      "It will be difficult for developing countries to {{phase out fossil fuels}} without financial support."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-027",
+    "front": "environmentally conscious",
+    "back": "caring about the environment when making choices",
+    "examples": [
+      "Younger consumers tend to be more {{environmentally conscious}} than older generations.",
+      "{{Environmentally conscious}} shoppers are often willing to pay more for sustainable products."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-028",
+    "front": "shoulder the responsibility for",
+    "back": "to accept responsibility for something difficult and deal with it",
+    "examples": [
+      "Wealthy nations should {{shoulder the responsibility for}} most historical carbon emissions.",
+      "Ordinary citizens should not have to {{shoulder the responsibility for}} problems created by large industries."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-029",
+    "front": "have far-reaching consequences",
+    "back": "to have effects that are wide, serious and long-lasting",
+    "examples": [
+      "Deforestation in the Amazon could {{have far-reaching consequences}} for the global climate.",
+      "The decision to build a new airport will {{have far-reaching consequences}} for the local environment."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-030",
+    "front": "conserve energy",
+    "back": "to use less energy and avoid wasting it",
+    "examples": [
+      "Simple habits such as switching off lights help households {{conserve energy}}.",
+      "Better insulation allows families to {{conserve energy}} and lower their bills."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-031",
+    "front": "a shift towards",
+    "back": "a change in the direction of something",
+    "examples": [
+      "Recent years have seen {{a shift towards}} plant-based diets in many Western countries.",
+      "There has been {{a shift towards}} electric cars as battery prices have fallen."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-032",
+    "front": "come at the expense of",
+    "back": "to be achieved by harming or losing something else",
+    "examples": [
+      "Economic growth should not {{come at the expense of}} the environment.",
+      "Cheap fashion often {{comes at the expense of}} workers' rights and the environment."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-033",
+    "front": "strike a balance between",
+    "back": "to find a fair middle point between two different needs",
+    "examples": [
+      "Governments must {{strike a balance between}} economic development and environmental protection.",
+      "Parents need to {{strike a balance between}} protecting their children and giving them independence."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-034",
+    "front": "a short-term solution",
+    "back": "a way of solving a problem that only works for a short time",
+    "examples": [
+      "Building more landfill sites is merely {{a short-term solution}} to the waste problem.",
+      "Giving out free bottled water is only {{a short-term solution}} to the city's water crisis."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-035",
+    "front": "contaminate water supplies",
+    "back": "to make drinking water dirty or dangerous",
+    "examples": [
+      "Chemicals used on farms can {{contaminate water supplies}} for entire communities.",
+      "Leaking oil pipelines can {{contaminate water supplies}} for years."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-036",
+    "front": "urban sprawl",
+    "back": "the uncontrolled spread of a city into the countryside around it",
+    "examples": [
+      "{{Urban sprawl}} has destroyed large areas of farmland and forest.",
+      "Strict planning laws have helped to limit {{urban sprawl}} around some European cities."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-037",
+    "front": "the root cause of",
+    "back": "the main, basic reason for a problem",
+    "examples": [
+      "Overconsumption is arguably {{the root cause of}} many environmental problems.",
+      "Poverty is often {{the root cause of}} poor health in developing countries."
+    ],
+    "topic": "environment"
+  },
+  {
+    "id": "env-038",
+    "front": "environmental degradation",
+    "back": "the process of the natural environment becoming damaged",
+    "examples": [
+      "Rapid industrialisation has led to severe {{environmental degradation}} in some regions.",
+      "Mass tourism has contributed to {{environmental degradation}} on many popular beaches."
+    ],
+    "topic": "environment"
+  }
+]
