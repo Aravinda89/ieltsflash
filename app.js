@@ -16,6 +16,22 @@ const AGAIN_GAP = 3;              // a card you miss comes back after this many 
 const SYNC_EVERY = 20;            // during a long session, sync after this many answers
 const PROGRESS_PATH = "data/progress.json";
 
+// Emoji shown next to each topic. A topic not listed here gets the book.
+const TOPIC_ICONS = {
+  environment: "🌿", education: "🎓", technology: "💻", health: "🩺",
+  work: "💼", cities: "🏙️", crime: "⚖️", government: "🏛️",
+  media: "📺", travel: "✈️", globalisation: "🌍", family: "👪",
+  science: "🔬", food: "🌾", culture: "🎭",
+};
+const DEFAULT_TOPIC_ICON = "📘";
+
+// The line under the card-style buttons on the home screen.
+const MODE_HELP = {
+  cloze: "Read an example sentence and recall the missing phrase.",
+  meaning: "See the phrase and recall what it means.",
+  mixed: "A mix of both, picked at random for each card.",
+};
+
 const STORE = {
   progress: "ieltsflash.progress",
   settings: "ieltsflash.settings",
@@ -453,6 +469,24 @@ function titleCase(name) {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
+function topicIcon(name) {
+  return TOPIC_ICONS[name] || DEFAULT_TOPIC_ICON;
+}
+
+// A thin bar filled to done/total.
+function progressBar(done, total) {
+  const fill = el("i");
+  fill.style.width = `${total ? Math.round((100 * done) / total) : 0}%`;
+  return el("span", { class: "bar" }, fill);
+}
+
+function greeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 18) return "Good afternoon";
+  return "Good evening";
+}
+
 function streak() {
   const days = state.progress.days;
   let day = todayStr();
@@ -491,11 +525,17 @@ function renderHome() {
       deckTotal += topic.cards.length;
       if (on) deckTicked++;
 
+      // A topic tile: checkbox, emoji, name, "seen of total", and a thin progress line at the bottom.
       const box = el("input", { type: "checkbox" });
       box.checked = on;
       box.addEventListener("change", () => setTopics([topic.key], box.checked));
       topicBoxes.push(el("label", { class: "topic" },
-        box, el("span", {}, titleCase(topic.name)), el("small", {}, `${topicSeen}/${topic.cards.length}`)));
+        box,
+        el("span", { class: "topic-icon", "aria-hidden": "true" }, topicIcon(topic.name)),
+        el("span", { class: "topic-text" },
+          el("span", { class: "topic-name" }, titleCase(topic.name)),
+          el("small", {}, `${topicSeen} of ${topic.cards.length}`)),
+        progressBar(topicSeen, topic.cards.length)));
     }
     seen += deckSeen;
     total += deckTotal;
@@ -506,31 +546,39 @@ function renderHome() {
     deckBox.indeterminate = deckTicked > 0 && deckTicked < deck.topics.length;
     deckBox.addEventListener("change", () => setTopics(deck.topics.map((t) => t.key), deckBox.checked));
     list.append(el("div", { class: "deck" },
-      el("label", { class: "deck-head" }, deckBox, el("span", {}, deck.name), el("small", {}, `${deckSeen}/${deckTotal}`)),
+      el("label", { class: "deck-head" }, deckBox, el("span", {}, deck.name), el("small", {}, `${deckSeen} / ${deckTotal} studied`)),
+      progressBar(deckSeen, deckTotal),
       el("div", { class: "topics" }, ...topicBoxes)));
   }
 
   const newToday = Math.min(newCardsLeftToday(), unseen);
+  $("greeting").textContent = greeting();
   $("stat-due").textContent = due;
   $("stat-new").textContent = newToday;
   $("stat-seen").textContent = seen;
   $("stat-total").textContent = total;
   $("stat-streak").textContent = streak();
+  $("stat-today").textContent = state.progress.days[today] || 0;
 
   const count = due + newToday;
   $("start-btn").disabled = count === 0;
+  $("start-btn").hidden = count === 0;
   if (chosen.length === 0) {
-    $("start-note").textContent = "Pick at least one topic below.";
+    $("hero-title").textContent = "Pick a topic to start";
+    $("start-note").textContent = "Tick at least one topic under Decks.";
   } else if (count === 0) {
-    $("start-note").textContent = "All done for today. Come back tomorrow!";
+    $("hero-title").textContent = "All done for today 🎉";
+    $("start-note").textContent = "Come back tomorrow for your next reviews.";
   } else {
     const minutes = Math.max(1, Math.round((due * 8 + newToday * 20) / 60));
+    $("hero-title").textContent = "Today's practice";
     $("start-note").textContent = `${plural(count, "card")} · about ${plural(minutes, "minute")}`;
   }
 
   for (const radio of document.querySelectorAll('input[name="mode"]')) {
     radio.checked = radio.value === state.settings.mode;
   }
+  $("mode-help").textContent = MODE_HELP[state.settings.mode];
 
   const hardest = Object.entries(state.progress.cards)
     .filter(([id, rec]) => rec.lapses > 0 && state.cardsById[id])
@@ -538,7 +586,7 @@ function renderHome() {
     .slice(0, 5);
   $("hard-section").hidden = hardest.length === 0;
   $("hard-list").replaceChildren(...hardest.map(([id, rec]) =>
-    el("li", {}, state.cardsById[id].front, el("small", {}, `  missed ${rec.lapses}×`))));
+    el("li", {}, el("span", {}, state.cardsById[id].front), el("small", { class: "badge" }, `missed ${rec.lapses}×`))));
 }
 
 function setTopics(keys, on) {
@@ -589,18 +637,28 @@ function renderCard() {
   const card = s.card;
   const { before, after } = parseCloze(examplesOf(card)[s.example]);
 
-  $("study-count").textContent = `${s.queue.length + 1} left`;
-  $("study-topic").textContent = card.topic;
+  // The bar at the top fills as you go. Cards you miss come back, so the total can grow.
+  const left = s.queue.length + 1;
+  $("study-count").textContent = `${left} left`;
+  $("study-bar").style.width = `${Math.round((100 * s.answered) / (s.answered + left))}%`;
+  $("study-mode").textContent = s.mode === "cloze" ? "Fill the blank" : "What does it mean?";
+  $("study-topic").textContent = `${topicIcon(card.topic)} ${titleCase(card.topic)}`;
   $("study-new").hidden = !s.isNew;
 
   const front = $("card-front");
   if (s.mode === "cloze") {
     front.replaceChildren(
       el("p", { class: "sentence" }, before, el("span", { class: "blank", id: "blank" }, "_____"), after),
-      el("p", { class: "hint" }, `Meaning: ${card.back}`));
+      el("p", { class: "clue" }, el("b", {}, "Meaning"), card.back));
   } else {
     front.replaceChildren(el("p", { class: "phrase" }, card.front));
   }
+
+  // Replay the slide-in animation for each new card.
+  const box = $("card");
+  box.classList.remove("enter");
+  void box.offsetWidth;
+  box.classList.add("enter");
 
   const cloze = s.mode === "cloze";
   $("answer-form").hidden = !cloze;
@@ -634,17 +692,22 @@ function reveal() {
     // then the other example sentence.
     const { answer } = parseCloze(examples[s.example]);
     $("blank").replaceWith(el("mark", {}, answer));
-    back.append(el("p", {}, "Phrase: ", el("strong", {}, card.front)));
+    back.append(el("p", { class: "label" }, "Phrase"), el("p", { class: "answer-phrase" }, card.front));
     const typed = $("answer-input").value.trim();
     if (typed) {
       back.append(normalise(typed) === normalise(answer)
-        ? el("p", { class: "check-right" }, "✓ Correct")
-        : el("p", { class: "check-wrong" }, `✗ You typed: ${typed}`));
+        ? el("p", { class: "check check-right" }, "✓ Correct")
+        : el("p", { class: "check check-wrong" }, `✗ You typed: ${typed}`));
     }
-    back.append(...examples.filter((_, i) => i !== s.example).map((ex) => markedSentence(ex, "example")));
+    const others = examples.filter((_, i) => i !== s.example);
+    if (others.length) {
+      back.append(el("p", { class: "label" }, "Another example"), ...others.map((ex) => markedSentence(ex, "example")));
+    }
   } else {
     back.append(
+      el("p", { class: "label" }, "Meaning"),
       el("p", { class: "meaning" }, card.back),
+      el("p", { class: "label" }, "Examples"),
       ...examples.map((ex) => markedSentence(ex, "example")));
   }
 
@@ -693,9 +756,14 @@ async function finishSession() {
     return;
   }
 
-  $("done-summary").textContent =
-    `You answered ${plural(s.answered, "card")}, including ${plural(s.newCards, "new phrase")}. ` +
-    `You pressed Again ${plural(s.misses, "time")}.`;
+  // "Remembered" = the share of answers that were not Again.
+  const days = streak();
+  $("done-answered").textContent = s.answered;
+  $("done-new").textContent = s.newCards;
+  $("done-score").textContent = `${Math.round((100 * (s.answered - s.misses)) / s.answered)}%`;
+  $("done-summary").textContent = days > 1
+    ? `🔥 ${days}-day streak. Keep it going!`
+    : "Day 1 of your streak. Come back tomorrow to keep it going!";
   show("done");
 
   const status = $("done-sync");
@@ -827,6 +895,7 @@ function bindEvents() {
     radio.addEventListener("change", () => {
       state.settings.mode = radio.value;
       saveSettings();
+      $("mode-help").textContent = MODE_HELP[radio.value];
     });
   }
 

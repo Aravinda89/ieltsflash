@@ -3,17 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1f5fa8">
+  <meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1220" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <title>IELTS Flash</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236157f0'/%3E%3Cpath d='M18 5 9 18h6l-2 9 9-13h-6z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-screen="home">
   <header class="topbar">
-    <button id="brand" class="brand" type="button">IELTS Flash</button>
+    <button id="brand" class="brand" type="button">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-fill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#logo-fill)"/>
+        <path d="M18 5 9 18h6l-2 9 9-13h-6z" fill="#fff"/>
+      </svg>
+      <span>IELTS Flash</span>
+    </button>
     <button id="sync-status" class="sync" type="button" data-state="local" title="Sync now">On this device only</button>
-    <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings">⚙</button>
+    <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
   </header>
 
   <main>
@@ -21,22 +39,39 @@
     <section id="screen-home" class="screen">
       <p id="load-error" class="error" hidden></p>
 
-      <div class="stats">
-        <div class="stat"><strong id="stat-due">0</strong><span>reviews due</span></div>
-        <div class="stat"><strong id="stat-new">0</strong><span>new today</span></div>
-        <div class="stat"><strong id="stat-seen">0</strong><span>studied of <b id="stat-total">0</b></span></div>
-        <div class="stat"><strong id="stat-streak">0</strong><span>day streak</span></div>
+      <div class="hero">
+        <p id="greeting" class="greeting">Hello</p>
+        <h1 id="hero-title">Today's practice</h1>
+        <div class="today">
+          <div><strong id="stat-due">0</strong><span>reviews due</span></div>
+          <div><strong id="stat-new">0</strong><span>new phrases</span></div>
+        </div>
+        <button id="start-btn" class="start" type="button">Start studying <span aria-hidden="true">→</span></button>
+        <p id="start-note" class="start-note"></p>
       </div>
 
-      <button id="start-btn" class="primary big" type="button">Start studying</button>
-      <p id="start-note" class="muted"></p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num"><span aria-hidden="true">🔥</span><strong id="stat-streak">0</strong></div>
+          <span>day streak</span>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span aria-hidden="true">✅</span><strong id="stat-today">0</strong></div>
+          <span>answers today</span>
+        </div>
+        <div class="stat">
+          <div class="stat-num"><span aria-hidden="true">📚</span><strong id="stat-seen">0</strong></div>
+          <span>of <b id="stat-total">0</b> studied</span>
+        </div>
+      </div>
 
       <h2>Card style</h2>
-      <div class="choices" id="mode-choices">
-        <label class="choice"><input type="radio" name="mode" value="cloze"> Fill the blank</label>
-        <label class="choice"><input type="radio" name="mode" value="meaning"> Phrase → meaning</label>
-        <label class="choice"><input type="radio" name="mode" value="mixed"> Mixed</label>
+      <div class="segmented" id="mode-choices" role="radiogroup" aria-label="Card style">
+        <label><input type="radio" name="mode" value="cloze"><span>Fill the blank</span></label>
+        <label><input type="radio" name="mode" value="meaning"><span>Meaning</span></label>
+        <label><input type="radio" name="mode" value="mixed"><span>Mixed</span></label>
       </div>
+      <p id="mode-help" class="help"></p>
 
       <h2>Decks</h2>
       <div id="deck-list"></div>
@@ -50,36 +85,54 @@
     <!-- Study -->
     <section id="screen-study" class="screen" hidden>
       <div class="study-head">
-        <span id="study-count"></span>
-        <span><span id="study-new" class="tag new">New</span> <span id="study-topic" class="tag"></span></span>
+        <button id="end-btn" class="icon-btn" type="button" aria-label="End session" title="End session">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="progress" aria-hidden="true"><i id="study-bar"></i></div>
+        <span id="study-count" class="study-count"></span>
       </div>
 
-      <div class="card">
+      <div id="card" class="card">
+        <div class="card-top">
+          <span id="study-topic" class="tag"></span>
+          <span id="study-new" class="tag new">New</span>
+        </div>
+        <p id="study-mode" class="card-mode"></p>
         <div id="card-front"></div>
         <form id="answer-form" class="answer-form">
           <input id="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
                  enterkeyhint="done" placeholder="Type the missing phrase (optional)">
         </form>
-        <button id="hint-btn" class="link" type="button">Show first letters</button>
+        <button id="hint-btn" class="chip" type="button">💡 Show first letters</button>
         <div id="card-back" class="back" hidden></div>
       </div>
 
-      <button id="show-btn" class="primary big" type="button">Show answer</button>
-      <div id="rate-buttons" class="rate" hidden>
-        <button type="button" class="again" data-rating="again">Again<small></small></button>
-        <button type="button" class="hard" data-rating="hard">Hard<small></small></button>
-        <button type="button" class="good" data-rating="good">Good<small></small></button>
-        <button type="button" class="easy" data-rating="easy">Easy<small></small></button>
+      <div class="actions">
+        <button id="show-btn" class="primary big" type="button">Show answer</button>
+        <div id="rate-buttons" hidden>
+          <p class="rate-label">How well did you know it?</p>
+          <div class="rate">
+            <button type="button" class="again" data-rating="again">Again<small></small></button>
+            <button type="button" class="hard" data-rating="hard">Hard<small></small></button>
+            <button type="button" class="good" data-rating="good">Good<small></small></button>
+            <button type="button" class="easy" data-rating="easy">Easy<small></small></button>
+          </div>
+        </div>
       </div>
-      <p class="keys">Keys: Enter = show answer · 1 Again · 2 Hard · 3 Good · 4 Easy</p>
-      <button id="end-btn" class="link end" type="button">End session</button>
+      <p class="keys"><kbd>Enter</kbd> show answer · <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy</p>
     </section>
 
     <!-- Session finished -->
     <section id="screen-done" class="screen" hidden>
       <div class="card done">
+        <div class="done-emoji" aria-hidden="true">🎉</div>
         <h1>Well done!</h1>
-        <p id="done-summary"></p>
+        <p id="done-summary" class="done-summary"></p>
+        <div class="done-stats">
+          <div><strong id="done-answered">0</strong><span>answers</span></div>
+          <div><strong id="done-new">0</strong><span>new phrases</span></div>
+          <div><strong id="done-score">0%</strong><span>remembered</span></div>
+        </div>
         <p id="done-sync" class="note"></p>
       </div>
       <button id="done-home" class="primary big" type="button">Back to home</button>
@@ -87,27 +140,44 @@
 
     <!-- Settings -->
     <section id="screen-settings" class="screen" hidden>
-      <form id="settings-form">
-        <h2>Study</h2>
-        <label class="field"><span>New cards per day</span>
-          <input id="set-new-limit" type="number" min="0" max="100" inputmode="numeric"></label>
+      <div class="page-head">
+        <button id="settings-back" class="back-btn" type="button">← Back</button>
+        <h1>Settings</h1>
+      </div>
 
-        <h2>GitHub sync</h2>
-        <p class="note">Your progress is saved to <code>data/progress.json</code> in your GitHub repository,
-          so your phone and laptop stay in step. The token is stored only in this browser.</p>
-        <label class="field"><span>GitHub username (owner)</span>
-          <input id="set-owner" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        <label class="field"><span>Repository name</span>
-          <input id="set-repo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-        <label class="field"><span>Branch</span>
-          <input id="set-branch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="main"></label>
-        <label class="field"><span>Personal access token</span>
-          <input id="set-token" type="password" autocomplete="off" spellcheck="false"></label>
+      <form id="settings-form">
+        <div class="panel">
+          <h2>Study</h2>
+          <label class="field"><span>New cards per day</span>
+            <input id="set-new-limit" type="number" min="0" max="100" inputmode="numeric"></label>
+        </div>
+
+        <div class="panel">
+          <h2>GitHub sync</h2>
+          <p class="note">Your progress is saved to <code>data/progress.json</code> in your GitHub repository,
+            so your phone and laptop stay in step. The token is stored only in this browser.</p>
+          <label class="field"><span>GitHub username (owner)</span>
+            <input id="set-owner" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>Repository name</span>
+            <input id="set-repo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>Branch</span>
+            <input id="set-branch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="main"></label>
+          <label class="field"><span>Personal access token</span>
+            <input id="set-token" type="password" autocomplete="off" spellcheck="false"></label>
+          <details class="help-box">
+            <summary>How do I get a token?</summary>
+            <ol>
+              <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+              <li>Repository access: <b>Only select repositories</b>, and pick this app's repository.</li>
+              <li>Permissions: <b>Contents</b> → <b>Read and write</b>.</li>
+              <li>Generate the token, copy it and paste it above.</li>
+            </ol>
+          </details>
+        </div>
 
         <button class="primary big" type="submit">Save and sync</button>
         <p id="settings-msg" class="muted"></p>
         <button id="forget-token" class="link danger" type="button">Remove the token from this device</button>
-        <button id="settings-back" class="link end" type="button">← Back</button>
       </form>
     </section>
   </main>
