@@ -16,6 +16,8 @@
     list of topics; the cards for a topic are in vocab/<deck id>/<topic>.json.
   - Your progress (the review schedule, and the phrases you marked as learned) is saved in this
     browser after every answer, and synced to data/progress.json in your GitHub repository.
+  - Narration (the 🔊 buttons, Play all, Auto-play, the Listening exercise) uses the browser's
+    own English voices, so it needs no audio files. The voice is picked in Settings.
 */
 
 // ---------- Things you might want to change ----------
@@ -49,6 +51,7 @@ const EXERCISES = {
   blank: "Fill in the blank",     // an example sentence with the phrase missing: pick it from four
   meaning: "Pick the meaning",    // a phrase: pick its meaning from four
   build: "Build the phrase",      // an example sentence with the phrase missing: put its words in order
+  listen: "Listening",            // hear an example sentence: pick the phrase you heard (needs a voice)
 };
 const EXERCISE_ROUND = 10;        // exercises in one round
 
@@ -61,6 +64,9 @@ const DEFAULT_SETTINGS = {
   examples: true,          // word list: show the example sentences
   hideLearned: false,      // word list: hide the phrases marked as learned
   skipLearned: false,      // practise: leave out the phrases marked as learned
+  voice: "",               // narration: the chosen voice (its voiceURI), or "" for the best British one
+  slow: false,             // narration: read more slowly
+  autoplay: false,         // flashcards: read the answer aloud when it is shown
   topic: {},               // the topic picked on each deck's page: { deck id: topic name, "all" or "missed" }
 };
 
@@ -98,6 +104,9 @@ const ICON = {
   cards: svg(18, '<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
   shuffle: svg(18, '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>'),
   check: svg(16, '<polyline points="20 6 9 17 4 12"/>'),
+  sound: svg(18, '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'),
+  play: svg(16, '<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>'),
+  stop: svg(16, '<rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/>'),
 };
 
 // The app's logo: a white bolt on a rounded square.
@@ -420,7 +429,8 @@ function streak() {
 
 // =====================================================================
 // Exercises, made from the cards with no extra writing. Each one is an object:
-//   blank    { type, sentence: { before, after, inSentence }, answer, choices }
+//   blank    { type, sentence: { text, before, after, inSentence }, answer, choices }
+//   listen   { type, sentence, answer, choices }   (the same as blank, but you hear the sentence)
 //   meaning  { type, answer, choices }
 //   build    { type, sentence, answer, tiles }   (tiles: the phrase's words, mixed up)
 // plus what you did: picked (the choice you tapped), placed (tiles in order), done, ok.
@@ -459,7 +469,7 @@ function makeExercise(type, card) {
   for (const example of shuffle([...examplesOf(card)])) {
     const { before, answer, after } = parseCloze(example);
     const sentence = { text: example, before, after, inSentence: answer };
-    if (type === "blank") {
+    if (type === "blank" || type === "listen") {
       // The choices are phrases as you learn them (the sentence may use another form, like "poses").
       const wrong = pickTexts(others.map((c) => c.front),
         (t) => normalise(t) === normalise(card.front) || normalise(example).includes(normalise(t)), 3);
@@ -477,7 +487,183 @@ function makeExercise(type, card) {
 
 // The exercise types a card can make.
 function exerciseTypesFor(card, allowed) {
-  return allowed.filter((type) => makeExercise(type, card));
+  return allowed.filter((type) => (type !== "listen" || canSpeak()) && makeExercise(type, card));
+}
+
+
+// =====================================================================
+// Narration: the browser's own English voices read phrases and sentences
+// aloud (the Web Speech API), so there are no audio files. Each device has
+// its own voices; the one you pick in Settings is kept on that device.
+// =====================================================================
+
+const ACCENTS = { GB: "British", US: "American", AU: "Australian", CA: "Canadian", IE: "Irish", NZ: "New Zealand", IN: "Indian", ZA: "South African" };
+const SAMPLE_SENTENCE = "Rising sea levels pose a serious threat to low-lying coastal cities.";
+
+const speech = {
+  ok: "speechSynthesis" in window,
+  voices: [],         // this device's English voices, British first
+  checked: false,     // true once the browser has listed its voices (it can take a moment)
+  run: 0,             // goes up each time something new starts, so an older one stops
+  button: null,       // the play button lit up while it speaks
+  current: null,      // the sentence being spoken (kept, or some browsers lose its "end" event)
+  playAll: null,      // Play all in the word list: { ids: [card ids], i }
+};
+
+function accentOf(voice) {
+  const region = (voice.lang.split(/[-_]/)[1] || "").toUpperCase();
+  return ACCENTS[region] || "Other English";
+}
+
+function loadVoices() {
+  if (!speech.ok) return;
+  const all = speechSynthesis.getVoices();
+  if (!all.length) return;
+  speech.checked = true;
+  // Natural-sounding voices first (their names say so), within each accent.
+  const rank = (v) => (/natural|online|google|enhanced|premium|siri/i.test(v.name) ? 0 : 1);
+  const order = Object.values(ACCENTS);
+  const accentRank = (v) => (order.includes(accentOf(v)) ? order.indexOf(accentOf(v)) : order.length);
+  speech.voices = all.filter((v) => /^en([-_]|$)/i.test(v.lang))
+    .sort((a, b) => accentRank(a) - accentRank(b) || rank(a) - rank(b) || a.name.localeCompare(b.name));
+}
+
+// False only when we know this device has no English voice.
+function canSpeak() {
+  return speech.ok && !(speech.checked && !speech.voices.length);
+}
+
+// The voice picked in Settings, or the best British one.
+function currentVoice() {
+  return speech.voices.find((v) => v.voiceURI === state.settings.voice) || speech.voices[0] || null;
+}
+
+function lightButton(button) {
+  speech.button?.classList.remove("on");
+  speech.button = button || null;
+  speech.button?.classList.add("on");
+}
+
+// Read some texts one after another, lighting a play button meanwhile, then call done.
+function say(texts, button, done) {
+  if (!canSpeak()) return;
+  speech.run++;
+  const run = speech.run;
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  lightButton(button);
+  const voice = currentVoice();
+  const next = (i) => {
+    if (run !== speech.run) return;   // something else started, or it was stopped
+    if (i >= texts.length) {
+      lightButton(null);
+      done?.();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(texts[i]);
+    if (voice) u.voice = voice;
+    u.lang = voice?.lang || "en-GB";
+    u.rate = state.settings.slow ? 0.7 : 0.95;
+    u.onend = () => setTimeout(() => next(i + 1), 250);
+    u.onerror = (e) => { if (run === speech.run && !/interrupt|cancel/.test(e.error)) stopSpeech(); };
+    speech.current = u;
+    speechSynthesis.speak(u);
+  };
+  next(0);
+}
+
+// Stop whatever is being read, Play all too.
+function stopSpeech() {
+  speech.run++;
+  if (speech.ok && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  lightButton(null);
+  if (speech.playAll) {
+    speech.playAll = null;
+    app.querySelectorAll(".card.on").forEach((el) => el.classList.remove("on"));
+    const b = $('[data-act="play-all"]');
+    if (b) b.innerHTML = playAllLabel();
+  }
+}
+
+// A sentence as it is read: without the {{ }} marks.
+function plainSentence(example) {
+  const { before, answer, after } = parseCloze(example);
+  return before + answer + after;
+}
+
+// A small play button that reads a text. Nothing when this device has no English voice.
+function playHTML(text, label, extra = "") {
+  if (!canSpeak()) return "";
+  return `<button class="play${extra}" type="button" data-act="say" data-text="${esc(text)}" aria-label="${label}" title="${label}">${ICON.sound}</button>`;
+}
+
+// An example sentence with the phrase highlighted, and its play button.
+function sentenceHTML(example) {
+  return `<div class="srow"><p class="sentence">${markedHTML(example)}</p>${playHTML(plainSentence(example), "Listen to the sentence")}</div>`;
+}
+
+// A phrase (class "phrase" or "wp") with its play button.
+function phraseHTML(card, cls) {
+  return `<div class="prow"><p class="${cls}">${esc(card.front)}</p>${playHTML(card.front, "Listen to the phrase")}</div>`;
+}
+
+// ——— Play all (word list): each card as shown, the phrase, then its meaning and examples if they are on ———
+
+function playAllLabel() {
+  return speech.playAll ? `${ICON.stop} Stop` : `${ICON.play} Play all`;
+}
+
+function startPlayAll() {
+  const ids = [...app.querySelectorAll("#sections .card")].map((el) => el.dataset.id);
+  if (!ids.length) return;
+  stopSpeech();
+  speech.playAll = { ids, i: 0 };
+  $('[data-act="play-all"]').innerHTML = playAllLabel();
+  playAllStep();
+}
+
+function playAllStep() {
+  const p = speech.playAll;
+  app.querySelectorAll(".card.on").forEach((el) => el.classList.remove("on"));
+  if (!p) return;
+  if (p.i >= p.ids.length) {
+    stopSpeech();
+    return;
+  }
+  const card = state.cardsById[p.ids[p.i++]];
+  const el = document.getElementById(`w-${card.id}`);
+  if (el) {
+    el.classList.add("on");
+    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  const texts = [card.front];
+  if (state.settings.meanings) texts.push(card.back);
+  if (state.settings.examples) texts.push(...examplesOf(card).map(plainSentence));
+  say(texts, el?.querySelector(".play"), () => setTimeout(() => { if (speech.playAll === p) playAllStep(); }, 500));
+}
+
+// ——— Flashcards: the answer, read aloud when Auto-play is on ———
+
+// Fill the blank: the whole sentence. Meaning: the phrase and what it means.
+function sayAnswer(card) {
+  const r = state.round;
+  const texts = r.mode === "cloze" ? [plainSentence(examplesOf(card)[r.example])] : [card.front, card.back];
+  say(texts, $("#flash .play"));
+}
+
+// An exercise: the sentence it used (or, for "Pick the meaning", the phrase and its meaning).
+function sayExercise(card) {
+  const x = state.round.ex;
+  say(x.sentence ? [plainSentence(x.sentence.text)] : [card.front, card.back], $("#stage .play"));
+}
+
+if (speech.ok) {
+  loadVoices();
+  speechSynthesis.addEventListener("voiceschanged", () => {
+    const before = canSpeak();
+    loadVoices();
+    if (state.page.name === "settings") fillVoices();
+    else if (before !== canSpeak() && state.decks.length) rerender();   // no English voice after all: hide the buttons
+  });
 }
 
 
@@ -700,6 +886,7 @@ function decodePart(part) {
 function route() {
   const [a, b, c] = location.hash.replace(/^#\/?/, "").split("/").map(decodePart);
   if (state.round?.answered && state.changes) syncNow();   // leaving a round: save it
+  stopSpeech();
   state.round = null;
   state.search = "";
 
@@ -943,12 +1130,18 @@ function countHTML() {
 function wordListHTML() {
   const s = state.settings;
   const toggle = (opt, label) => `<button class="vt" data-act="toggle" data-opt="${opt}" aria-pressed="${s[opt]}">${label}</button>`;
+  // Listening: read the list aloud, card by card (only when this device has an English voice).
+  const voice = canSpeak() ? `<div class="vplay">
+      <button class="vt plain all" data-act="play-all">${playAllLabel()}</button>
+      ${toggle("slow", "Slow voice")}
+    </div>` : "";
   return `
 <main class="wrap list">
   <div class="vopts" role="group" aria-label="What to show">
     ${toggle("meanings", "Meanings")}${toggle("examples", "Examples")}${toggle("hideLearned", "Hide learned")}
     <input class="search" type="search" data-input="search" placeholder="Search phrases" aria-label="Search phrases" value="${esc(state.search)}">
   </div>
+  ${voice}
   ${s.meanings ? "" : '<p class="hint">Meanings are hidden. Say what each phrase means, then tap the card to check.</p>'}
   <div id="sections">${sectionsHTML()}</div>
 </main>`;
@@ -984,11 +1177,11 @@ function wordCardHTML(card) {
     when = days <= 0 ? "Review today" : days === 1 ? "Review tomorrow" : `Review in ${formatInterval(days)}`;
   }
   return `
-<article class="card${learned ? " done" : ""}" data-act="peek">
-  <p class="wp">${esc(card.front)}</p>
+<article class="card${learned ? " done" : ""}" id="w-${esc(card.id)}" data-id="${esc(card.id)}" data-act="peek">
+  ${phraseHTML(card, "wp")}
   <p class="wm">${esc(card.back)}</p>
   <p class="peek">Tap to show the meaning</p>
-  <div class="ex">${examplesOf(card).map((ex) => `<p class="sentence">${markedHTML(ex)}</p>`).join("")}</div>
+  <div class="ex">${examplesOf(card).map(sentenceHTML).join("")}</div>
   <div class="foot">
     <button class="learn" data-act="mark" data-id="${esc(card.id)}" aria-pressed="${learned}">${ICON.check} ${learned ? "Learned" : "Mark as learned"}</button>
     ${when ? `<span class="when">${when}</span>` : ""}
@@ -1009,25 +1202,30 @@ function studyButtonsHTML() {
 function flashShellHTML() {
   const s = state.settings;
   let bar;
+  // Auto-play: read the answer aloud (only when this device has an English voice).
+  const auto = canSpeak()
+    ? `<button class="vt" data-act="toggle" data-opt="autoplay" aria-pressed="${s.autoplay}" title="Read the answer aloud">Auto-play</button>` : "";
   if (s.study === "exercises") {
-    // Which exercise: Mixed, or one type.
-    const types = ["mixed", ...Object.keys(EXERCISES)].map((t) =>
-      `<button class="chip" data-act="exercise" data-type="${t}" aria-pressed="${s.exercise === t}">${t === "mixed" ? "Mixed" : EXERCISES[t]}</button>`).join("");
+    // Which exercise: Mixed, or one type (Listening needs a voice).
+    const picked = pickedExercise();
+    const types = ["mixed", ...Object.keys(EXERCISES)].filter((t) => t !== "listen" || canSpeak()).map((t) =>
+      `<button class="chip" data-act="exercise" data-type="${t}" aria-pressed="${picked === t}">${t === "mixed" ? "Mixed" : EXERCISES[t]}</button>`).join("");
     bar = `<div class="dtypes" role="group" aria-label="Exercise">${types}</div>
-    <div class="opts"><button class="vt plain" data-act="reshuffle">${ICON.shuffle} New round</button></div>`;
+    <div class="opts">${auto}<button class="vt plain" data-act="reshuffle">${ICON.shuffle} New round</button></div>`;
   } else {
     const modes = Object.keys(MODE_NAMES).map((m) =>
       `<button data-act="mode" data-mode="${m}" aria-pressed="${s.mode === m}">${MODE_NAMES[m]}</button>`).join("");
     bar = `<div class="seg2 modes" role="group" aria-label="Card front">${modes}</div>
     ${s.study === "practise" ? `<div class="opts">
       <button class="vt" data-act="toggle" data-opt="skipLearned" aria-pressed="${s.skipLearned}">Skip learned</button>
-      <button class="vt plain" data-act="reshuffle">${ICON.shuffle} Reshuffle</button>
-    </div>` : ""}`;
+      ${auto}<button class="vt plain" data-act="reshuffle">${ICON.shuffle} Reshuffle</button>
+    </div>` : auto ? `<div class="opts">${auto}</div>` : ""}`;
   }
+  const listen = canSpeak() ? " · P to listen" : "";
   const keys = {
-    review: "Keys: Enter to show the answer · 1 Again · 2 Hard · 3 Good · 4 Easy",
-    practise: "Keys: Enter to show the answer · 1 or ← Again · 2 or → Got it",
-    exercises: "Keys: 1 to 4 to choose · Enter for the next one",
+    review: `Keys: Enter to show the answer · 1 Again · 2 Hard · 3 Good · 4 Easy${listen}`,
+    practise: `Keys: Enter to show the answer · 1 or ← Again · 2 or → Got it${listen}`,
+    exercises: `Keys: 1 to 4 to choose · Enter for the next one${listen}`,
   };
   return `
 <section class="wrap fc" aria-label="Flashcards">
@@ -1041,11 +1239,18 @@ function flashShellHTML() {
 </section>`;
 }
 
+// The exercise type picked in the chips, or "mixed" (also when it is Listening and there is no voice).
+function pickedExercise() {
+  const t = state.settings.exercise;
+  return t in EXERCISES && (t !== "listen" || canSpeak()) ? t : "mixed";
+}
+
 // A flashcard round: the card ids to go through, in order. A card you miss is put back a few cards later.
 function buildRound(onlyIds) {
   const kind = onlyIds ? "practise" : state.settings.study;
   let queue;
   const exerciseTypes = {};   // exercises: the type each card gets
+  stopSpeech();
   if (onlyIds) {
     queue = shuffle([...onlyIds]);
   } else if (kind === "review") {
@@ -1053,7 +1258,8 @@ function buildRound(onlyIds) {
     queue = mixIn(shuffle(due.map((c) => c.id)), fresh.map((c) => c.id));
   } else if (kind === "exercises") {
     // Ten random cards, each with an exercise it can make.
-    const allowed = state.settings.exercise === "mixed" ? Object.keys(EXERCISES) : [state.settings.exercise];
+    const picked = pickedExercise();
+    const allowed = picked === "mixed" ? Object.keys(EXERCISES) : [picked];
     queue = [];
     for (const card of shuffle([...pageCards()])) {
       const types = exerciseTypesFor(card, allowed);
@@ -1121,6 +1327,14 @@ function renderStage() {
   // Put the cursor in the answer box on laptops (not on phones, where it would pop up the keyboard).
   const input = $("#answer-input");
   if (input && matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
+
+  // Listening with Auto-play on: play the sentence once when the exercise appears.
+  const x = r.ex;
+  if (r.kind === "exercises" && x?.type === "listen" && !x.done && !x.played && state.settings.autoplay &&
+      navigator.userActivation?.hasBeenActive !== false) {
+    x.played = true;
+    say([plainSentence(x.sentence.text)], $("#stage .play"));
+  }
 }
 
 function flashHTML(card) {
@@ -1147,8 +1361,8 @@ function flashHTML(card) {
   if (!r.rev) {
     return `
 <div class="flash" id="flash" data-act="flip" role="button" tabindex="0" aria-label="Show the answer">${head}
-  <div class="front center">
-    <p class="phrase">${esc(card.front)}</p>
+  <div class="front">
+    ${phraseHTML(card, "phrase")}
     <p class="tap">What does it mean? Think of it, then tap to check.</p>
   </div>
 </div>`;
@@ -1162,16 +1376,16 @@ function flashHTML(card) {
     const check = !typed ? ""
       : normalise(typed) === normalise(answer) ? '<p class="check ok">✓ Correct</p>'
       : `<p class="check no">✗ You typed: ${esc(typed)}</p>`;
-    top = `<p class="sentence">${markedHTML(examples[r.example])}</p>${check}<hr>`;
+    top = `${sentenceHTML(examples[r.example])}${check}<hr>`;
     others = examples.filter((_, i) => i !== r.example);
   }
   return `
 <div class="flash rev" id="flash">${head}
   <div class="ans">
     ${top}
-    <p class="phrase">${esc(card.front)}</p>
+    ${phraseHTML(card, "phrase")}
     <p class="meaning">${esc(card.back)}</p>
-    ${others.length ? `<div class="ex">${others.map((ex) => `<p class="sentence">${markedHTML(ex)}</p>`).join("")}</div>` : ""}
+    ${others.length ? `<div class="ex">${others.map(sentenceHTML).join("")}</div>` : ""}
   </div>
 </div>`;
 }
@@ -1202,9 +1416,10 @@ function cardHeadHTML(card, tag) {
 function exerciseHTML(card) {
   const x = state.round.ex;
   const head = cardHeadHTML(card, `<span class="stag">${EXERCISES[x.type]}</span>`);
-  // The example sentence with a gap, filled in once you have answered.
-  const gap = x.done ? `<mark>${esc(x.sentence?.inSentence)}</mark>` : '<span class="blank">_____</span>';
-  const sentence = x.sentence ? `<p class="sentence">${esc(x.sentence.before)}${gap}${esc(x.sentence.after)}</p>` : "";
+  // The example sentence with a gap, filled in (with a play button) once you have answered.
+  let sentence = "";
+  if (x.sentence && x.done) sentence = sentenceHTML(x.sentence.text);
+  else if (x.sentence) sentence = `<p class="sentence">${esc(x.sentence.before)}<span class="blank">_____</span>${esc(x.sentence.after)}</p>`;
 
   let body;
   if (x.type === "build") {
@@ -1220,9 +1435,15 @@ function exerciseHTML(card) {
       const mark = !x.done ? "" : text === x.answer ? " ok" : k === x.picked ? " no" : "";
       return `<button class="choice${mark}" data-act="pick" data-k="${k}"${x.done ? ' aria-disabled="true"' : ""}><span class="kn" aria-hidden="true">${k + 1}</span><span>${esc(text)}</span></button>`;
     }).join("");
-    body = x.type === "meaning"
-      ? `<div class="front center"><p class="phrase">${esc(card.front)}</p>${x.done ? "" : '<p class="tap">What does it mean?</p>'}</div>`
-      : `${sentence}${x.done ? "" : '<p class="tap">Pick the phrase that fills the gap.</p>'}`;
+    if (x.type === "meaning") {
+      body = `<div class="front">${phraseHTML(card, "phrase")}${x.done ? "" : '<p class="tap">What does it mean?</p>'}</div>`;
+    } else if (x.type === "listen" && !x.done) {
+      // Listening: the sentence is not shown until you answer.
+      body = `<div class="front listen">${playHTML(plainSentence(x.sentence.text), "Listen to the sentence", " big")}
+        <p class="tap">Listen to the sentence, then pick the phrase you heard.</p></div>`;
+    } else {
+      body = `${sentence}${x.done ? "" : '<p class="tap">Pick the phrase that fills the gap.</p>'}`;
+    }
     body += `<div class="choices${x.type === "meaning" ? " long" : ""}">${choices}</div>`;
   }
 
@@ -1234,8 +1455,8 @@ function exerciseHTML(card) {
     answer = `
   <div class="ans">
     <p class="verdict${x.ok ? "" : " no"}">${said}</p>
-    ${x.type === "meaning" ? "" : `<p class="phrase">${esc(card.front)}</p><p class="meaning">${esc(card.back)}</p>`}
-    <div class="ex">${examples.map((ex) => `<p class="sentence">${markedHTML(ex)}</p>`).join("")}</div>
+    ${x.type === "meaning" ? "" : `${phraseHTML(card, "phrase")}<p class="meaning">${esc(card.back)}</p>`}
+    <div class="ex">${examples.map(sentenceHTML).join("")}</div>
   </div>`;
   }
   const button = x.done
@@ -1253,6 +1474,7 @@ function exerciseDone(ok, picked) {
   // A little buzz on phones that support it (allowed only after you have tapped the page).
   if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ok ? 12 : [20, 40, 20]);
   renderStage();
+  if (state.settings.autoplay) sayExercise(currentCard());
 }
 
 function pickChoice(k) {
@@ -1350,6 +1572,7 @@ function reveal() {
   if (input) r.typed = input.value;
   r.rev = true;
   renderStage();
+  if (state.settings.autoplay) sayAnswer(currentCard());
 }
 
 function giveHint() {
@@ -1409,6 +1632,7 @@ function practiseAnswer(ok) {
 
 function nextCard() {
   const r = state.round;
+  stopSpeech();
   r.pos++;
   const finished = r.pos >= r.queue.length;
   if (!finished) startCard();
@@ -1466,6 +1690,16 @@ function settingsHTML() {
       <p class="fine">New phrases added to Review each day, across all decks. Phrases you marked as learned in the word list come first.</p>
     </section>
     <section>
+      <h2>Voice</h2>
+      <p class="fine">The 🔊 buttons, Play all and Auto-play read phrases and sentences aloud with this device's own voices.
+        Each device has different ones, so pick one on each.</p>
+      <div class="vrow" id="voice-row">
+        <label class="field"><span>Voice</span><select id="set-voice"></select></label>
+        <button class="vt plain" type="button" data-act="test-voice">${ICON.play} Listen</button>
+      </div>
+      <p class="fine" id="voice-note"></p>
+    </section>
+    <section>
       <h2>GitHub sync</h2>
       <p class="fine">Your progress is saved to <code>data/progress.json</code> in your GitHub repository,
         so your phone and laptop stay in step. The token is stored only in this browser.</p>
@@ -1505,6 +1739,32 @@ function fillSettings() {
   $("#set-branch").value = saved.branch || "main";
   $("#set-token").placeholder = saved.token ? "Saved on this device (leave empty to keep it)" : "Paste your token here";
   $("#forget-token").hidden = !saved.token;
+  fillVoices();
+}
+
+// The voice list: "Automatic", then this device's English voices grouped by accent.
+function fillVoices() {
+  const select = $("#set-voice");
+  if (!select) return;
+  const note = $("#voice-note");
+  $("#voice-row").hidden = !canSpeak();
+  if (!speech.ok) {
+    note.textContent = "This browser can't read aloud. Try Chrome, Edge or Safari.";
+    return;
+  }
+  if (!canSpeak()) {
+    note.textContent = "No English voice found on this device. Add one in your device's speech or text-to-speech settings, then reload the page.";
+    return;
+  }
+  const groups = {};
+  for (const v of speech.voices) (groups[accentOf(v)] ||= []).push(v);
+  const auto = speech.voices[0] ? `Automatic (${speech.voices[0].name})` : "Automatic";
+  select.innerHTML = `<option value="">${esc(auto)}</option>` + Object.entries(groups).map(([accent, voices]) =>
+    `<optgroup label="${esc(accent)}">${voices.map((v) => `<option value="${esc(v.voiceURI)}">${esc(v.name)}</option>`).join("")}</optgroup>`).join("");
+  select.value = speech.voices.some((v) => v.voiceURI === state.settings.voice) ? state.settings.voice : "";
+  note.textContent = groups.British
+    ? "British voices come first: most IELTS recordings use British English."
+    : "There is no British English voice on this device. You can add one in your device's speech settings.";
 }
 
 async function saveSettingsForm() {
@@ -1651,6 +1911,20 @@ function onClick(event) {
       buildRound([...state.round.tricky]);
       rerender();
       break;
+    case "say":             // a play button: read its text (tap again to stop)
+      if (el.classList.contains("on")) stopSpeech();
+      else {
+        stopSpeech();
+        say([el.dataset.text], el);
+      }
+      break;
+    case "play-all":
+      if (speech.playAll) stopSpeech();
+      else startPlayAll();
+      break;
+    case "test-voice":
+      say([SAMPLE_SENTENCE], el);
+      break;
     case "sync":
       syncNow();
       break;
@@ -1665,6 +1939,10 @@ function onInput(event) {
   if (target.dataset.input === "search") {
     state.search = target.value;
     $("#sections").innerHTML = sectionsHTML();
+  } else if (target.id === "set-voice") {
+    state.settings.voice = target.value;
+    saveSettings();
+    say([SAMPLE_SENTENCE], $('[data-act="test-voice"]'));
   } else if (target.id === "answer-input" && state.round) {
     state.round.typed = target.value;
   }
@@ -1686,6 +1964,11 @@ function onKey(event) {
   const enter = key === "Enter" || key === " ";
   if (enter && event.target.closest?.("button, a")) return;         // a focused button handles Enter itself
 
+  if (key === "p" || key === "P") {                                 // play the sentence or phrase on the card
+    const play = $("#stage .play");
+    if (play) { event.preventDefault(); play.click(); }
+    return;
+  }
   if (r.kind === "exercises") {
     if (!r.ex.done && /^[1-4]$/.test(key)) { event.preventDefault(); pickChoice(Number(key) - 1); }
     else if (r.ex.done && enter) { event.preventDefault(); nextExercise(); }

@@ -61,6 +61,8 @@ an **⚠️ Often missed** chip collects those phrases.
   Phrases you mark come first when Review gives you new cards.
 - Turn off **Meanings** to test yourself: tap a card to see its meaning. **Examples** works the same way.
   **Hide learned** leaves only the phrases you are still working on. Search finds a phrase by its words or meaning.
+- 🔊 next to a phrase or sentence reads it aloud. **Play all** reads the list card by card: the phrase,
+  then its meaning and examples if they are switched on. **Slow voice** reads more slowly.
 - Reading the word list does not change your review schedule.
 
 ### Flashcards: review, practise and exercises
@@ -77,13 +79,23 @@ an **⚠️ Often missed** chip collects those phrases.
   - **Pick the meaning**: a phrase; pick its meaning from four.
   - **Build the phrase**: an example sentence with the phrase missing; tap its words in the right order
     (only phrases of three words or more).
+  - **Listening**: hear an example sentence (tap the big button); pick the phrase you heard.
 
   *Show me* gives the answer. One you get wrong comes back once later in the round.
+- **Auto-play** reads the answer aloud when you turn a card (the whole sentence, or the phrase and its meaning),
+  reads the sentence after you answer an exercise, and plays each Listening sentence by itself.
 - The card front (in Review and Practise) can be **Fill the blank** (read a sentence and the meaning, say or type the missing phrase;
   the answer shows the other example), **Meaning** (see the phrase, recall what it means) or **Mixed**.
 - Laptop keys: `Enter` shows the answer, `1`–`4` rate it in Review, `1` / `2` (or `←` / `→`) in Practise;
-  in Exercises `1`–`4` choose and `Enter` goes on.
+  in Exercises `1`–`4` choose and `Enter` goes on. `P` plays the sentence or phrase on the card.
 - Every answer is saved as you give it, so you can leave a round at any time.
+
+### The voice
+
+The app reads aloud with the browser's own voices, so it needs no sound files and works offline on most devices.
+Each device has its own voices: pick one in **Settings → Voice** on each (British voices are listed first,
+and *Automatic* picks the best British one there is). If a device has no English voice, the 🔊 buttons,
+Play all, Auto-play and Listening are hidden; add a voice in the device's speech settings.
 
 ## One-time setup on GitHub
 

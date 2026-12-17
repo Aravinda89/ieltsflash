@@ -130,7 +130,7 @@ main.list { padding-block: 18px 8px; }
 .wp { font: 700 21px/1.3 var(--serif); }
 .wm { color: var(--mut); font-size: 15.5px; margin-top: -4px; }
 .ex { background: var(--soft); border-radius: 14px; padding: 10px 14px; display: grid; gap: 8px; }
-.ex .sentence + .sentence { padding-top: 8px; border-top: 1px solid var(--line); }
+.ex > * + * { padding-top: 8px; border-top: 1px solid var(--line); }
 .sentence { font: 17px/1.55 var(--serif); }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: auto; }
 .learn { min-height: 40px; padding: 0 14px 0 12px; border-radius: 999px; background: transparent; border: 1.5px solid var(--line); color: var(--ink); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
@@ -146,6 +146,23 @@ main.list { padding-block: 18px 8px; }
 .nomeaning .list .card:not(.open) .wm { display: none; }
 .nomeaning .list .card:not(.open) .peek { display: block; }
 .noex .list .card:not(.open) .ex { display: none; }
+
+/* ——— Narration: play buttons next to phrases and sentences, Play all ——— */
+.prow, .srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.srow { align-items: flex-start; }
+.prow > p, .srow > p { flex: 1; min-width: 0; }
+.play { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--acci); transition: background-color .15s, color .15s; }
+.srow .play { width: 32px; height: 32px; margin-top: 1px; background: transparent; color: var(--mut); }
+.srow .play svg { width: 16px; height: 16px; }
+.play:hover { color: var(--acci); background: color-mix(in srgb, var(--acci) 16%, var(--card)); }
+.play.on { background: var(--acc); color: #fff; }
+.play.on svg { animation: blink 1s ease-in-out infinite; }
+.play.big { width: 92px; height: 92px; background: var(--primary); color: #fff; box-shadow: 0 10px 24px -10px rgba(80, 60, 220, .8); }
+.play.big svg { width: 38px; height: 38px; }
+.front.listen { align-items: center; text-align: center; }
+.vplay { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.vt.all { background: var(--acc); color: #fff; border-color: var(--acc); font-weight: 600; }
+.card.on { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 25%, transparent), var(--shadow); }
 
 /* ——— Flashcards ——— */
 .fc { padding-block: 18px 8px; }
@@ -276,8 +293,11 @@ main.list { padding-block: 18px 8px; }
 .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px 16px; margin-top: 14px; }
 .field { display: grid; gap: 5px; font-size: 14px; font-weight: 500; color: var(--mut); }
 .field.short { max-width: 220px; margin-bottom: 8px; }
-input { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; min-height: 46px; transition: border-color .15s, background-color .15s; }
-input:focus { background: var(--card); border-color: var(--acc); outline: none; }
+input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; min-height: 46px; transition: border-color .15s, background-color .15s; }
+input:focus, select:focus { background: var(--card); border-color: var(--acc); outline: none; }
+.vrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin: 14px 0 8px; }
+.vrow .field { flex: 1 1 260px; max-width: 460px; }
+.vrow .vt { min-height: 46px; }
 .help { margin-top: 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 14px; }
 .help summary { cursor: pointer; font-weight: 700; color: var(--acci); min-height: 28px; }
 .help ol { margin: 8px 0 4px; padding-left: 20px; display: grid; gap: 6px; }
