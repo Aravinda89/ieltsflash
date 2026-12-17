@@ -1,0 +1,8 @@
+# Personal notes for Claude: kept on this computer, not published in the public repo
+CLAUDE.md
+.claude/settings.local.json
+
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+.vscode/

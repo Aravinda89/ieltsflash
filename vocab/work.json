@@ -1,0 +1,268 @@
+[
+  {
+    "id": "work-001",
+    "front": "job satisfaction",
+    "back": "the feeling of enjoying your job",
+    "example": "Many employees value {{job satisfaction}} more than a high salary.",
+    "topic": "work"
+  },
+  {
+    "id": "work-002",
+    "front": "job security",
+    "back": "knowing that your job is safe and you will not lose it",
+    "example": "Temporary contracts offer little {{job security}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-003",
+    "front": "achieve a healthy work-life balance",
+    "back": "to divide your time well between work and your private life",
+    "example": "Flexible hours help parents {{achieve a healthy work-life balance}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-004",
+    "front": "work remotely",
+    "back": "to work from home or another place away from the office",
+    "example": "Since the pandemic, millions of people {{work remotely}} at least part of the week.",
+    "topic": "work"
+  },
+  {
+    "id": "work-005",
+    "front": "flexible working hours",
+    "back": "when employees can choose when they start and finish work",
+    "example": "{{Flexible working hours}} can increase staff loyalty.",
+    "topic": "work"
+  },
+  {
+    "id": "work-006",
+    "front": "climb the career ladder",
+    "back": "to move to higher positions in your job over time",
+    "example": "Women still face barriers as they try to {{climb the career ladder}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-007",
+    "front": "career prospects",
+    "back": "your chances of success and promotion in a job",
+    "example": "Graduates in engineering tend to have excellent {{career prospects}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-008",
+    "front": "the unemployment rate",
+    "back": "the percentage of people who do not have a job",
+    "example": "{{The unemployment rate}} among young people remains stubbornly high.",
+    "topic": "work"
+  },
+  {
+    "id": "work-009",
+    "front": "be made redundant",
+    "back": "to lose your job because your employer no longer needs it",
+    "example": "Hundreds of factory workers {{were made redundant}} when the plant closed.",
+    "topic": "work"
+  },
+  {
+    "id": "work-010",
+    "front": "a highly skilled workforce",
+    "back": "workers with a high level of training",
+    "example": "Foreign companies invest in countries with {{a highly skilled workforce}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-011",
+    "front": "labour shortages",
+    "back": "situations where there are not enough workers",
+    "example": "Ageing populations are causing {{labour shortages}} in many industries.",
+    "topic": "work"
+  },
+  {
+    "id": "work-012",
+    "front": "a competitive salary",
+    "back": "pay that is as good as or better than other employers offer",
+    "example": "Tech firms offer {{a competitive salary}} to attract top talent.",
+    "topic": "work"
+  },
+  {
+    "id": "work-013",
+    "front": "fringe benefits",
+    "back": "extra things given to employees besides pay, such as health insurance",
+    "example": "{{Fringe benefits}} such as a company car can make a job more attractive.",
+    "topic": "work"
+  },
+  {
+    "id": "work-014",
+    "front": "the gender pay gap",
+    "back": "the difference between what men and women earn",
+    "example": "{{The gender pay gap}} has narrowed but not disappeared.",
+    "topic": "work"
+  },
+  {
+    "id": "work-015",
+    "front": "boost productivity",
+    "back": "to increase how much work is done",
+    "example": "Short breaks during the day can {{boost productivity}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-016",
+    "front": "meet tight deadlines",
+    "back": "to finish work by a time that leaves very little time to spare",
+    "example": "Employees under pressure to {{meet tight deadlines}} often work late.",
+    "topic": "work"
+  },
+  {
+    "id": "work-017",
+    "front": "work overtime",
+    "back": "to work more hours than normal",
+    "example": "Junior doctors are frequently required to {{work overtime}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-018",
+    "front": "suffer from burnout",
+    "back": "to become exhausted because of too much work and stress",
+    "example": "Teachers who {{suffer from burnout}} often leave the profession.",
+    "topic": "work"
+  },
+  {
+    "id": "work-019",
+    "front": "the gig economy",
+    "back": "work made up of short-term, freelance jobs rather than permanent ones",
+    "example": "{{The gig economy}} offers flexibility but few employment rights.",
+    "topic": "work"
+  },
+  {
+    "id": "work-020",
+    "front": "be self-employed",
+    "back": "to work for yourself rather than for an employer",
+    "example": "More young people choose to {{be self-employed}} than in the past.",
+    "topic": "work"
+  },
+  {
+    "id": "work-021",
+    "front": "an entrepreneurial spirit",
+    "back": "willingness to start businesses and take risks",
+    "example": "Governments should encourage {{an entrepreneurial spirit}} among young people.",
+    "topic": "work"
+  },
+  {
+    "id": "work-022",
+    "front": "switch careers",
+    "back": "to change to a completely different type of job",
+    "example": "It is increasingly common for people to {{switch careers}} in their forties.",
+    "topic": "work"
+  },
+  {
+    "id": "work-023",
+    "front": "on-the-job training",
+    "back": "training given while you are doing a job",
+    "example": "Apprenticeships combine classroom study with {{on-the-job training}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-024",
+    "front": "transferable skills",
+    "back": "skills that are useful in many different jobs",
+    "example": "Communication and teamwork are {{transferable skills}} valued by all employers.",
+    "topic": "work"
+  },
+  {
+    "id": "work-025",
+    "front": "menial jobs",
+    "back": "boring, low-skilled jobs that are not respected",
+    "example": "Many migrants take {{menial jobs}} despite being highly qualified.",
+    "topic": "work"
+  },
+  {
+    "id": "work-026",
+    "front": "earn a living",
+    "back": "to earn the money you need to pay for food, housing and other basics",
+    "example": "Many artists struggle to {{earn a living}} from their work.",
+    "topic": "work"
+  },
+  {
+    "id": "work-027",
+    "front": "raise the minimum wage",
+    "back": "to increase the lowest pay allowed by law",
+    "example": "Critics argue that {{raising the minimum wage}} could lead to job losses.",
+    "topic": "work"
+  },
+  {
+    "id": "work-028",
+    "front": "employee morale",
+    "back": "how positive and confident workers feel about their job",
+    "example": "Frequent layoffs can damage {{employee morale}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-029",
+    "front": "a demanding job",
+    "back": "a job that needs a lot of time, effort or skill",
+    "example": "Nursing is {{a demanding job}} that deserves better pay.",
+    "topic": "work"
+  },
+  {
+    "id": "work-030",
+    "front": "the retirement age",
+    "back": "the age at which people stop working",
+    "example": "Several countries have raised {{the retirement age}} to sixty-seven.",
+    "topic": "work"
+  },
+  {
+    "id": "work-031",
+    "front": "a nine-to-five job",
+    "back": "a regular office job with fixed hours",
+    "example": "Fewer young people want {{a nine-to-five job}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-032",
+    "front": "job vacancies",
+    "back": "jobs that are available for people to apply for",
+    "example": "There are more {{job vacancies}} in healthcare than in any other sector.",
+    "topic": "work"
+  },
+  {
+    "id": "work-033",
+    "front": "take on staff",
+    "back": "to employ new people",
+    "example": "The company plans to {{take on}} 200 new staff next year.",
+    "topic": "work"
+  },
+  {
+    "id": "work-034",
+    "front": "a sense of fulfilment",
+    "back": "a feeling of satisfaction from doing something meaningful",
+    "example": "Volunteering can give people {{a sense of fulfilment}} that paid work lacks.",
+    "topic": "work"
+  },
+  {
+    "id": "work-035",
+    "front": "workplace discrimination",
+    "back": "unfair treatment at work because of gender, age, race or similar",
+    "example": "Laws against {{workplace discrimination}} must be properly enforced.",
+    "topic": "work"
+  },
+  {
+    "id": "work-036",
+    "front": "a dead-end job",
+    "back": "a job with no chance of promotion",
+    "example": "Without qualifications, many young people end up in {{a dead-end job}}.",
+    "topic": "work"
+  },
+  {
+    "id": "work-037",
+    "front": "the private sector",
+    "back": "businesses that are not owned by the government",
+    "example": "Salaries in {{the private sector}} are often higher than in the public sector.",
+    "topic": "work"
+  },
+  {
+    "id": "work-038",
+    "front": "staff turnover",
+    "back": "the rate at which employees leave and are replaced",
+    "example": "High {{staff turnover}} is costly for employers.",
+    "topic": "work"
+  }
+]
