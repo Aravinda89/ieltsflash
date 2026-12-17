@@ -38,7 +38,7 @@ A card looks like this:
    ```json
    { "id": "academic-words", "name": "Academic Word List", "topics": ["sublist-1", "sublist-2"] }
    ```
-   A new deck shows up ticked on the home screen; untick it there if you don't want it yet.
+   A new deck shows up switched on under **What to study**; turn it off there if you don't want it yet.
 3. Optional: give each new topic an emoji in `TOPIC_ICONS` at the top of `app.js` (otherwise it gets 📘).
 
 Card `id`s must be unique across all decks (give each deck its own prefix, e.g. `awl-001`).
@@ -50,8 +50,8 @@ Never change a card's `id` once you have studied it: progress is linked to it.
   The blank is in one of the two example sentences, picked at random; the answer shows the other one.
 - **Meaning**: see the phrase and recall what it means. The answer shows the meaning and both sentences.
 - **Mixed**: either of the two, picked at random for each card.
-- Tick or untick whole decks, or single topics inside a deck, on the home screen.
-  The thin bar under each deck and topic shows how much of it you have studied.
+- Open **What to study** on the home screen to change the card style or the topics.
+  Tap a topic to turn it on or off (✓ = on). *Select all* / *Clear all* does a whole deck.
 - Then rate yourself: **Again** (didn't know it: it comes back in a few cards), **Hard**, **Good**, **Easy**.
   Each button shows when you will see the card next.
 - Laptop keys: `Enter` shows the answer, `1`–`4` rate it.

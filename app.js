@@ -25,7 +25,8 @@ const TOPIC_ICONS = {
 };
 const DEFAULT_TOPIC_ICON = "📘";
 
-// The line under the card-style buttons on the home screen.
+// Card styles: their short names, and the line under the buttons on the home screen.
+const MODE_NAMES = { cloze: "Fill the blank", meaning: "Meaning", mixed: "Mixed" };
 const MODE_HELP = {
   cloze: "Read an example sentence and recall the missing phrase.",
   meaning: "See the phrase and recall what it means.",
@@ -525,60 +526,60 @@ function renderHome() {
       deckTotal += topic.cards.length;
       if (on) deckTicked++;
 
-      // A topic tile: checkbox, emoji, name, "seen of total", and a thin progress line at the bottom.
+      // A topic is a pill you tap to turn on or off (a hidden checkbox inside a label).
       const box = el("input", { type: "checkbox" });
       box.checked = on;
       box.addEventListener("change", () => setTopics([topic.key], box.checked));
-      topicBoxes.push(el("label", { class: "topic" },
-        box,
-        el("span", { class: "topic-icon", "aria-hidden": "true" }, topicIcon(topic.name)),
-        el("span", { class: "topic-text" },
-          el("span", { class: "topic-name" }, titleCase(topic.name)),
-          el("small", {}, `${topicSeen} of ${topic.cards.length}`)),
-        progressBar(topicSeen, topic.cards.length)));
+      topicBoxes.push(el("label", { class: "topic", title: `${topicSeen} of ${topic.cards.length} studied` },
+        box, `${topicIcon(topic.name)} ${titleCase(topic.name)}`));
     }
     seen += deckSeen;
     total += deckTotal;
 
-    // The deck's own box ticks or unticks all its topics. It shows a dash when only some are ticked.
-    const deckBox = el("input", { type: "checkbox" });
-    deckBox.checked = deckTicked === deck.topics.length;
-    deckBox.indeterminate = deckTicked > 0 && deckTicked < deck.topics.length;
-    deckBox.addEventListener("change", () => setTopics(deck.topics.map((t) => t.key), deckBox.checked));
+    // One button turns all of a deck's topics on, or all off when they are all on already.
+    const allOn = deckTicked === deck.topics.length;
+    const allButton = el("button", { type: "button", class: "link" }, allOn ? "Clear all" : "Select all");
+    allButton.addEventListener("click", () => setTopics(deck.topics.map((t) => t.key), !allOn));
     list.append(el("div", { class: "deck" },
-      el("label", { class: "deck-head" }, deckBox, el("span", {}, deck.name), el("small", {}, `${deckSeen} / ${deckTotal} studied`)),
-      progressBar(deckSeen, deckTotal),
+      el("div", { class: "deck-head" }, el("span", {}, deck.name), allButton),
+      el("div", { class: "deck-progress" }, progressBar(deckSeen, deckTotal), el("small", {}, `${deckSeen} / ${deckTotal} studied`)),
       el("div", { class: "topics" }, ...topicBoxes)));
   }
 
   const newToday = Math.min(newCardsLeftToday(), unseen);
-  $("greeting").textContent = greeting();
-  $("stat-due").textContent = due;
-  $("stat-new").textContent = newToday;
+  $("greeting").textContent = `${greeting()} 👋`;
   $("stat-seen").textContent = seen;
   $("stat-total").textContent = total;
   $("stat-streak").textContent = streak();
-  $("stat-today").textContent = state.progress.days[today] || 0;
 
   const count = due + newToday;
   $("start-btn").disabled = count === 0;
   $("start-btn").hidden = count === 0;
   if (chosen.length === 0) {
     $("hero-title").textContent = "Pick a topic to start";
-    $("start-note").textContent = "Tick at least one topic under Decks.";
+    $("start-note").textContent = "Open “What to study” below and tap a topic.";
+    $("options").open = true;
   } else if (count === 0) {
     $("hero-title").textContent = "All done for today 🎉";
     $("start-note").textContent = "Come back tomorrow for your next reviews.";
   } else {
     const minutes = Math.max(1, Math.round((due * 8 + newToday * 20) / 60));
-    $("hero-title").textContent = "Today's practice";
-    $("start-note").textContent = `${plural(count, "card")} · about ${plural(minutes, "minute")}`;
+    $("hero-title").textContent = `${plural(count, "card")} for today`;
+    const parts = [];
+    if (due) parts.push(plural(due, "review"));
+    if (newToday) parts.push(`${newToday} new`);
+    parts.push(`about ${plural(minutes, "minute")}`);
+    $("start-note").textContent = parts.join(" · ");
   }
 
+  // "What to study": the card style buttons, and a one-line summary shown while it is folded.
   for (const radio of document.querySelectorAll('input[name="mode"]')) {
     radio.checked = radio.value === state.settings.mode;
   }
   $("mode-help").textContent = MODE_HELP[state.settings.mode];
+  const allCount = allTopics().length;
+  const topicText = chosen.length === allCount ? `all ${allCount} topics` : `${chosen.length} of ${allCount} topics`;
+  $("options-summary").textContent = `${MODE_NAMES[state.settings.mode]} · ${topicText}`;
 
   const hardest = Object.entries(state.progress.cards)
     .filter(([id, rec]) => rec.lapses > 0 && state.cardsById[id])
@@ -641,7 +642,6 @@ function renderCard() {
   const left = s.queue.length + 1;
   $("study-count").textContent = `${left} left`;
   $("study-bar").style.width = `${Math.round((100 * s.answered) / (s.answered + left))}%`;
-  $("study-mode").textContent = s.mode === "cloze" ? "Fill the blank" : "What does it mean?";
   $("study-topic").textContent = `${topicIcon(card.topic)} ${titleCase(card.topic)}`;
   $("study-new").hidden = !s.isNew;
 
@@ -651,7 +651,9 @@ function renderCard() {
       el("p", { class: "sentence" }, before, el("span", { class: "blank", id: "blank" }, "_____"), after),
       el("p", { class: "clue" }, el("b", {}, "Meaning"), card.back));
   } else {
-    front.replaceChildren(el("p", { class: "phrase" }, card.front));
+    front.replaceChildren(
+      el("p", { class: "phrase" }, card.front),
+      el("p", { class: "prompt" }, "What does it mean?"));
   }
 
   // Replay the slide-in animation for each new card.
@@ -704,6 +706,7 @@ function reveal() {
       back.append(el("p", { class: "label" }, "Another example"), ...others.map((ex) => markedSentence(ex, "example")));
     }
   } else {
+    document.querySelector("#card-front .prompt").remove();
     back.append(
       el("p", { class: "label" }, "Meaning"),
       el("p", { class: "meaning" }, card.back),
@@ -895,7 +898,7 @@ function bindEvents() {
     radio.addEventListener("change", () => {
       state.settings.mode = radio.value;
       saveSettings();
-      $("mode-help").textContent = MODE_HELP[radio.value];
+      renderHome();
     });
   }
 

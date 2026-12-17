@@ -39,45 +39,41 @@
     <section id="screen-home" class="screen">
       <p id="load-error" class="error" hidden></p>
 
+      <h1 id="greeting" class="greeting">Hello</h1>
+
+      <!-- Today: how many cards, and the Start button -->
       <div class="hero">
-        <p id="greeting" class="greeting">Hello</p>
-        <h1 id="hero-title">Today's practice</h1>
-        <div class="today">
-          <div><strong id="stat-due">0</strong><span>reviews due</span></div>
-          <div><strong id="stat-new">0</strong><span>new phrases</span></div>
-        </div>
+        <p id="hero-title" class="hero-title"></p>
+        <p id="start-note" class="hero-note"></p>
         <button id="start-btn" class="start" type="button">Start studying <span aria-hidden="true">→</span></button>
-        <p id="start-note" class="start-note"></p>
       </div>
 
       <div class="stats">
-        <div class="stat">
-          <div class="stat-num"><span aria-hidden="true">🔥</span><strong id="stat-streak">0</strong></div>
-          <span>day streak</span>
-        </div>
-        <div class="stat">
-          <div class="stat-num"><span aria-hidden="true">✅</span><strong id="stat-today">0</strong></div>
-          <span>answers today</span>
-        </div>
-        <div class="stat">
-          <div class="stat-num"><span aria-hidden="true">📚</span><strong id="stat-seen">0</strong></div>
-          <span>of <b id="stat-total">0</b> studied</span>
-        </div>
+        <p><span aria-hidden="true">🔥</span> <strong id="stat-streak">0</strong> day streak</p>
+        <p><span aria-hidden="true">📚</span> <strong id="stat-seen">0</strong> of <span id="stat-total">0</span> studied</p>
       </div>
 
-      <h2>Card style</h2>
-      <div class="segmented" id="mode-choices" role="radiogroup" aria-label="Card style">
-        <label><input type="radio" name="mode" value="cloze"><span>Fill the blank</span></label>
-        <label><input type="radio" name="mode" value="meaning"><span>Meaning</span></label>
-        <label><input type="radio" name="mode" value="mixed"><span>Mixed</span></label>
-      </div>
-      <p id="mode-help" class="help"></p>
-
-      <h2>Decks</h2>
-      <div id="deck-list"></div>
+      <!-- Card style and topics, folded away until you tap it -->
+      <details id="options" class="options">
+        <summary>
+          <span class="options-title">What to study</span>
+          <span id="options-summary" class="options-summary"></span>
+        </summary>
+        <div class="options-body">
+          <p class="options-label">Card style</p>
+          <div class="segmented" id="mode-choices" role="radiogroup" aria-label="Card style">
+            <label><input type="radio" name="mode" value="cloze"><span>Fill the blank</span></label>
+            <label><input type="radio" name="mode" value="meaning"><span>Meaning</span></label>
+            <label><input type="radio" name="mode" value="mixed"><span>Mixed</span></label>
+          </div>
+          <p id="mode-help" class="help"></p>
+          <p class="options-label">Topics</p>
+          <div id="deck-list"></div>
+        </div>
+      </details>
 
       <div id="hard-section" hidden>
-        <h2>Your trickiest phrases</h2>
+        <h2>Phrases you often miss</h2>
         <ol id="hard-list" class="hard-list"></ol>
       </div>
     </section>
@@ -97,11 +93,10 @@
           <span id="study-topic" class="tag"></span>
           <span id="study-new" class="tag new">New</span>
         </div>
-        <p id="study-mode" class="card-mode"></p>
         <div id="card-front"></div>
         <form id="answer-form" class="answer-form">
           <input id="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-                 enterkeyhint="done" placeholder="Type the missing phrase (optional)">
+                 enterkeyhint="done" placeholder="Type your answer (optional)">
         </form>
         <button id="hint-btn" class="chip" type="button">💡 Show first letters</button>
         <div id="card-back" class="back" hidden></div>
@@ -119,7 +114,7 @@
           </div>
         </div>
       </div>
-      <p class="keys"><kbd>Enter</kbd> show answer · <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy</p>
+      <p class="keys"><kbd>Enter</kbd> show answer · <kbd>1</kbd>–<kbd>4</kbd> rate</p>
     </section>
 
     <!-- Session finished -->
