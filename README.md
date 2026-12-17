@@ -1,7 +1,7 @@
 # IELTS Flash
 
-My own flashcard app for IELTS vocabulary: a **word list** to read through the phrases and their examples,
-and **flashcards** to review them with spaced repetition (15 new cards a day).
+My own flashcard app for IELTS vocabulary. Each deck has two parts: a **word list** to study the phrases
+and their examples, and **flashcards** to review them with spaced repetition (15 new cards a day).
 The first deck, *IELTS Topic Collocations*, has 304 phrases across 8 topics, each with two example sentences.
 Works in the browser on laptop and phone.
 Progress is saved to `data/progress.json` in this repository, so every device stays in step
@@ -12,7 +12,7 @@ and the commit history shows what I studied.
 | Path | What it is |
 |---|---|
 | `index.html`, `style.css`, `app.js` | The app (plain HTML/CSS/JS, no build step) |
-| `vocab/decks.json` | The list of decks the app loads, and the topics in each |
+| `vocab/decks.json` | The list of decks the app loads: id, name, a short `about` line (optional) and the topics |
 | `vocab/<deck>/<topic>.json` | The cards: `id`, `front` (phrase), `back` (meaning), `examples` (two sentences, each with `{{…}}` around the phrase), `topic` |
 | `data/progress.json` | My study progress, written by the app |
 | `grammar/` | Grammar notes (coming next) |
@@ -37,9 +37,10 @@ A card looks like this:
 1. Make a folder `vocab/<deck-id>/` (e.g. `vocab/academic-words/`) with one JSON file per topic.
 2. Add the deck to `vocab/decks.json`:
    ```json
-   { "id": "academic-words", "name": "Academic Word List", "topics": ["sublist-1", "sublist-2"] }
+   { "id": "academic-words", "name": "Academic Word List", "about": "The 570 word families of academic English.", "topics": ["sublist-1", "sublist-2"] }
    ```
-   A new deck shows up switched on under **What to study**; turn it off there if you don't want it yet.
+   The deck gets its own tile on the home page. Once there are two decks or more, the home page also offers
+   **Study all decks together**: one flashcard round with cards from every deck.
 3. Optional: give each new topic an emoji in `TOPIC_ICONS` at the top of `app.js` (otherwise it gets 📘).
 
 Card `id`s must be unique across all decks (give each deck its own prefix, e.g. `awl-001`).
@@ -47,29 +48,33 @@ Never change a card's `id` once you have studied it: progress is linked to it.
 
 ## How to study
 
-The app has two tabs at the bottom of the screen.
+The home page shows **Your decks**. Each deck's tile has its progress (phrases learned, cards to review today)
+and two buttons: **Word list** and **Review** (or **Flashcards** when nothing is waiting).
+On a deck's page, the switch at the top moves between the two parts, and the topic chips under it
+(*All*, 🌿 *Environment*, …) pick what you see in both. Once you have missed a phrase in Review,
+an **⚠️ Often missed** chip collects those phrases.
 
-### Word list: go through the phrases
+### Word list: study the phrases
 
-- Pick a topic (or *All topics*) and read each phrase with its meaning and both example sentences.
-- Search finds a phrase by its words or its meaning.
-- Turn on **Hide meanings** to test yourself: only the phrases show; tap one to see its meaning and examples.
-- The label on each phrase comes from your flashcards: **New** (not in your flashcards yet),
-  **Learning**, or **Known** (next review is 3 weeks or more away).
-- Reading the word list does not change your flashcard schedule.
+- Each phrase is shown with its meaning and both example sentences, grouped by topic.
+- **Mark as learned** when you know a phrase. The line under the chips counts them ("12 of 38 learned").
+  Phrases you mark come first when Review gives you new cards.
+- Turn off **Meanings** to test yourself: tap a card to see its meaning. **Examples** works the same way.
+  **Hide learned** leaves only the phrases you are still working on. Search finds a phrase by its words or meaning.
+- Reading the word list does not change your review schedule.
 
-### Flashcards: review with spaced repetition
+### Flashcards: review and practise
 
-- **Fill the blank**: read the sentence and the meaning, say or type the missing phrase, then press *Show answer*.
-  The blank is in one of the two example sentences, picked at random; the answer shows the other one.
-- **Meaning**: see the phrase and recall what it means. The answer shows the meaning and both sentences.
-- **Mixed**: either of the two, picked at random for each card.
-- Open **What to study** on the home screen to change the card style or the topics.
-  Tap a topic to turn it on or off (✓ = on). *Select all* / *Clear all* does a whole deck.
-- Then rate yourself: **Again** (didn't know it: it comes back in a few cards), **Hard**, **Good**, **Easy**.
-  Each button shows when you will see the card next.
-- Laptop keys: `Enter` shows the answer, `1`–`4` rate it.
-- The ✕ at the top left ends a session early. Every answer you gave is already saved.
+- **Review** is the spaced repetition: the cards that are due, plus up to 15 new ones a day.
+  Rate each card **Again** (it comes back in a few cards), **Hard**, **Good** or **Easy**;
+  each button shows when you will see the card next. Getting a card right the first time also marks it as learned.
+  When you are done, *Learn 15 more new cards* adds more for today.
+- **Practise** goes through every card of the topic in a free round (**Again** / **Got it**) and does not change
+  the review schedule. **Skip learned** leaves out the phrases you have marked.
+- The card front can be **Fill the blank** (read a sentence and the meaning, say or type the missing phrase;
+  the answer shows the other example), **Meaning** (see the phrase, recall what it means) or **Mixed**.
+- Laptop keys: `Enter` shows the answer, `1`–`4` rate it in Review, `1` / `2` (or `←` / `→`) in Practise.
+- Every answer is saved as you give it, so you can leave a round at any time.
 
 ## One-time setup on GitHub
 
@@ -83,7 +88,7 @@ The app has two tabs at the bottom of the screen.
    - Permissions → Repository permissions → **Contents: Read and write**
    - Choose an expiry date (e.g. one year) and copy the token.
 4. Open the app on each device, tap **⚙**, check username / repository / branch, paste the token,
-   and press **Save and sync**. The dot in the top bar turns green when sync works.
+   and press **Save and sync**. The dot in the sync label at the top turns green when sync works.
 
 The token is stored only in that browser. Don't enter it on a shared computer;
 if a device is lost, delete the token on GitHub and create a new one.
@@ -91,10 +96,11 @@ if a device is lost, delete the token on GitHub and create a new one.
 ## When it syncs
 
 - When the app opens and when you come back to it (downloads the latest progress)
-- At the end of each session, every 20 answers, and when you switch away from the app (uploads)
-- Any time you tap the sync status in the top bar
+- At the end of each round, every 20 answers, about 15 seconds after you mark phrases as learned,
+  and when you switch away from the app (uploads)
+- Any time you tap the sync label at the top
 
-If you study on two devices, the most recent answer for each card wins.
+If you study on two devices, the most recent answer (or learned mark) for each card wins.
 
 ## Run it on your own computer
 

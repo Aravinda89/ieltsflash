@@ -1,21 +1,28 @@
 "use strict";
 
 /*
-  IELTS Flash: a small spaced-repetition flashcard app.
+  IELTS Flash: phrases and collocations for IELTS, learned with spaced repetition.
   Plain JavaScript, no build step, no libraries.
 
-  - vocab/decks.json lists the decks. Each deck has an id, a name and a list of
-    topics; the cards for a topic are in vocab/<deck id>/<topic>.json.
-  - Two tabs: "Word list" to read through the phrases with their examples,
-    and "Flashcards" to review them with spaced repetition.
-  - Progress is saved in this browser after every answer, and synced to
-    data/progress.json in your GitHub repository (see Settings in the app).
+  The part of the address after "#" says which page is open:
+    #/                  Your decks
+    #/d/<deck>          a deck's Word list: read the phrases with their examples, mark the ones you know
+    #/d/<deck>/cards    a deck's Flashcards: Review (spaced repetition) or Practise (free rounds)
+    #/d/<deck>/review   the same, opened on Review with all topics
+    #/mix               flashcards from every deck together (offered once there are two decks or more)
+    #/settings          new cards per day, GitHub sync
+
+  - vocab/decks.json lists the decks. Each deck has an id, a name, an optional "about" line and a
+    list of topics; the cards for a topic are in vocab/<deck id>/<topic>.json.
+  - Your progress (the review schedule, and the phrases you marked as learned) is saved in this
+    browser after every answer, and synced to data/progress.json in your GitHub repository.
 */
 
 // ---------- Things you might want to change ----------
 const DEFAULT_NEW_PER_DAY = 15;   // new cards per day (also editable in Settings)
 const AGAIN_GAP = 3;              // a card you miss comes back after this many other cards
 const SYNC_EVERY = 20;            // during a long session, sync after this many answers
+const MARK_SYNC_DELAY = 15000;    // after marking phrases as learned, sync once you stop for this long (ms)
 const PROGRESS_PATH = "data/progress.json";
 
 // Emoji shown next to each topic. A topic not listed here gets the book.
@@ -27,12 +34,24 @@ const TOPIC_ICONS = {
 };
 const DEFAULT_TOPIC_ICON = "📘";
 
-// Card styles: their short names, and the line under the buttons on the home screen.
+// What the front of a flashcard shows.
 const MODE_NAMES = { cloze: "Fill the blank", meaning: "Meaning", mixed: "Mixed" };
-const MODE_HELP = {
-  cloze: "Read an example sentence and recall the missing phrase.",
-  meaning: "See the phrase and recall what it means.",
-  mixed: "A mix of both, picked at random for each card.",
+
+// The line under the Review / Practise switch.
+const STUDY_HELP = {
+  review: "Cards come back just before you would forget them. A few minutes a day is enough.",
+  practise: "Free rounds through every card. They don't change your review schedule.",
+};
+
+const DEFAULT_SETTINGS = {
+  mode: "cloze",           // card front: "cloze", "meaning" or "mixed"
+  study: "review",         // flashcards: "review" or "practise"
+  newLimit: DEFAULT_NEW_PER_DAY,
+  meanings: true,          // word list: show the meanings
+  examples: true,          // word list: show the example sentences
+  hideLearned: false,      // word list: hide the phrases marked as learned
+  skipLearned: false,      // practise: leave out the phrases marked as learned
+  topic: {},               // the topic picked on each deck's page: { deck id: topic name, "all" or "missed" }
 };
 
 const STORE = {
@@ -42,19 +61,39 @@ const STORE = {
 };
 
 const state = {
-  screen: "home",
-  decks: [],            // [{ id, name, topics: [{ key: "deck-id/topic", name, cards: [...] }] }]
-  cardsById: {},        // card: { id, front, back, examples: [two sentences], topic }
-  progress: null,       // { version, cards: { [id]: record }, days: { "YYYY-MM-DD": answers } }
-  settings: null,       // { mode: "cloze" | "meaning" | "mixed", newLimit, offTopics: [topic keys turned off],
-                        //   tab: "home" | "words", wordTopic: topic key or "all", hideMeanings }
-  session: null,
-  answersSinceSync: 0,
+  decks: [],               // [{ id, name, about, topics: [{ name, cards: [...] }] }]
+  cardsById: {},           // card: { id, front, back, examples: [two sentences], topic, deck }
+  progress: null,          // { version, cards: { [id]: record }, learned: { [id]: { on, at } }, days: { "YYYY-MM-DD": answers } }
+  settings: null,          // see DEFAULT_SETTINGS
+  page: { name: "home" },  // { name: "home" | "deck" | "mix" | "settings" | "missing", deck, view: "list" | "cards" }
+  mixFilter: "all",        // the deck picked on the mixed page
+  search: "",              // the word list's search box
+  round: null,             // the flashcard round on screen (see buildRound)
+  extraNew: 0,             // extra new cards asked for with "Learn more" since the app was opened
+  changes: 0,              // answers and marks not synced yet
   lastSyncAt: 0,
   lastSyncError: "",
+  sync: { kind: "local", text: "This device only", detail: "" },
+  movedInApp: false,       // true once you have gone from one page to another, so "Back" can go back
 };
 
-const $ = (id) => document.getElementById(id);
+const app = document.getElementById("app");
+const $ = (selector) => app.querySelector(selector);
+
+// Small line icons (from the Feather set).
+const svg = (size, body) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const ICON = {
+  gear: svg(22, '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+  list: svg(18, '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
+  cards: svg(18, '<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
+  shuffle: svg(18, '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>'),
+  check: svg(16, '<polyline points="20 6 9 17 4 12"/>'),
+};
+
+// The app's logo: a white bolt on a rounded square.
+function logo(size) {
+  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="rgba(255,255,255,.18)"/><path d="M18 5 9 18h6l-2 9 9-13h-6z" fill="#fff"/></svg>`;
+}
 
 
 // =====================================================================
@@ -68,9 +107,19 @@ function todayStr(date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
-function addDays(dateStr, n) {
+function toDate(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
-  return todayStr(new Date(y, m - 1, d + n));
+  return new Date(y, m - 1, d);
+}
+
+function addDays(dateStr, n) {
+  const date = toDate(dateStr);
+  date.setDate(date.getDate() + n);
+  return todayStr(date);
+}
+
+function daysUntil(dateStr) {
+  return Math.round((toDate(dateStr) - toDate(todayStr())) / 86400000);
 }
 
 
@@ -91,8 +140,9 @@ function saveLocal(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
-function emptyProgress() {
-  return { version: 1, cards: {}, days: {} };
+// A progress object with every part present (older files have no "learned").
+function fullProgress(p) {
+  return { version: 1, cards: p?.cards || {}, learned: p?.learned || {}, days: p?.days || {} };
 }
 
 function saveProgress() {
@@ -103,11 +153,24 @@ function saveSettings() {
   saveLocal(STORE.settings, state.settings);
 }
 
+function loadSettings() {
+  const saved = loadLocal(STORE.settings, {}) || {};
+  const s = { ...DEFAULT_SETTINGS, ...saved, topic: { ...saved.topic } };
+  // Older versions had a tab bar and a "What to study" list: keep what still makes sense.
+  if (saved.hideMeanings) s.meanings = false;
+  if (typeof saved.wordTopic === "string" && saved.wordTopic.includes("/")) {
+    const [deckId, topic] = saved.wordTopic.split("/");
+    if (!s.topic[deckId]) s.topic[deckId] = topic;
+  }
+  for (const old of ["offTopics", "tab", "wordTopic", "hideMeanings", "topics"]) delete s[old];
+  return s;
+}
+
 
 // =====================================================================
 // Spaced repetition (a simple SM-2 variant)
 //
-// Each card you have seen has a record:
+// Each card you have reviewed has a record:
 //   interval   days until the next review (0 = still learning, show again today)
 //   ease       how fast the interval grows (starts at 2.5, never below 1.3)
 //   due        the day it should be reviewed next
@@ -161,18 +224,40 @@ function formatInterval(days) {
 
 
 // =====================================================================
+// "Learned" marks
+//
+// In the word list you mark the phrases you know. Answering a card right the first
+// time in a flashcard round marks it too. Marks are separate from the review schedule;
+// marked phrases you have not reviewed yet are the first new cards in Review.
+// =====================================================================
+
+function isLearned(id) {
+  return !!state.progress.learned[id]?.on;
+}
+
+function setLearned(id, on) {
+  state.progress.learned[id] = { on, at: new Date().toISOString() };
+  saveProgress();
+  state.changes++;
+}
+
+
+// =====================================================================
 // Choosing cards
 // =====================================================================
 
-function allTopics() {
-  return state.decks.flatMap((deck) => deck.topics);
+function cardsOf(deck) {
+  return deck.topics.flatMap((t) => t.cards);
 }
 
-// The keys ("deck-id/topic") of the topics ticked on the home screen.
-// Settings remember the unticked ones, so a deck you add later starts ticked.
-function selectedTopics() {
-  const off = state.settings.offTopics;
-  return allTopics().map((t) => t.key).filter((key) => !off.includes(key));
+function allCards() {
+  return state.decks.flatMap(cardsOf);
+}
+
+// Cards you have pressed "Again" on, most often missed first.
+function missedCards(cards) {
+  const lapses = (c) => state.progress.cards[c.id]?.lapses || 0;
+  return cards.filter((c) => lapses(c) > 0).sort((a, b) => lapses(b) - lapses(a));
 }
 
 function newCardsStartedToday() {
@@ -181,43 +266,51 @@ function newCardsStartedToday() {
 }
 
 function newCardsLeftToday() {
-  return Math.max(0, state.settings.newLimit - newCardsStartedToday());
+  return Math.max(0, state.settings.newLimit + state.extraNew - newCardsStartedToday());
 }
 
-function buildQueue() {
+// What Review has waiting among these cards: reviews that are due, and the new cards allowed today.
+function reviewPlan(cards) {
   const today = todayStr();
-  const chosen = selectedTopics();
-  const topics = allTopics().filter((t) => chosen.includes(t.key));
-
-  // Reviews: every seen card that is due today or earlier, in random order.
-  const reviews = [];
-  for (const topic of topics) {
-    for (const card of topic.cards) {
-      const rec = state.progress.cards[card.id];
-      if (rec && rec.due <= today) reviews.push(card.id);
-    }
+  const due = [];
+  const unseen = [];
+  for (const card of cards) {
+    const rec = state.progress.cards[card.id];
+    if (!rec) unseen.push(card);
+    else if (rec.due <= today) due.push(card);
   }
-  shuffle(reviews);
 
-  // New cards: in file order, taking one from each topic in turn.
-  const pools = topics.map((t) => t.cards.filter((c) => !state.progress.cards[c.id]));
-  const fresh = [];
+  // New cards: the ones you marked as learned first, then the others in file order,
+  // taking one from each topic in turn.
   const limit = newCardsLeftToday();
-  while (fresh.length < limit && pools.some((p) => p.length)) {
-    for (const pool of pools) {
-      if (pool.length && fresh.length < limit) fresh.push(pool.shift().id);
+  const fresh = unseen.filter((c) => isLearned(c.id)).slice(0, limit);
+  const pools = {};
+  for (const card of unseen) {
+    if (!isLearned(card.id)) (pools[`${card.deck}/${card.topic}`] ||= []).push(card);
+  }
+  const lists = Object.values(pools);
+  while (fresh.length < limit && lists.some((p) => p.length)) {
+    for (const pool of lists) {
+      if (pool.length && fresh.length < limit) fresh.push(pool.shift());
     }
   }
+  return { due, fresh, unseen };
+}
 
-  // Mix new cards in among the reviews.
-  const queue = [];
-  let r = 0, n = 0;
-  while (r < reviews.length || n < fresh.length) {
-    const pickNew = n < fresh.length &&
-      (r >= reviews.length || Math.random() < (fresh.length - n) / (fresh.length - n + reviews.length - r));
-    queue.push(pickNew ? fresh[n++] : reviews[r++]);
-  }
-  return queue;
+function toReview(cards) {
+  const { due, fresh } = reviewPlan(cards);
+  return due.length + fresh.length;
+}
+
+// "Next review tomorrow: 12 cards."
+function upcoming(cards) {
+  const today = todayStr();
+  const dues = cards.map((c) => state.progress.cards[c.id]?.due).filter((d) => d && d > today);
+  if (!dues.length) return "";
+  const first = dues.reduce((a, b) => (a < b ? a : b));
+  const n = dues.filter((d) => d === first).length;
+  const days = daysUntil(first);
+  return `Next review ${days <= 1 ? "tomorrow" : `in ${days} days`}: ${plural(n, "card")}.`;
 }
 
 function shuffle(list) {
@@ -228,10 +321,28 @@ function shuffle(list) {
   return list;
 }
 
+// Spread the new cards in among the reviews.
+function mixIn(reviews, fresh) {
+  const out = [];
+  let r = 0, n = 0;
+  while (r < reviews.length || n < fresh.length) {
+    const pickNew = n < fresh.length &&
+      (r >= reviews.length || Math.random() < (fresh.length - n) / (fresh.length - n + reviews.length - r));
+    out.push(pickNew ? fresh[n++] : reviews[r++]);
+  }
+  return out;
+}
+
 
 // =====================================================================
-// Cloze helpers: "Rising sea levels {{pose a serious threat to}} cities."
+// Text helpers. Example sentences mark the phrase for the blank:
+// "Rising sea levels {{pose a serious threat to}} cities."
 // =====================================================================
+
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, (ch) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+}
 
 function parseCloze(example) {
   const match = example.match(/^(.*?)\{\{(.+?)\}\}(.*)$/);
@@ -244,10 +355,10 @@ function examplesOf(card) {
   return card.examples || [card.example];
 }
 
-// A sentence with the phrase highlighted instead of blanked out.
-function markedSentence(example, className) {
+// A sentence with the phrase highlighted.
+function markedHTML(example) {
   const { before, answer, after } = parseCloze(example);
-  return el("p", { class: className }, before, el("mark", {}, answer), after);
+  return `${esc(before)}<mark>${esc(answer)}</mark>${esc(after)}`;
 }
 
 function letterHint(answer) {
@@ -264,13 +375,45 @@ function normalise(text) {
     .trim();
 }
 
+function plural(n, word) {
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
+
+function titleCase(name) {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+function topicIcon(name) {
+  return TOPIC_ICONS[name] || DEFAULT_TOPIC_ICON;
+}
+
+function topicName(name) {
+  return `${topicIcon(name)} ${titleCase(name)}`;
+}
+
+function percent(done, total) {
+  return total ? Math.round((100 * done) / total) : 0;
+}
+
+function streak() {
+  const days = state.progress.days;
+  let day = todayStr();
+  if (!days[day]) day = addDays(day, -1);   // today not studied yet: count up to yesterday
+  let count = 0;
+  while (days[day]) {
+    count++;
+    day = addDays(day, -1);
+  }
+  return count;
+}
+
 
 // =====================================================================
 // GitHub sync
 //
 // The progress file lives at data/progress.json in your repository.
 // Syncing = download it, merge it with this device's progress (for each
-// card, the most recent answer wins), and upload the result if anything
+// card, the most recent change wins), and upload the result if anything
 // changed. Each upload is one commit, so GitHub keeps your full history.
 // =====================================================================
 
@@ -290,12 +433,16 @@ function guessRepo() {
 }
 
 function mergeProgress(a, b) {
-  const out = emptyProgress();
+  const out = fullProgress(null);
   for (const src of [a, b]) {
     if (!src) continue;
     for (const [id, rec] of Object.entries(src.cards || {})) {
       const current = out.cards[id];
       if (!current || (rec.reviewedAt || "") > (current.reviewedAt || "")) out.cards[id] = rec;
+    }
+    for (const [id, mark] of Object.entries(src.learned || {})) {
+      const current = out.learned[id];
+      if (!current || (mark.at || "") > (current.at || "")) out.learned[id] = mark;
     }
     for (const [day, count] of Object.entries(src.days || {})) {
       out.days[day] = Math.max(out.days[day] || 0, count);
@@ -306,26 +453,22 @@ function mergeProgress(a, b) {
 
 // One card per line, sorted, so the file and its history are easy to read on GitHub.
 function progressToText(progress, updatedAt) {
-  const cardLines = Object.keys(progress.cards).sort().map((id) => {
-    const r = progress.cards[id];
-    const tidy = {
-      due: r.due, interval: r.interval, ease: r.ease, reps: r.reps,
-      lapses: r.lapses, firstSeen: r.firstSeen, reviewedAt: r.reviewedAt,
-    };
-    return `    ${JSON.stringify(id)}: ${JSON.stringify(tidy)}`;
-  });
-  const dayLines = Object.keys(progress.days).sort()
-    .map((day) => `    ${JSON.stringify(day)}: ${progress.days[day]}`);
+  const lines = (obj, tidy) => Object.keys(obj).sort()
+    .map((key) => `    ${JSON.stringify(key)}: ${JSON.stringify(tidy(obj[key]))}`)
+    .join(",\n");
+  const cardLines = lines(progress.cards, (r) => ({
+    due: r.due, interval: r.interval, ease: r.ease, reps: r.reps,
+    lapses: r.lapses, firstSeen: r.firstSeen, reviewedAt: r.reviewedAt,
+  }));
+  const learnedLines = lines(progress.learned, (m) => ({ on: m.on, at: m.at }));
+  const dayLines = lines(progress.days, (n) => n);
   return [
     "{",
     '  "version": 1,',
     `  "updatedAt": ${JSON.stringify(updatedAt)},`,
-    '  "cards": {',
-    cardLines.join(",\n"),
-    "  },",
-    '  "days": {',
-    dayLines.join(",\n"),
-    "  }",
+    '  "cards": {', cardLines, "  },",
+    '  "learned": {', learnedLines, "  },",
+    '  "days": {', dayLines, "  }",
     "}",
     "",
   ].join("\n");
@@ -333,7 +476,7 @@ function progressToText(progress, updatedAt) {
 
 function sameProgress(a, b) {
   if (!a || !b) return false;
-  return progressToText(a, "") === progressToText(b, "");
+  return progressToText(a, "") === progressToText(fullProgress(b), "");
 }
 
 function toBase64(text) {
@@ -393,20 +536,28 @@ async function pushRemote(cfg, progress, sha) {
 }
 
 let syncPromise = null;
+let syncTimer = 0;
 
 function syncNow() {
+  clearTimeout(syncTimer);
   if (!syncPromise) syncPromise = runSync().finally(() => { syncPromise = null; });
   return syncPromise;
+}
+
+// Sync a little later, so marking several phrases in a row makes one commit, not many.
+function syncSoon() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, MARK_SYNC_DELAY);
 }
 
 async function runSync() {
   const cfg = githubConfig();
   if (!cfg) {
-    setSyncStatus("local", "On this device only", "Set up GitHub in Settings to sync between devices");
+    setSyncStatus("local", "This device only", "Set up GitHub in Settings to sync between devices");
     return false;
   }
   setSyncStatus("busy", "Syncing…");
-  const answersCounted = state.answersSinceSync;
+  const changesCounted = state.changes;
   try {
     for (let attempt = 1; ; attempt++) {
       const remote = await pullRemote(cfg);
@@ -423,12 +574,12 @@ async function runSync() {
         throw err;
       }
     }
-    state.answersSinceSync = Math.max(0, state.answersSinceSync - answersCounted);
+    state.changes = Math.max(0, state.changes - changesCounted);
     state.lastSyncAt = Date.now();
     state.lastSyncError = "";
     const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     setSyncStatus("ok", `Synced ${time}`, `Saved to ${cfg.owner}/${cfg.repo} (${cfg.branch})`);
-    if (state.screen === "home") renderHome();
+    afterSync();
     return true;
   } catch (err) {
     state.lastSyncError = err instanceof TypeError ? "no internet connection" : err.message;
@@ -437,478 +588,900 @@ async function runSync() {
   }
 }
 
-function setSyncStatus(kind, text, detail) {
-  const el = $("sync-status");
-  el.dataset.state = kind;
-  el.textContent = text;
-  el.title = detail ? `${detail}\n(click to sync now)` : "Click to sync now";
+// Show progress from your other devices. A flashcard round you have started is left alone.
+function afterSync() {
+  const { name, view } = state.page;
+  if (name === "home" || (name === "deck" && view === "list")) {
+    rerender();
+  } else if (view === "cards") {
+    const r = state.round;
+    if (!r || (!r.answered && !r.rev && !r.typed && !r.hint)) {
+      state.round = null;
+      rerender();
+    } else {
+      refreshCounts();
+    }
+  }
+}
+
+function setSyncStatus(kind, text, detail = "") {
+  state.sync = { kind, text, detail };
+  for (const pill of app.querySelectorAll(".syncp")) pill.outerHTML = syncPillHTML();
+}
+
+function syncPillHTML() {
+  const { kind, text, detail } = state.sync;
+  const title = detail ? `${detail}\n(tap to sync now)` : "Tap to sync now";
+  return `<button class="syncp" type="button" data-act="sync" data-state="${kind}" title="${esc(title)}">${esc(text)}</button>`;
 }
 
 
 // =====================================================================
-// Screens
+// Pages
 // =====================================================================
 
-function el(tag, attrs, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs || {})) node.setAttribute(key, value);
-  node.append(...children);
-  return node;
+function decodePart(part) {
+  try { return decodeURIComponent(part); } catch { return ""; }
 }
 
-function show(screen) {
-  state.screen = screen;
-  document.body.dataset.screen = screen;
-  for (const section of document.querySelectorAll(".screen")) {
-    section.hidden = section.id !== `screen-${screen}`;
+function route() {
+  const [a, b, c] = location.hash.replace(/^#\/?/, "").split("/").map(decodePart);
+  if (state.round?.answered && state.changes) syncNow();   // leaving a round: save it
+  state.round = null;
+  state.search = "";
+
+  if (a === "d" && b) {
+    const deck = state.decks.find((d) => d.id === b);
+    state.page = deck
+      ? { name: "deck", deck, view: c === "cards" || c === "review" ? "cards" : "list" }
+      : { name: "missing" };
+    if (deck && c === "review") {
+      // From "Review" on the deck's tile: everything waiting in the deck.
+      state.settings.study = "review";
+      state.settings.topic[deck.id] = "all";
+      saveSettings();
+    }
+  } else if (a === "mix" && state.decks.length > 1) {
+    state.page = { name: "mix", view: "cards" };
+    if (b === "review") {
+      state.settings.study = "review";
+      state.mixFilter = "all";
+      saveSettings();
+    }
+  } else if (a === "settings") {
+    state.page = { name: "settings" };
+  } else {
+    state.page = { name: "home" };
   }
-  for (const button of document.querySelectorAll(".tabbar button")) {
-    button.classList.toggle("active", button.dataset.tab === screen);
-  }
+  render();
   window.scrollTo(0, 0);
 }
 
-function plural(n, word) {
-  return `${n} ${word}${n === 1 ? "" : "s"}`;
-}
+function render() {
+  const p = state.page;
+  document.body.classList.toggle("cards", p.view === "cards");
+  document.body.classList.toggle("nomeaning", !state.settings.meanings);
+  document.body.classList.toggle("noex", !state.settings.examples);
 
-function titleCase(name) {
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
-
-function topicIcon(name) {
-  return TOPIC_ICONS[name] || DEFAULT_TOPIC_ICON;
-}
-
-// A thin bar filled to done/total.
-function progressBar(done, total) {
-  const fill = el("i");
-  fill.style.width = `${total ? Math.round((100 * done) / total) : 0}%`;
-  return el("span", { class: "bar" }, fill);
-}
-
-function greeting() {
-  const hour = new Date().getHours();
-  if (hour < 12) return "Good morning";
-  if (hour < 18) return "Good afternoon";
-  return "Good evening";
-}
-
-function streak() {
-  const days = state.progress.days;
-  let day = todayStr();
-  if (!days[day]) day = addDays(day, -1);   // today not studied yet: count up to yesterday
-  let count = 0;
-  while (days[day]) {
-    count++;
-    day = addDays(day, -1);
-  }
-  return count;
-}
-
-// ---------- Home ----------
-
-function renderHome() {
-  const today = todayStr();
-  const chosen = selectedTopics();
-  let due = 0, unseen = 0, seen = 0, total = 0;
-
-  const list = $("deck-list");
-  list.replaceChildren();
-  for (const deck of state.decks) {
-    const topicBoxes = [];
-    let deckSeen = 0, deckTotal = 0, deckTicked = 0;
-
-    for (const topic of deck.topics) {
-      const on = chosen.includes(topic.key);
-      let topicSeen = 0;
-      for (const card of topic.cards) {
-        const rec = state.progress.cards[card.id];
-        if (rec) topicSeen++;
-        if (on && rec && rec.due <= today) due++;
-        if (on && !rec) unseen++;
-      }
-      deckSeen += topicSeen;
-      deckTotal += topic.cards.length;
-      if (on) deckTicked++;
-
-      // A topic is a pill you tap to turn on or off (a hidden checkbox inside a label).
-      const box = el("input", { type: "checkbox" });
-      box.checked = on;
-      box.addEventListener("change", () => setTopics([topic.key], box.checked));
-      topicBoxes.push(el("label", { class: "topic", title: `${topicSeen} of ${topic.cards.length} studied` },
-        box, `${topicIcon(topic.name)} ${titleCase(topic.name)}`));
-    }
-    seen += deckSeen;
-    total += deckTotal;
-
-    // One button turns all of a deck's topics on, or all off when they are all on already.
-    const allOn = deckTicked === deck.topics.length;
-    const allButton = el("button", { type: "button", class: "link" }, allOn ? "Clear all" : "Select all");
-    allButton.addEventListener("click", () => setTopics(deck.topics.map((t) => t.key), !allOn));
-    list.append(el("div", { class: "deck" },
-      el("div", { class: "deck-head" }, el("span", {}, deck.name), allButton),
-      el("div", { class: "deck-progress" }, progressBar(deckSeen, deckTotal), el("small", {}, `${deckSeen} / ${deckTotal} studied`)),
-      el("div", { class: "topics" }, ...topicBoxes)));
-  }
-
-  const newToday = Math.min(newCardsLeftToday(), unseen);
-  $("greeting").textContent = `${greeting()} 👋`;
-  $("stat-seen").textContent = seen;
-  $("stat-total").textContent = total;
-  $("stat-streak").textContent = streak();
-
-  const count = due + newToday;
-  $("start-btn").disabled = count === 0;
-  $("start-btn").hidden = count === 0;
-  if (chosen.length === 0) {
-    $("hero-title").textContent = "Pick a topic to start";
-    $("start-note").textContent = "Open “What to study” below and tap a topic.";
-    $("options").open = true;
-  } else if (count === 0) {
-    $("hero-title").textContent = "All done for today 🎉";
-    $("start-note").textContent = "Come back tomorrow for your next reviews.";
+  if (p.name === "home") {
+    app.innerHTML = homeHTML();
+    document.title = "IELTS Flash";
+  } else if (p.name === "deck" || p.name === "mix") {
+    app.innerHTML = studyPageHTML();
+    document.title = `${p.name === "mix" ? "All decks" : p.deck.name} · IELTS Flash`;
+    // Scroll the row of chips so the picked one is in view.
+    const chips = $(".chips");
+    const picked = $('.chip[aria-pressed="true"]');
+    chips.scrollLeft = picked.offsetLeft - chips.offsetLeft - (chips.clientWidth - picked.offsetWidth) / 2;
+    if (p.view === "cards") renderStage();
+  } else if (p.name === "settings") {
+    app.innerHTML = settingsHTML();
+    document.title = "Settings · IELTS Flash";
+    fillSettings();
   } else {
-    const minutes = Math.max(1, Math.round((due * 8 + newToday * 20) / 60));
-    $("hero-title").textContent = `${plural(count, "card")} for today`;
-    const parts = [];
-    if (due) parts.push(plural(due, "review"));
-    if (newToday) parts.push(`${newToday} new`);
-    parts.push(`about ${plural(minutes, "minute")}`);
-    $("start-note").textContent = parts.join(" · ");
+    app.innerHTML = missingHTML();
+    document.title = "IELTS Flash";
   }
-
-  // "What to study": the card style buttons, and a one-line summary shown while it is folded.
-  for (const radio of document.querySelectorAll('input[name="mode"]')) {
-    radio.checked = radio.value === state.settings.mode;
-  }
-  $("mode-help").textContent = MODE_HELP[state.settings.mode];
-  const allCount = allTopics().length;
-  const topicText = chosen.length === allCount ? `all ${allCount} topics` : `${chosen.length} of ${allCount} topics`;
-  $("options-summary").textContent = `${MODE_NAMES[state.settings.mode]} · ${topicText}`;
-
-  const hardest = Object.entries(state.progress.cards)
-    .filter(([id, rec]) => rec.lapses > 0 && state.cardsById[id])
-    .sort((a, b) => b[1].lapses - a[1].lapses)
-    .slice(0, 5);
-  $("hard-section").hidden = hardest.length === 0;
-  $("hard-list").replaceChildren(...hardest.map(([id, rec]) =>
-    el("li", {}, el("span", {}, state.cardsById[id].front), el("small", { class: "badge" }, `missed ${rec.lapses}×`))));
 }
 
-function setTopics(keys, on) {
-  const off = new Set(state.settings.offTopics);
-  for (const key of keys) {
-    if (on) off.delete(key); else off.add(key);
+// Draw the page again in place, keeping the scroll position (and the search box, if you are typing).
+function rerender() {
+  const y = window.scrollY;
+  const searching = document.activeElement?.dataset?.input === "search";
+  render();
+  window.scrollTo(0, y);
+  if (searching) {
+    const box = $('[data-input="search"]');
+    box.focus({ preventScroll: true });
+    box.setSelectionRange(box.value.length, box.value.length);
   }
-  state.settings.offTopics = [...off];
+}
+
+// The row at the top of every page: an optional back link, the sync status and the settings button.
+function topHTML(left = "") {
+  const gear = state.page.name === "settings" ? ""
+    : `<a class="gear" href="#/settings" aria-label="Settings" title="Settings">${ICON.gear}</a>`;
+  return `<nav class="top">${left || "<span></span>"}<span class="topr">${syncPillHTML()}${gear}</span></nav>`;
+}
+
+// ---------- Home: your decks ----------
+
+function homeHTML() {
+  const cards = allCards();
+  const studied = cards.filter((c) => state.progress.cards[c.id]).length;
+  const days = streak();
+  return `
+<header class="hero home">
+  <div class="wrap">
+    ${topHTML()}
+    <h1 class="brand">${logo(56)}IELTS Flash</h1>
+    <p class="tag">Phrases and collocations for IELTS Writing and Speaking</p>
+    <p class="motto">Read a topic in the word list, then review it with flashcards. A few minutes every day is enough.</p>
+    <div class="stats">
+      <span>🔥 <b>${days}</b> day streak</span>
+      <span>📚 <b>${studied}</b> of ${cards.length} phrases studied</span>
+    </div>
+  </div>
+</header>
+<main class="wrap shelf">
+  ${state.decks.length > 1 ? mixTileHTML(cards) : ""}
+  <h2 class="shead">Your decks</h2>
+  <div class="tiles">
+    ${state.decks.map(deckTileHTML).join("")}
+    <div class="tile add">
+      <span class="plus" aria-hidden="true">+</span>
+      <p class="addt">Add a deck</p>
+      <p class="tmeta">Put a folder of topic files in <code>vocab/</code> and add one line to <code>vocab/decks.json</code>. The README shows how.</p>
+    </div>
+  </div>
+</main>
+<footer class="wrap"><p>Your progress is kept in this browser${githubConfig() ? " and synced to GitHub" : ""}. <a href="#/settings">Settings</a></p></footer>`;
+}
+
+function deckTileHTML(deck) {
+  const cards = cardsOf(deck);
+  const learned = cards.filter((c) => isLearned(c.id)).length;
+  const waiting = toReview(cards);
+  const href = `#/d/${encodeURIComponent(deck.id)}`;
+  return `
+<article class="tile">
+  <a class="cover" href="${href}" tabindex="-1" aria-hidden="true">${deck.topics.slice(0, 8).map((t) => `<span>${topicIcon(t.name)}</span>`).join("")}</a>
+  <div class="tbody">
+    <p class="tsrc">${plural(deck.topics.length, "topic")} · ${plural(cards.length, "phrase")}</p>
+    <h3 class="tt"><a href="${href}">${esc(deck.name)}</a></h3>
+    ${deck.about ? `<p class="ten">${esc(deck.about)}</p>` : ""}
+    <div class="tprog">
+      <div class="pbar"><i style="width:${percent(learned, cards.length)}%"></i></div>
+      <span>${learned} / ${cards.length} learned${waiting ? ` · <b class="duen">${waiting} to review today</b>` : ""}</span>
+    </div>
+    <div class="tacts">
+      <a class="tbtn" href="${href}">${ICON.list} Word list</a>
+      ${waiting
+        ? `<a class="tbtn pri" href="${href}/review">Review <span class="cn">${waiting}</span></a>`
+        : `<a class="tbtn pri" href="${href}/cards">${ICON.cards} Flashcards</a>`}
+    </div>
+  </div>
+</article>`;
+}
+
+function mixTileHTML(cards) {
+  const waiting = toReview(cards);
+  return `
+<a class="mixt" href="#/mix${waiting ? "/review" : ""}">
+  <span class="mxi">${ICON.shuffle}</span>
+  <span class="mxb"><span class="mxt">Study all decks together</span><span class="mxs">Flashcards from every deck in one round.</span></span>
+  <span class="tbtn pri">${waiting ? `Review <span class="cn">${waiting}</span>` : "Flashcards"}</span>
+</a>`;
+}
+
+// ---------- A deck's page (or the mixed page): Word list and Flashcards ----------
+
+function pageBase() {
+  return state.page.name === "mix" ? "#/mix" : `#/d/${encodeURIComponent(state.page.deck.id)}`;
+}
+
+// The chips under the header: [key, label, number of cards].
+function filterOptions() {
+  if (state.page.name === "mix") {
+    return [["all", "All", allCards().length], ...state.decks.map((d) => [d.id, d.name, cardsOf(d).length])];
+  }
+  const deck = state.page.deck;
+  const options = [["all", "All", cardsOf(deck).length],
+    ...deck.topics.map((t) => [t.name, topicName(t.name), t.cards.length])];
+  const missed = missedCards(cardsOf(deck)).length;
+  if (missed) options.push(["missed", "⚠️ Often missed", missed]);
+  return options;
+}
+
+function currentFilter() {
+  const saved = state.page.name === "mix" ? state.mixFilter : state.settings.topic[state.page.deck.id];
+  return filterOptions().some(([key]) => key === saved) ? saved : "all";
+}
+
+function setFilter(key) {
+  if (state.page.name === "mix") state.mixFilter = key;
+  else state.settings.topic[state.page.deck.id] = key;
   saveSettings();
-  renderHome();
+  state.round = null;
+  const top = $(".hero").offsetHeight;   // keep the chips in view, at the start of the list
+  rerender();
+  if (window.scrollY > top) window.scrollTo(0, top);
 }
 
-function showHome() {
-  renderHome();
-  show("home");
+// The cards of the topic (or deck) picked in the chips.
+function pageCards() {
+  const filter = currentFilter();
+  if (state.page.name === "mix") {
+    return state.decks.filter((d) => filter === "all" || d.id === filter).flatMap(cardsOf);
+  }
+  const deck = state.page.deck;
+  if (filter === "all") return cardsOf(deck);
+  if (filter === "missed") return missedCards(cardsOf(deck));
+  return deck.topics.find((t) => t.name === filter).cards;
+}
+
+function studyPageHTML() {
+  const p = state.page;
+  const filter = currentFilter();
+  let title;
+  if (p.name === "mix") {
+    title = `<p class="from">Every deck, mixed together</p><h1 class="ht">All decks</h1>`;
+  } else {
+    const view = (v, icon, label) => `<button data-act="view" data-view="${v}" aria-pressed="${p.view === v}">${icon} ${label}</button>`;
+    title = `
+    <p class="from">${plural(p.deck.topics.length, "topic")} · ${plural(cardsOf(p.deck).length, "phrase")}</p>
+    <h1 class="ht">${esc(p.deck.name)}</h1>
+    ${p.deck.about ? `<p class="sub">${esc(p.deck.about)}</p>` : ""}
+    <div class="seg tabs" role="group" aria-label="View">${view("list", ICON.list, "Word list")}${view("cards", ICON.cards, "Flashcards")}</div>`;
+  }
+  const chips = filterOptions().map(([key, label, n]) =>
+    `<button class="chip" data-act="filter" data-key="${esc(key)}" aria-pressed="${key === filter}">${esc(label)} <span class="cn">${n}</span></button>`).join("");
+  return `
+<header class="hero">
+  <div class="wrap">
+    ${topHTML('<a class="back" href="#/">← All decks</a>')}
+    ${title}
+  </div>
+</header>
+<div class="bar">
+  <nav class="chips" aria-label="${p.name === "mix" ? "Decks" : "Topics"}">${chips}</nav>
+  <p class="count" id="count">${countHTML()}</p>
+</div>
+${p.view === "cards" ? flashShellHTML() : wordListHTML()}
+<footer class="wrap"><p>${p.view === "cards"
+    ? "Your answers are saved as you go."
+    : "Reading the word list does not change your review schedule."} <a href="#/settings">Settings</a></p></footer>`;
+}
+
+// "12 of 38 learned · 15 to review"
+function countHTML() {
+  const cards = pageCards();
+  const learned = cards.filter((c) => isLearned(c.id)).length;
+  const waiting = toReview(cards);
+  return `<span class="meter" aria-hidden="true"><i style="width:${percent(learned, cards.length)}%"></i></span>` +
+    `<span>${learned} of ${cards.length} learned</span>` +
+    (waiting ? `<span>·</span><a class="due" href="${pageBase()}/cards" data-act="go-review">${waiting} to review</a>` : "");
 }
 
 // ---------- Word list ----------
-// Read through the phrases of one topic (or all), with meanings and examples.
-// "Hide meanings" shows only the phrases: tap one to check yourself.
 
-// The topic menu: "All topics", then each deck's topics.
-function buildTopicPicker() {
-  $("word-topic").replaceChildren(
-    el("option", { value: "all" }, "All topics"),
-    ...state.decks.map((deck) => el("optgroup", { label: deck.name },
-      ...deck.topics.map((t) => el("option", { value: t.key }, `${topicIcon(t.name)} ${titleCase(t.name)}`)))));
-  const saved = state.settings.wordTopic;
-  if (saved !== "all" && !allTopics().some((t) => t.key === saved)) {
-    state.settings.wordTopic = allTopics()[0]?.key || "all";
+function wordListHTML() {
+  const s = state.settings;
+  const toggle = (opt, label) => `<button class="vt" data-act="toggle" data-opt="${opt}" aria-pressed="${s[opt]}">${label}</button>`;
+  return `
+<main class="wrap list">
+  <div class="vopts" role="group" aria-label="What to show">
+    ${toggle("meanings", "Meanings")}${toggle("examples", "Examples")}${toggle("hideLearned", "Hide learned")}
+    <input class="search" type="search" data-input="search" placeholder="Search phrases" aria-label="Search phrases" value="${esc(state.search)}">
+  </div>
+  ${s.meanings ? "" : '<p class="hint">Meanings are hidden. Say what each phrase means, then tap the card to check.</p>'}
+  <div id="sections">${sectionsHTML()}</div>
+</main>`;
+}
+
+function sectionsHTML() {
+  const deck = state.page.deck;
+  const filter = currentFilter();
+  const groups = filter === "missed"
+    ? [["⚠️ Often missed", pageCards()]]
+    : deck.topics.filter((t) => filter === "all" || t.name === filter).map((t) => [topicName(t.name), t.cards]);
+  const query = normalise(state.search);
+  const shown = (c) => (!query || normalise(c.front).includes(query) || normalise(c.back).includes(query)) &&
+    !(state.settings.hideLearned && isLearned(c.id));
+
+  const html = groups.map(([title, cards]) => {
+    const list = cards.filter(shown);
+    if (!list.length) return "";
+    return `<section><h2>${esc(title)} <span class="cn">${list.length}</span></h2><div class="grid">${list.map(wordCardHTML).join("")}</div></section>`;
+  }).join("");
+  if (html) return html;
+  return `<p class="empty">${query
+    ? "No phrases match your search."
+    : "Every phrase here is marked as learned. Turn off “Hide learned” to see them again."}</p>`;
+}
+
+function wordCardHTML(card) {
+  const learned = isLearned(card.id);
+  const rec = state.progress.cards[card.id];
+  let when = "";
+  if (rec) {
+    const days = daysUntil(rec.due);
+    when = days <= 0 ? "Review today" : days === 1 ? "Review tomorrow" : `Review in ${formatInterval(days)}`;
   }
+  return `
+<article class="card${learned ? " done" : ""}" data-act="peek">
+  <p class="wp">${esc(card.front)}</p>
+  <p class="wm">${esc(card.back)}</p>
+  <p class="peek">Tap to show the meaning</p>
+  <div class="ex">${examplesOf(card).map((ex) => `<p class="sentence">${markedHTML(ex)}</p>`).join("")}</div>
+  <div class="foot">
+    <button class="learn" data-act="mark" data-id="${esc(card.id)}" aria-pressed="${learned}">${ICON.check} ${learned ? "Learned" : "Mark as learned"}</button>
+    ${when ? `<span class="when">${when}</span>` : ""}
+  </div>
+</article>`;
 }
 
-// New = not in your flashcards yet; Learning = next review within 3 weeks; Known = 3 weeks or more.
-function cardStatus(id) {
-  const rec = state.progress.cards[id];
-  if (!rec) return "New";
-  return rec.interval >= 21 ? "Known" : "Learning";
+// ---------- Flashcards ----------
+
+function studyButtonsHTML() {
+  const study = state.settings.study;
+  const waiting = toReview(pageCards());
+  return `<button data-act="study" data-study="review" aria-pressed="${study === "review"}">Review${waiting ? ` <span class="cn">${waiting}</span>` : ""}</button>` +
+    `<button data-act="study" data-study="practise" aria-pressed="${study === "practise"}">Practise</button>`;
 }
 
-function renderWords() {
-  const topicKey = state.settings.wordTopic;
-  const query = normalise($("word-search").value);
-  const cards = allTopics()
-    .filter((t) => topicKey === "all" || t.key === topicKey)
-    .flatMap((t) => t.cards)
-    .filter((c) => !query || normalise(c.front).includes(query) || normalise(c.back).includes(query));
-
-  $("word-topic").value = topicKey;
-  $("word-hide").checked = state.settings.hideMeanings;
-  $("word-list").classList.toggle("hide-meanings", state.settings.hideMeanings);
-
-  // "38 phrases · 5 learning · 1 known"
-  const counts = { Learning: 0, Known: 0 };
-  for (const card of cards) counts[cardStatus(card.id)]++;
-  const parts = [plural(cards.length, "phrase")];
-  if (counts.Learning) parts.push(`${counts.Learning} learning`);
-  if (counts.Known) parts.push(`${counts.Known} known`);
-  $("word-count").textContent = parts.join(" · ");
-
-  $("word-list").replaceChildren(...cards.map(wordItem));
-  if (!cards.length) $("word-list").append(el("li", { class: "word-empty" }, "No phrases match your search."));
+function flashShellHTML() {
+  const s = state.settings;
+  const modes = Object.keys(MODE_NAMES).map((m) =>
+    `<button data-act="mode" data-mode="${m}" aria-pressed="${s.mode === m}">${MODE_NAMES[m]}</button>`).join("");
+  const practising = s.study === "practise";
+  return `
+<section class="wrap fc" aria-label="Flashcards">
+  <div class="seg2 study" id="study-buttons" role="group" aria-label="How to study">${studyButtonsHTML()}</div>
+  <p class="smode">${STUDY_HELP[s.study]}</p>
+  <div class="fcbar">
+    <div class="seg2 modes" role="group" aria-label="Card front">${modes}</div>
+    ${practising ? `<div class="opts">
+      <button class="vt" data-act="toggle" data-opt="skipLearned" aria-pressed="${s.skipLearned}">Skip learned</button>
+      <button class="vt plain" data-act="reshuffle">${ICON.shuffle} Reshuffle</button>
+    </div>` : ""}
+  </div>
+  <p class="prog" id="prog"></p>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div id="stage"></div>
+  <p class="keys">${practising
+    ? "Keys: Enter to show the answer · 1 or ← Again · 2 or → Got it"
+    : "Keys: Enter to show the answer · 1 Again · 2 Hard · 3 Good · 4 Easy"}</p>
+</section>`;
 }
 
-function wordItem(card) {
-  const status = cardStatus(card.id);
-  const item = el("li", { class: "word" },
-    el("div", { class: "word-head" },
-      el("span", { class: "word-phrase" }, card.front),
-      el("span", { class: `status ${status.toLowerCase()}` }, status)),
-    el("div", { class: "word-body" },
-      el("p", { class: "word-meaning" }, card.back),
-      ...examplesOf(card).map((ex) => markedSentence(ex, "word-example"))));
-  item.addEventListener("click", () => item.classList.toggle("open"));
-  return item;
+// A flashcard round: the card ids to go through, in order. A card you miss is put back a few cards later.
+function buildRound(onlyIds) {
+  const kind = onlyIds ? "practise" : state.settings.study;
+  let queue;
+  if (onlyIds) {
+    queue = shuffle([...onlyIds]);
+  } else if (kind === "review") {
+    const { due, fresh } = reviewPlan(pageCards());
+    queue = mixIn(shuffle(due.map((c) => c.id)), fresh.map((c) => c.id));
+  } else {
+    queue = shuffle(pageCards().filter((c) => !(state.settings.skipLearned && isLearned(c.id))).map((c) => c.id));
+  }
+  state.round = {
+    kind, queue, pos: 0, total: queue.length,
+    answered: 0, newCards: 0, misses: 0, got: 0, tricky: new Set(),
+    rev: false, mode: "cloze", example: 0, typed: "", hint: false, syncText: "", syncError: false,
+  };
+  if (queue.length) startCard();
+  return state.round;
 }
 
-function showWords() {
-  renderWords();
-  show("words");
+function currentCard() {
+  const r = state.round;
+  return r && state.cardsById[r.queue[r.pos]];
 }
 
-// The tab bar: remember the last tab, so the app opens where you left off.
-function openTab(tab) {
-  state.settings.tab = tab;
-  saveSettings();
-  if (tab === "words") showWords(); else showHome();
+// Pick the card style and which example sentence gets the blank.
+function startCard() {
+  const r = state.round;
+  const card = currentCard();
+  r.rev = false;
+  r.typed = "";
+  r.hint = false;
+  r.mode = state.settings.mode === "mixed" ? (Math.random() < 0.5 ? "cloze" : "meaning") : state.settings.mode;
+  r.example = Math.floor(Math.random() * examplesOf(card).length);
 }
 
-// ---------- Study ----------
+function renderStage() {
+  const stage = $("#stage");
+  if (!stage) return;
+  const r = state.round || buildRound();
+  const left = r.queue.length - r.pos;
 
-function startSession() {
-  const queue = buildQueue();
-  if (!queue.length) return;
-  state.session = { queue, card: null, mode: null, example: 0, isNew: false, revealed: false, answered: 0, newCards: 0, misses: 0 };
-  show("study");
+  // The line and bar above the card.
+  if (r.kind === "review") {
+    $("#prog").textContent = left > 0 ? `${plural(left, "card")} to go${r.answered ? ` · ${r.answered} done` : ""}` : "";
+    $("#pfill").style.width = `${percent(r.pos, r.queue.length)}%`;
+  } else {
+    $("#prog").textContent = !r.total ? "" : left > 0 ? `${r.got} of ${r.total} got it · ${left} to go` : "Round complete";
+    $("#pfill").style.width = `${percent(r.got, r.total)}%`;
+  }
+
+  if (left <= 0) {
+    stage.innerHTML = endHTML();
+    return;
+  }
+  const card = currentCard();
+  stage.innerHTML = flashHTML(card) + judgeHTML(card);
+
+  // Put the cursor in the answer box on laptops (not on phones, where it would pop up the keyboard).
+  const input = $("#answer-input");
+  if (input && matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
+}
+
+function flashHTML(card) {
+  const r = state.round;
+  const rec = state.progress.cards[card.id];
+  const tag = r.kind !== "review" ? "" : !rec ? '<span class="stag new">New</span>' : !rec.interval ? '<span class="stag">Learning</span>' : "";
+  const deckName = state.page.name === "mix" ? `${esc(state.decks.find((d) => d.id === card.deck).name)} · ` : "";
+  const head = `<div class="fhead"><p class="ftop">${deckName}${topicName(card.topic)}</p>${tag}</div>`;
+  const examples = examplesOf(card);
+  const { before, answer, after } = parseCloze(examples[r.example]);
+
+  if (!r.rev && r.mode === "cloze") {
+    return `
+<div class="flash" id="flash">${head}
+  <div class="front">
+    <p class="sentence">${esc(before)}<span class="blank">${r.hint ? esc(letterHint(answer)) : "_____"}</span>${esc(after)}</p>
+    <p class="clue"><b>Meaning</b>${esc(card.back)}</p>
+    <form class="answer" data-form="answer">
+      <input id="answer-input" value="${esc(r.typed)}" placeholder="Type the phrase (optional)" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    </form>
+    ${r.hint ? "" : '<button class="hintb" type="button" data-act="hint">💡 Show first letters</button>'}
+  </div>
+</div>`;
+  }
+  if (!r.rev) {
+    return `
+<div class="flash" id="flash" data-act="flip" role="button" tabindex="0" aria-label="Show the answer">${head}
+  <div class="front center">
+    <p class="phrase">${esc(card.front)}</p>
+    <p class="tap">What does it mean? Think of it, then tap to check.</p>
+  </div>
+</div>`;
+  }
+
+  // The answer: for "fill the blank" the completed sentence first, and whether your typed answer was right.
+  let top = "";
+  let others = examples;
+  if (r.mode === "cloze") {
+    const typed = r.typed.trim();
+    const check = !typed ? ""
+      : normalise(typed) === normalise(answer) ? '<p class="check ok">✓ Correct</p>'
+      : `<p class="check no">✗ You typed: ${esc(typed)}</p>`;
+    top = `<p class="sentence">${markedHTML(examples[r.example])}</p>${check}<hr>`;
+    others = examples.filter((_, i) => i !== r.example);
+  }
+  return `
+<div class="flash rev" id="flash">${head}
+  <div class="ans">
+    ${top}
+    <p class="phrase">${esc(card.front)}</p>
+    <p class="meaning">${esc(card.back)}</p>
+    ${others.length ? `<div class="ex">${others.map((ex) => `<p class="sentence">${markedHTML(ex)}</p>`).join("")}</div>` : ""}
+  </div>
+</div>`;
+}
+
+function judgeHTML(card) {
+  const r = state.round;
+  if (!r.rev) return '<div class="judge one"><button class="got" data-act="flip">Show answer</button></div>';
+  if (r.kind === "practise") {
+    return '<div class="judge"><button class="again" data-act="practise" data-ok="0">Again</button>' +
+      '<button class="got" data-act="practise" data-ok="1">Got it</button></div>';
+  }
+  // Each button shows when you would see the card again.
+  const rec = state.progress.cards[card.id];
+  const today = todayStr();
+  const buttons = [["again", "Again"], ["hard", "Hard"], ["good", "Good"], ["easy", "Easy"]].map(([rating, name]) =>
+    `<button class="${rating}" data-act="grade" data-rating="${rating}"><b>${name}</b><small>${formatInterval(schedule(rec, rating, today).interval)}</small></button>`);
+  return `<div class="judge four">${buttons.join("")}</div>`;
+}
+
+function endHTML() {
+  const r = state.round;
+  const box = (icon, title, text, buttons, sync) => `
+<div class="endbox">
+  ${icon ? `<p class="ebig" aria-hidden="true">${icon}</p>` : ""}
+  <p class="et">${title}</p>
+  <p>${text}</p>
+  ${sync ? `<p class="syncst${r.syncError ? " err" : ""}" id="round-sync">${esc(r.syncText)}</p>` : ""}
+  ${buttons ? `<div class="endb">${buttons}</div>` : ""}
+</div>`;
+
+  if (r.kind === "review") {
+    const cards = pageCards();
+    const { unseen } = reviewPlan(cards);
+    const more = unseen.length
+      ? `<button class="got" data-act="more-new">Learn ${plural(Math.min(unseen.length, state.settings.newLimit || 10), "more new card")}</button>` : "";
+    const practise = '<button class="sec" data-act="study" data-study="practise">Practise freely</button>';
+    const next = upcoming(cards);
+    if (!r.answered) {
+      const notStarted = unseen.length ? ` ${plural(unseen.length, "phrase")} you haven't started yet.` : "";
+      return box("🍵", "Nothing to review", `${next || "You have no cards waiting."}${notStarted}`, more + practise, false);
+    }
+    const score = percent(r.answered - r.misses, r.answered);
+    const days = streak();
+    const streakText = days > 1 ? `🔥 ${days}-day streak!` : "Day 1 of your streak: come back tomorrow.";
+    return box("🎉", "Done for now", `You answered ${plural(r.answered, "card")} and remembered ${score}%. ${streakText} ${next}`, more + practise, true);
+  }
+
+  if (!r.total) {
+    return box("", "No cards here", "Every phrase here is marked as learned. Turn off “Skip learned” or pick another topic.", "", false);
+  }
+  const t = r.tricky.size;
+  return box(t ? "💪" : "🎉", "Round complete",
+    `You went through all ${plural(r.total, "card")}. ${t ? `${plural(t, "card")} needed another try.` : "You got every card on the first try."}`,
+    `${t ? `<button class="got" data-act="tricky">Go over the ${t} tricky one${t === 1 ? "" : "s"}</button>` : ""}<button class="sec" data-act="reshuffle">New round</button>`,
+    false);
+}
+
+function reveal() {
+  const r = state.round;
+  if (!r || r.rev || !currentCard()) return;
+  const input = $("#answer-input");
+  if (input) r.typed = input.value;
+  r.rev = true;
+  renderStage();
+}
+
+function giveHint() {
+  const r = state.round;
+  if (!r || r.rev) return;
+  r.hint = true;
+  renderStage();
+}
+
+// A card you missed goes back into the round a few cards later.
+function putBack(r, id) {
+  const left = r.queue.length - r.pos - 1;
+  r.queue.splice(r.pos + 1 + Math.min(AGAIN_GAP, left), 0, id);
+}
+
+// Review: rate how well you knew it.
+function grade(rating) {
+  const r = state.round;
+  if (!r || !r.rev || r.kind !== "review") return;
+  const card = currentCard();
+  const today = todayStr();
+  const before = state.progress.cards[card.id];
+
+  state.progress.cards[card.id] = schedule(before, rating, today);
+  state.progress.days[today] = (state.progress.days[today] || 0) + 1;
+  if (rating === "again") {
+    r.misses++;
+    r.tricky.add(card.id);
+    putBack(r, card.id);
+  } else if (!r.tricky.has(card.id) && !isLearned(card.id)) {
+    setLearned(card.id, true);
+  }
+  saveProgress();
+
+  r.answered++;
+  if (!before) r.newCards++;
+  state.changes++;
+  if (state.changes >= SYNC_EVERY) syncNow();
+  nextCard();
+}
+
+// Practise: just "Again" or "Got it". The review schedule is not touched.
+function practiseAnswer(ok) {
+  const r = state.round;
+  if (!r || !r.rev || r.kind !== "practise") return;
+  const card = currentCard();
+  if (ok) {
+    r.got++;
+    if (!r.tricky.has(card.id) && !isLearned(card.id)) setLearned(card.id, true);
+  } else {
+    r.tricky.add(card.id);
+    putBack(r, card.id);
+  }
+  r.answered++;
   nextCard();
 }
 
 function nextCard() {
-  const s = state.session;
-  const id = s.queue.shift();
-  if (!id) {
-    finishSession();
-    return;
-  }
-  s.card = state.cardsById[id];
-  s.isNew = !state.progress.cards[id];
-  s.mode = state.settings.mode === "mixed"
-    ? (Math.random() < 0.5 ? "cloze" : "meaning")
-    : state.settings.mode;
-  // Which example sentence gets the blank: picked at random, so you see both over time.
-  s.example = Math.floor(Math.random() * examplesOf(s.card).length);
-  s.revealed = false;
-  renderCard();
+  const r = state.round;
+  r.pos++;
+  const finished = r.pos >= r.queue.length;
+  if (!finished) startCard();
+  renderStage();
+  refreshCounts();
+  if (finished) finishRound();
 }
 
-function renderCard() {
-  const s = state.session;
-  const card = s.card;
-  const { before, after } = parseCloze(examplesOf(card)[s.example]);
-
-  // The bar at the top fills as you go. Cards you miss come back, so the total can grow.
-  const left = s.queue.length + 1;
-  $("study-count").textContent = `${left} left`;
-  $("study-bar").style.width = `${Math.round((100 * s.answered) / (s.answered + left))}%`;
-  $("study-topic").textContent = `${topicIcon(card.topic)} ${titleCase(card.topic)}`;
-  $("study-new").hidden = !s.isNew;
-
-  const front = $("card-front");
-  if (s.mode === "cloze") {
-    front.replaceChildren(
-      el("p", { class: "sentence" }, before, el("span", { class: "blank", id: "blank" }, "_____"), after),
-      el("p", { class: "clue" }, el("b", {}, "Meaning"), card.back));
-  } else {
-    front.replaceChildren(
-      el("p", { class: "phrase" }, card.front),
-      el("p", { class: "prompt" }, "What does it mean?"));
-  }
-
-  // Replay the slide-in animation for each new card.
-  const box = $("card");
-  box.classList.remove("enter");
-  void box.offsetWidth;
-  box.classList.add("enter");
-
-  const cloze = s.mode === "cloze";
-  $("answer-form").hidden = !cloze;
-  $("hint-btn").hidden = !cloze;
-  $("answer-input").value = "";
-  $("card-back").hidden = true;
-  $("card-back").replaceChildren();
-  $("show-btn").hidden = false;
-  $("rate-buttons").hidden = true;
-
-  // Put the cursor in the answer box on laptops (not on phones, where it would pop up the keyboard).
-  if (cloze && matchMedia("(pointer: fine)").matches) $("answer-input").focus();
-}
-
-function showHint() {
-  const s = state.session;
-  if (!s || s.revealed) return;
-  $("blank").textContent = letterHint(parseCloze(examplesOf(s.card)[s.example]).answer);
-}
-
-function reveal() {
-  const s = state.session;
-  if (!s || s.revealed) return;
-  s.revealed = true;
-  const card = s.card;
-  const examples = examplesOf(card);
-  const back = $("card-back");
-
-  if (s.mode === "cloze") {
-    // Fill the blank, show the dictionary form and whether the typed answer was right,
-    // then the other example sentence.
-    const { answer } = parseCloze(examples[s.example]);
-    $("blank").replaceWith(el("mark", {}, answer));
-    back.append(el("p", { class: "label" }, "Phrase"), el("p", { class: "answer-phrase" }, card.front));
-    const typed = $("answer-input").value.trim();
-    if (typed) {
-      back.append(normalise(typed) === normalise(answer)
-        ? el("p", { class: "check check-right" }, "✓ Correct")
-        : el("p", { class: "check check-wrong" }, `✗ You typed: ${typed}`));
+// The round is over: save it to GitHub, and say so under the summary.
+async function finishRound() {
+  const r = state.round;
+  const show = (text, error = false) => {
+    r.syncText = text;
+    r.syncError = error;
+    const line = $("#round-sync");
+    if (line && state.round === r) {
+      line.textContent = text;
+      line.classList.toggle("err", error);
     }
-    const others = examples.filter((_, i) => i !== s.example);
-    if (others.length) {
-      back.append(el("p", { class: "label" }, "Another example"), ...others.map((ex) => markedSentence(ex, "example")));
-    }
-  } else {
-    document.querySelector("#card-front .prompt").remove();
-    back.append(
-      el("p", { class: "label" }, "Meaning"),
-      el("p", { class: "meaning" }, card.back),
-      el("p", { class: "label" }, "Examples"),
-      ...examples.map((ex) => markedSentence(ex, "example")));
-  }
-
-  // Show when each button would schedule the card next.
-  const today = todayStr();
-  for (const button of document.querySelectorAll("#rate-buttons button")) {
-    const next = schedule(state.progress.cards[card.id], button.dataset.rating, today);
-    button.querySelector("small").textContent = formatInterval(next.interval);
-  }
-
-  $("answer-input").blur();
-  $("answer-form").hidden = true;
-  $("hint-btn").hidden = true;
-  back.hidden = false;
-  $("show-btn").hidden = true;
-  $("rate-buttons").hidden = false;
-}
-
-function answer(rating) {
-  const s = state.session;
-  if (!s || !s.revealed) return;
-  const today = todayStr();
-  const id = s.card.id;
-
-  state.progress.cards[id] = schedule(state.progress.cards[id], rating, today);
-  state.progress.days[today] = (state.progress.days[today] || 0) + 1;
-  saveProgress();
-
-  s.answered++;
-  if (s.isNew) s.newCards++;
-  if (rating === "again") {
-    s.misses++;
-    s.queue.splice(Math.min(AGAIN_GAP, s.queue.length), 0, id);
-  }
-
-  state.answersSinceSync++;
-  if (state.answersSinceSync >= SYNC_EVERY) syncNow();
-  nextCard();
-}
-
-async function finishSession() {
-  const s = state.session;
-  state.session = null;
-  if (!s || s.answered === 0) {
-    showHome();
-    return;
-  }
-
-  // "Remembered" = the share of answers that were not Again.
-  const days = streak();
-  $("done-answered").textContent = s.answered;
-  $("done-new").textContent = s.newCards;
-  $("done-score").textContent = `${Math.round((100 * (s.answered - s.misses)) / s.answered)}%`;
-  $("done-summary").textContent = days > 1
-    ? `🔥 ${days}-day streak. Keep it going!`
-    : "Day 1 of your streak. Come back tomorrow to keep it going!";
-  show("done");
-
-  const status = $("done-sync");
+  };
+  if (!state.changes) return;
   if (!githubConfig()) {
-    status.textContent = "Progress saved on this device. Set up GitHub in Settings to sync with your other devices.";
+    show("Progress saved on this device. Set up GitHub in Settings to sync with your other devices.");
     return;
   }
-  status.textContent = "Saving to GitHub…";
+  show("Saving to GitHub…");
   const ok = await syncNow();
-  status.textContent = ok
-    ? "Progress saved to GitHub."
-    : `Saved on this device, but GitHub sync failed: ${state.lastSyncError}`;
+  show(ok ? "Progress saved to GitHub ✓" : `Saved on this device, but GitHub sync failed: ${state.lastSyncError}`, !ok);
+}
+
+// Keep "15 to review" and the Review button's number current during a round.
+function refreshCounts() {
+  const count = $("#count");
+  if (count) count.innerHTML = countHTML();
+  const buttons = $("#study-buttons");
+  if (buttons) buttons.innerHTML = studyButtonsHTML();
 }
 
 // ---------- Settings ----------
 
-function openSettings() {
-  const saved = loadLocal(STORE.github, {}) || {};
-  const guess = guessRepo();
-  $("set-new-limit").value = state.settings.newLimit;
-  $("set-owner").value = saved.owner || guess.owner;
-  $("set-repo").value = saved.repo || guess.repo;
-  $("set-branch").value = saved.branch || "main";
-  $("set-token").value = "";
-  $("set-token").placeholder = saved.token ? "Saved on this device (leave empty to keep it)" : "Paste your token here";
-  $("forget-token").hidden = !saved.token;
-  $("settings-msg").textContent = "";
-  show("settings");
+function settingsHTML() {
+  return `
+<header class="hero slim">
+  <div class="wrap narrow">
+    ${topHTML('<a class="back" href="#/" data-act="back">← Back</a>')}
+    <h1 class="ht">Settings</h1>
+  </div>
+</header>
+<main class="wrap set">
+  <form data-form="settings">
+    <section>
+      <h2>Study</h2>
+      <label class="field short"><span>New cards per day</span>
+        <input id="set-new-limit" type="number" min="0" max="100" inputmode="numeric"></label>
+      <p class="fine">New phrases added to Review each day, across all decks. Phrases you marked as learned in the word list come first.</p>
+    </section>
+    <section>
+      <h2>GitHub sync</h2>
+      <p class="fine">Your progress is saved to <code>data/progress.json</code> in your GitHub repository,
+        so your phone and laptop stay in step. The token is stored only in this browser.</p>
+      <div class="fields">
+        <label class="field"><span>GitHub username (owner)</span>
+          <input id="set-owner" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="field"><span>Repository name</span>
+          <input id="set-repo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="field"><span>Branch</span>
+          <input id="set-branch" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="main"></label>
+        <label class="field"><span>Personal access token</span>
+          <input id="set-token" type="password" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <details class="help">
+        <summary>How do I get a token?</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+          <li>Repository access: <b>Only select repositories</b>, and pick this app's repository.</li>
+          <li>Permissions: <b>Contents</b> → <b>Read and write</b>.</li>
+          <li>Generate the token, copy it and paste it above.</li>
+        </ol>
+      </details>
+    </section>
+    <div class="savebar"><button class="got" type="submit">Save and sync</button></div>
+    <p id="settings-msg" class="msg" role="status"></p>
+    <button id="forget-token" class="linkb" type="button" data-act="forget-token">Remove the token from this device</button>
+  </form>
+</main>`;
 }
 
-async function saveSettingsForm(event) {
-  event.preventDefault();
-  const limit = parseInt($("set-new-limit").value, 10);
+function fillSettings() {
+  const saved = loadLocal(STORE.github, {}) || {};
+  const guess = guessRepo();
+  $("#set-new-limit").value = state.settings.newLimit;
+  $("#set-owner").value = saved.owner || guess.owner;
+  $("#set-repo").value = saved.repo || guess.repo;
+  $("#set-branch").value = saved.branch || "main";
+  $("#set-token").placeholder = saved.token ? "Saved on this device (leave empty to keep it)" : "Paste your token here";
+  $("#forget-token").hidden = !saved.token;
+}
+
+async function saveSettingsForm() {
+  const limit = parseInt($("#set-new-limit").value, 10);
   state.settings.newLimit = Number.isFinite(limit) ? Math.min(100, Math.max(0, limit)) : DEFAULT_NEW_PER_DAY;
   saveSettings();
 
   const saved = loadLocal(STORE.github, {}) || {};
   saveLocal(STORE.github, {
-    owner: $("set-owner").value.trim(),
-    repo: $("set-repo").value.trim(),
-    branch: $("set-branch").value.trim() || "main",
-    token: $("set-token").value.trim() || saved.token || "",
+    owner: $("#set-owner").value.trim(),
+    repo: $("#set-repo").value.trim(),
+    branch: $("#set-branch").value.trim() || "main",
+    token: $("#set-token").value.trim() || saved.token || "",
   });
-  $("set-token").value = "";
-  $("forget-token").hidden = !githubConfig();
+  $("#set-token").value = "";
+  $("#forget-token").hidden = !githubConfig();
 
-  const msg = $("settings-msg");
+  const msg = $("#settings-msg");
   if (!githubConfig()) {
     msg.textContent = "Saved. Fill in username, repository and token to sync with GitHub.";
-    setSyncStatus("local", "On this device only");
+    setSyncStatus("local", "This device only", "Set up GitHub in Settings to sync between devices");
     return;
   }
   msg.textContent = "Saved. Syncing with GitHub…";
   const ok = await syncNow();
-  msg.textContent = ok ? "Saved and synced with GitHub. ✓" : `Saved, but sync failed: ${state.lastSyncError}`;
+  if (state.page.name === "settings") {
+    msg.textContent = ok ? "Saved and synced with GitHub. ✓" : `Saved, but sync failed: ${state.lastSyncError}`;
+  }
 }
 
 function forgetToken() {
   const saved = loadLocal(STORE.github, {}) || {};
   saveLocal(STORE.github, { ...saved, token: "" });
-  $("forget-token").hidden = true;
-  $("set-token").placeholder = "Paste your token here";
-  $("settings-msg").textContent = "Token removed from this device. Progress is still saved here.";
-  setSyncStatus("local", "On this device only");
+  $("#forget-token").hidden = true;
+  $("#set-token").placeholder = "Paste your token here";
+  $("#settings-msg").textContent = "Token removed from this device. Progress is still saved here.";
+  setSyncStatus("local", "This device only", "Set up GitHub in Settings to sync between devices");
+}
+
+function missingHTML() {
+  return `
+<header class="hero slim"><div class="wrap">${topHTML('<a class="back" href="#/">← All decks</a>')}<h1 class="ht">Deck not found</h1></div></header>
+<main class="wrap"><p class="lead">This deck isn't here. Check its id in <code>vocab/decks.json</code>.</p></main>`;
+}
+
+
+// =====================================================================
+// Taps, typing and keys
+// =====================================================================
+
+function onClick(event) {
+  const el = event.target.closest("[data-act]");
+  if (!el || !app.contains(el)) return;
+  const s = state.settings;
+
+  switch (el.dataset.act) {
+    case "back":
+      if (state.movedInApp) { event.preventDefault(); history.back(); }
+      break;
+    case "view":
+      location.hash = el.dataset.view === "cards" ? `${pageBase()}/cards` : pageBase();
+      break;
+    case "filter":
+      setFilter(el.dataset.key);
+      break;
+    case "toggle":
+      s[el.dataset.opt] = !s[el.dataset.opt];
+      saveSettings();
+      if (el.dataset.opt === "skipLearned") state.round = null;
+      rerender();
+      break;
+    case "peek":            // a word card: with meanings hidden, tap to show it
+      el.classList.toggle("open");
+      break;
+    case "mark":
+      setLearned(el.dataset.id, !isLearned(el.dataset.id));
+      syncSoon();
+      rerender();
+      break;
+    case "go-review":       // "15 to review" under the chips
+      s.study = "review";
+      saveSettings();
+      if (state.page.view === "cards") {
+        event.preventDefault();
+        state.round = null;
+        rerender();
+      }
+      break;
+    case "study":           // Review / Practise
+      s.study = el.dataset.study;
+      saveSettings();
+      state.round = null;
+      rerender();
+      break;
+    case "mode":            // card front: Fill the blank / Meaning / Mixed
+      s.mode = el.dataset.mode;
+      saveSettings();
+      if (state.round && !state.round.rev && currentCard()) startCard();
+      rerender();
+      break;
+    case "flip":
+      reveal();
+      break;
+    case "hint":
+      giveHint();
+      break;
+    case "grade":
+      grade(el.dataset.rating);
+      break;
+    case "practise":
+      practiseAnswer(el.dataset.ok === "1");
+      break;
+    case "more-new":
+      state.extraNew += s.newLimit || 10;
+      state.round = null;
+      rerender();
+      break;
+    case "reshuffle":
+      state.round = null;
+      rerender();
+      break;
+    case "tricky":
+      buildRound([...state.round.tricky]);
+      rerender();
+      break;
+    case "sync":
+      syncNow();
+      break;
+    case "forget-token":
+      forgetToken();
+      break;
+  }
+}
+
+function onInput(event) {
+  const target = event.target;
+  if (target.dataset.input === "search") {
+    state.search = target.value;
+    $("#sections").innerHTML = sectionsHTML();
+  } else if (target.id === "answer-input" && state.round) {
+    state.round.typed = target.value;
+  }
+}
+
+function onSubmit(event) {
+  event.preventDefault();
+  const form = event.target.dataset.form;
+  if (form === "answer") reveal();
+  else if (form === "settings") saveSettingsForm();
+}
+
+// Keys while a flashcard is on screen.
+function onKey(event) {
+  const r = state.round;
+  if (!r || !$("#stage") || !currentCard() || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.closest?.("input, textarea, select")) return;   // typing: Enter in the answer box submits it
+  const key = event.key;
+  const enter = key === "Enter" || key === " ";
+  if (enter && event.target.closest?.("button, a")) return;         // a focused button handles Enter itself
+
+  if (!r.rev) {
+    if (enter) { event.preventDefault(); reveal(); }
+    return;
+  }
+  if (r.kind === "review") {
+    const rating = { 1: "again", 2: "hard", 3: "good", 4: "easy" }[key] || (enter ? "good" : "");
+    if (rating) { event.preventDefault(); grade(rating); }
+  } else if (key === "1" || key === "ArrowLeft") {
+    event.preventDefault();
+    practiseAnswer(false);
+  } else if (key === "2" || key === "ArrowRight" || enter) {
+    event.preventDefault();
+    practiseAnswer(true);
+  }
+}
+
+function bindEvents() {
+  app.addEventListener("click", onClick);
+  app.addEventListener("input", onInput);
+  app.addEventListener("submit", onSubmit);
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", () => {
+    state.movedInApp = true;
+    route();
+  });
+
+  // Save to GitHub when you leave the app; fetch the latest when you come back.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      if (state.changes > 0) syncNow();
+    } else if (Date.now() - state.lastSyncAt > 60 * 1000) {
+      syncNow();
+    }
+  });
 }
 
 
@@ -927,121 +1500,34 @@ async function loadDecks() {
   state.decks = await Promise.all(list.map(async (deck) => ({
     id: deck.id,
     name: deck.name,
+    about: deck.about || "",
     topics: await Promise.all(deck.topics.map(async (topic) => ({
-      key: `${deck.id}/${topic}`,
       name: topic,
-      cards: await fetchJson(`vocab/${deck.id}/${topic}.json`),
+      cards: (await fetchJson(`vocab/${deck.id}/${topic}.json`)).map((card) => ({ ...card, deck: deck.id })),
     }))),
   })));
   state.cardsById = {};
-  for (const topic of allTopics()) {
-    for (const card of topic.cards) {
-      if (state.cardsById[card.id]) console.warn(`Two cards share the id ${card.id}; give one a new id.`);
-      state.cardsById[card.id] = card;
-    }
+  for (const card of allCards()) {
+    if (state.cardsById[card.id]) console.warn(`Two cards share the id ${card.id}; give one a new id.`);
+    state.cardsById[card.id] = card;
   }
-}
-
-// Older versions saved the *ticked* topics by name ("environment").
-// Turn that into the list of unticked topic keys used now.
-function upgradeSettings() {
-  const old = state.settings.topics;
-  if (Array.isArray(old)) {
-    state.settings.offTopics = allTopics().filter((t) => !old.includes(t.name)).map((t) => t.key);
-  }
-  if ("topics" in state.settings) {
-    delete state.settings.topics;
-    saveSettings();
-  }
-}
-
-function bindEvents() {
-  $("brand").addEventListener("click", () => (state.session ? finishSession() : openTab("home")));
-  $("settings-btn").addEventListener("click", openSettings);
-  $("sync-status").addEventListener("click", () => syncNow());
-  $("start-btn").addEventListener("click", startSession);
-  $("show-btn").addEventListener("click", reveal);
-  $("hint-btn").addEventListener("click", showHint);
-  $("end-btn").addEventListener("click", finishSession);
-  $("done-home").addEventListener("click", () => openTab("home"));
-  $("settings-form").addEventListener("submit", saveSettingsForm);
-  $("settings-back").addEventListener("click", () => openTab(state.settings.tab));
-  for (const button of document.querySelectorAll(".tabbar button")) {
-    button.addEventListener("click", () => openTab(button.dataset.tab));
-  }
-  $("word-topic").addEventListener("change", () => {
-    state.settings.wordTopic = $("word-topic").value;
-    saveSettings();
-    renderWords();
-    window.scrollTo(0, 0);
-  });
-  $("word-search").addEventListener("input", renderWords);
-  $("word-hide").addEventListener("change", () => {
-    state.settings.hideMeanings = $("word-hide").checked;
-    saveSettings();
-    renderWords();
-  });
-  $("forget-token").addEventListener("click", forgetToken);
-  $("answer-form").addEventListener("submit", (e) => { e.preventDefault(); reveal(); });
-
-  for (const button of document.querySelectorAll("#rate-buttons button")) {
-    button.addEventListener("click", () => answer(button.dataset.rating));
-  }
-  for (const radio of document.querySelectorAll('input[name="mode"]')) {
-    radio.addEventListener("change", () => {
-      state.settings.mode = radio.value;
-      saveSettings();
-      renderHome();
-    });
-  }
-
-  // Keyboard shortcuts while studying.
-  document.addEventListener("keydown", (e) => {
-    const s = state.session;
-    if (!s || state.screen !== "study" || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (document.activeElement === $("answer-input")) return;   // typing an answer: Enter submits the form
-    if (!s.revealed) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); }
-      return;
-    }
-    const ratings = { 1: "again", 2: "hard", 3: "good", 4: "easy" };
-    if (ratings[e.key]) { e.preventDefault(); answer(ratings[e.key]); }
-    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); answer("good"); }
-  });
-
-  // Save to GitHub when you leave the app; fetch the latest when you come back.
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") {
-      if (state.answersSinceSync > 0) syncNow();
-    } else if (!state.session && Date.now() - state.lastSyncAt > 60 * 1000) {
-      syncNow().then(() => { if (state.screen === "home") renderHome(); });
-    }
-  });
 }
 
 async function init() {
-  state.settings = {
-    mode: "cloze", newLimit: DEFAULT_NEW_PER_DAY, offTopics: [],
-    tab: "home", wordTopic: "", hideMeanings: false,
-    ...loadLocal(STORE.settings, {}),
-  };
-  state.progress = loadLocal(STORE.progress, null) || emptyProgress();
+  state.settings = loadSettings();
+  saveSettings();
+  state.progress = fullProgress(loadLocal(STORE.progress, null));
   bindEvents();
 
   try {
     await loadDecks();
   } catch (err) {
-    const box = $("load-error");
-    box.textContent = `Could not load the cards: ${err.message}. ` +
-      "If you opened index.html straight from your disk, run it through a web server instead (see README).";
-    box.hidden = false;
-    $("start-btn").disabled = true;
+    app.innerHTML = `<main class="wrap"><p class="lead error">Could not load the cards: ${esc(err.message)}.
+      If you opened index.html straight from your disk, run it through a web server instead (see README).</p></main>`;
     return;
   }
 
-  upgradeSettings();
-  buildTopicPicker();
-  if (state.settings.tab === "words") showWords(); else showHome();
+  route();
   syncNow();   // pull the latest progress from GitHub (does nothing if not set up)
 }
 

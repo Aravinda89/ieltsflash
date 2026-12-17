@@ -2,6 +2,7 @@
   {
     "id": "topic-collocations",
     "name": "IELTS Topic Collocations",
+    "about": "Natural phrases for the topics that come up most in IELTS Writing and Speaking, each with two example sentences.",
     "topics": [
       "environment",
       "education",
