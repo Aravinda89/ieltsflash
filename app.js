@@ -6,6 +6,8 @@
 
   - vocab/decks.json lists the decks. Each deck has an id, a name and a list of
     topics; the cards for a topic are in vocab/<deck id>/<topic>.json.
+  - Two tabs: "Word list" to read through the phrases with their examples,
+    and "Flashcards" to review them with spaced repetition.
   - Progress is saved in this browser after every answer, and synced to
     data/progress.json in your GitHub repository (see Settings in the app).
 */
@@ -44,7 +46,8 @@ const state = {
   decks: [],            // [{ id, name, topics: [{ key: "deck-id/topic", name, cards: [...] }] }]
   cardsById: {},        // card: { id, front, back, examples: [two sentences], topic }
   progress: null,       // { version, cards: { [id]: record }, days: { "YYYY-MM-DD": answers } }
-  settings: null,       // { mode: "cloze" | "meaning" | "mixed", newLimit, offTopics: [unticked topic keys] }
+  settings: null,       // { mode: "cloze" | "meaning" | "mixed", newLimit, offTopics: [topic keys turned off],
+                        //   tab: "home" | "words", wordTopic: topic key or "all", hideMeanings }
   session: null,
   answersSinceSync: 0,
   lastSyncAt: 0,
@@ -459,6 +462,9 @@ function show(screen) {
   for (const section of document.querySelectorAll(".screen")) {
     section.hidden = section.id !== `screen-${screen}`;
   }
+  for (const button of document.querySelectorAll(".tabbar button")) {
+    button.classList.toggle("active", button.dataset.tab === screen);
+  }
   window.scrollTo(0, 0);
 }
 
@@ -603,6 +609,78 @@ function setTopics(keys, on) {
 function showHome() {
   renderHome();
   show("home");
+}
+
+// ---------- Word list ----------
+// Read through the phrases of one topic (or all), with meanings and examples.
+// "Hide meanings" shows only the phrases: tap one to check yourself.
+
+// The topic menu: "All topics", then each deck's topics.
+function buildTopicPicker() {
+  $("word-topic").replaceChildren(
+    el("option", { value: "all" }, "All topics"),
+    ...state.decks.map((deck) => el("optgroup", { label: deck.name },
+      ...deck.topics.map((t) => el("option", { value: t.key }, `${topicIcon(t.name)} ${titleCase(t.name)}`)))));
+  const saved = state.settings.wordTopic;
+  if (saved !== "all" && !allTopics().some((t) => t.key === saved)) {
+    state.settings.wordTopic = allTopics()[0]?.key || "all";
+  }
+}
+
+// New = not in your flashcards yet; Learning = next review within 3 weeks; Known = 3 weeks or more.
+function cardStatus(id) {
+  const rec = state.progress.cards[id];
+  if (!rec) return "New";
+  return rec.interval >= 21 ? "Known" : "Learning";
+}
+
+function renderWords() {
+  const topicKey = state.settings.wordTopic;
+  const query = normalise($("word-search").value);
+  const cards = allTopics()
+    .filter((t) => topicKey === "all" || t.key === topicKey)
+    .flatMap((t) => t.cards)
+    .filter((c) => !query || normalise(c.front).includes(query) || normalise(c.back).includes(query));
+
+  $("word-topic").value = topicKey;
+  $("word-hide").checked = state.settings.hideMeanings;
+  $("word-list").classList.toggle("hide-meanings", state.settings.hideMeanings);
+
+  // "38 phrases · 5 learning · 1 known"
+  const counts = { Learning: 0, Known: 0 };
+  for (const card of cards) counts[cardStatus(card.id)]++;
+  const parts = [plural(cards.length, "phrase")];
+  if (counts.Learning) parts.push(`${counts.Learning} learning`);
+  if (counts.Known) parts.push(`${counts.Known} known`);
+  $("word-count").textContent = parts.join(" · ");
+
+  $("word-list").replaceChildren(...cards.map(wordItem));
+  if (!cards.length) $("word-list").append(el("li", { class: "word-empty" }, "No phrases match your search."));
+}
+
+function wordItem(card) {
+  const status = cardStatus(card.id);
+  const item = el("li", { class: "word" },
+    el("div", { class: "word-head" },
+      el("span", { class: "word-phrase" }, card.front),
+      el("span", { class: `status ${status.toLowerCase()}` }, status)),
+    el("div", { class: "word-body" },
+      el("p", { class: "word-meaning" }, card.back),
+      ...examplesOf(card).map((ex) => markedSentence(ex, "word-example"))));
+  item.addEventListener("click", () => item.classList.toggle("open"));
+  return item;
+}
+
+function showWords() {
+  renderWords();
+  show("words");
+}
+
+// The tab bar: remember the last tab, so the app opens where you left off.
+function openTab(tab) {
+  state.settings.tab = tab;
+  saveSettings();
+  if (tab === "words") showWords(); else showHome();
 }
 
 // ---------- Study ----------
@@ -878,16 +956,31 @@ function upgradeSettings() {
 }
 
 function bindEvents() {
-  $("brand").addEventListener("click", () => (state.session ? finishSession() : showHome()));
+  $("brand").addEventListener("click", () => (state.session ? finishSession() : openTab("home")));
   $("settings-btn").addEventListener("click", openSettings);
   $("sync-status").addEventListener("click", () => syncNow());
   $("start-btn").addEventListener("click", startSession);
   $("show-btn").addEventListener("click", reveal);
   $("hint-btn").addEventListener("click", showHint);
   $("end-btn").addEventListener("click", finishSession);
-  $("done-home").addEventListener("click", showHome);
+  $("done-home").addEventListener("click", () => openTab("home"));
   $("settings-form").addEventListener("submit", saveSettingsForm);
-  $("settings-back").addEventListener("click", showHome);
+  $("settings-back").addEventListener("click", () => openTab(state.settings.tab));
+  for (const button of document.querySelectorAll(".tabbar button")) {
+    button.addEventListener("click", () => openTab(button.dataset.tab));
+  }
+  $("word-topic").addEventListener("change", () => {
+    state.settings.wordTopic = $("word-topic").value;
+    saveSettings();
+    renderWords();
+    window.scrollTo(0, 0);
+  });
+  $("word-search").addEventListener("input", renderWords);
+  $("word-hide").addEventListener("change", () => {
+    state.settings.hideMeanings = $("word-hide").checked;
+    saveSettings();
+    renderWords();
+  });
   $("forget-token").addEventListener("click", forgetToken);
   $("answer-form").addEventListener("submit", (e) => { e.preventDefault(); reveal(); });
 
@@ -927,7 +1020,11 @@ function bindEvents() {
 }
 
 async function init() {
-  state.settings = { mode: "cloze", newLimit: DEFAULT_NEW_PER_DAY, offTopics: [], ...loadLocal(STORE.settings, {}) };
+  state.settings = {
+    mode: "cloze", newLimit: DEFAULT_NEW_PER_DAY, offTopics: [],
+    tab: "home", wordTopic: "", hideMeanings: false,
+    ...loadLocal(STORE.settings, {}),
+  };
   state.progress = loadLocal(STORE.progress, null) || emptyProgress();
   bindEvents();
 
@@ -943,7 +1040,8 @@ async function init() {
   }
 
   upgradeSettings();
-  showHome();
+  buildTopicPicker();
+  if (state.settings.tab === "words") showWords(); else showHome();
   syncNow();   // pull the latest progress from GitHub (does nothing if not set up)
 }
 

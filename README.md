@@ -1,6 +1,7 @@
 # IELTS Flash
 
-My own flashcard app for IELTS vocabulary, studied with spaced repetition (15 new cards a day).
+My own flashcard app for IELTS vocabulary: a **word list** to read through the phrases and their examples,
+and **flashcards** to review them with spaced repetition (15 new cards a day).
 The first deck, *IELTS Topic Collocations*, has 304 phrases across 8 topics, each with two example sentences.
 Works in the browser on laptop and phone.
 Progress is saved to `data/progress.json` in this repository, so every device stays in step
@@ -45,6 +46,19 @@ Card `id`s must be unique across all decks (give each deck its own prefix, e.g. 
 Never change a card's `id` once you have studied it: progress is linked to it.
 
 ## How to study
+
+The app has two tabs at the bottom of the screen.
+
+### Word list: go through the phrases
+
+- Pick a topic (or *All topics*) and read each phrase with its meaning and both example sentences.
+- Search finds a phrase by its words or its meaning.
+- Turn on **Hide meanings** to test yourself: only the phrases show; tap one to see its meaning and examples.
+- The label on each phrase comes from your flashcards: **New** (not in your flashcards yet),
+  **Learning**, or **Known** (next review is 3 weeks or more away).
+- Reading the word list does not change your flashcard schedule.
+
+### Flashcards: review with spaced repetition
 
 - **Fill the blank**: read the sentence and the meaning, say or type the missing phrase, then press *Show answer*.
   The blank is in one of the two example sentences, picked at random; the answer shows the other one.

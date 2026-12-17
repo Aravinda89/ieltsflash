@@ -1,5 +1,6 @@
 /* ---------- Colours (light, then dark) ---------- */
 :root {
+  color-scheme: light dark;   /* lets menus and scrollbars follow dark mode */
   --bg: #f4f5fb;
   --surface: #ffffff;
   --surface-2: #f7f8fd;      /* boxes inside boxes */
@@ -64,7 +65,7 @@ code { padding: 1px 5px; border-radius: 6px; background: var(--surface-2); font-
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
 input[type="checkbox"] { flex: none; width: 17px; height: 17px; margin: 0; }
 
-main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+main { max-width: 640px; margin: 0 auto; padding: 20px 16px 100px; }   /* room for the tab bar */
 h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; letter-spacing: -.02em; }
 h2 { margin: 28px 2px 10px; font-size: 1.05rem; font-weight: 650; }
 
@@ -410,3 +411,90 @@ kbd {
 .help-box ol { margin: 10px 0 2px; padding-left: 20px; }
 .help-box li { margin-bottom: 4px; }
 #forget-token { display: block; margin: 8px auto 0; }
+
+/* ---------- Tab bar (Word list / Flashcards) ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: flex; justify-content: center; gap: 8px;
+  padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-top: 1px solid var(--border);
+}
+.tabbar button {
+  display: flex; flex: 1; flex-direction: column; align-items: center; gap: 2px;
+  max-width: 220px; padding: 6px 8px; border: 0; border-radius: 12px;
+  background: none; color: var(--muted); font-size: .78rem; font-weight: 600;
+  transition: background .15s, color .15s;
+}
+.tabbar svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.tabbar button:hover { color: var(--text); }
+.tabbar button.active { background: var(--accent-soft); color: var(--accent); }
+body[data-screen="study"] .tabbar, body[data-screen="done"] .tabbar { display: none; }
+
+/* ---------- Word list ---------- */
+.word-tools { display: flex; gap: 8px; }
+.word-tools select, .word-tools input {
+  min-width: 0; padding: 10px 12px; color: var(--text); font-size: 1rem;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+}
+.word-tools select { flex: 0 1 48%; cursor: pointer; }
+.word-tools input { flex: 1; }
+.word-tools select:focus, .word-tools input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.word-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 14px 2px 10px; color: var(--muted); font-size: .88rem;
+}
+.word-bar .switch { margin-left: auto; }
+
+/* An on/off switch */
+.switch { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; cursor: pointer; }
+.switch input[type="checkbox"] {
+  position: relative; flex: none; width: 38px; height: 22px; margin: 0;
+  appearance: none; -webkit-appearance: none;
+  border-radius: 999px; background: var(--track); cursor: pointer; transition: background .2s;
+}
+.switch input[type="checkbox"]::before {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .2s;
+}
+.switch input[type="checkbox"]:checked { background: var(--accent); }
+.switch input[type="checkbox"]:checked::before { transform: translateX(16px); }
+
+.word-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.word {
+  padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.word-head { display: flex; align-items: baseline; gap: 10px; }
+.word-phrase { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.status {
+  flex: none; margin-left: auto; padding: 2px 9px; border-radius: 999px;
+  font-size: .72rem; font-weight: 600;
+}
+.status.new { color: var(--muted); background: var(--surface-2); }
+.status.learning { color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, transparent); }
+.status.known { color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+.word-meaning { margin: 4px 0 10px; color: var(--muted); }
+.word-example {
+  margin: 0 0 6px; padding-left: 12px;
+  border-left: 3px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  font-family: var(--serif); font-size: 1.02rem; line-height: 1.55;
+}
+.word-example:last-child { margin-bottom: 0; }
+.word-empty { padding: 24px; color: var(--muted); text-align: center; }
+
+/* "Hide meanings": only the phrase shows until you tap it. */
+.word-list.hide-meanings .word { cursor: pointer; }
+.word-list.hide-meanings .word:not(.open) .word-body { display: none; }
+.word-list.hide-meanings .word:not(.open)::after {
+  content: "Tap to show the meaning"; display: block; margin-top: 4px; color: var(--muted); font-size: .82rem;
+}
