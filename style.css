@@ -197,6 +197,28 @@ main.list { padding-block: 18px 8px; }
 .judge.four small { font-size: 12.5px; font-weight: 400; opacity: .85; }
 .keys { text-align: center; color: var(--mut); font-size: 13px; margin-top: 12px; }
 @media (hover: none) { .keys { display: none; } }
+/* ——— Exercises ——— */
+.dtypes { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.dtypes::-webkit-scrollbar { display: none; }
+.flash.exq { gap: 14px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: auto; }
+.choices.long { grid-template-columns: 1fr; }
+.choice { min-height: 56px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); color: var(--ink); font-size: 16px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; text-align: left; line-height: 1.35; transition: border-color .15s, background-color .15s; }
+.choice:hover { border-color: color-mix(in srgb, var(--acci) 50%, var(--line)); }
+.choice .kn { flex: none; font-size: 12px; color: var(--mut); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+.choice.ok { background: color-mix(in srgb, var(--green) 14%, var(--card)); border-color: var(--green); color: var(--green); font-weight: 600; }
+.choice.no { background: color-mix(in srgb, var(--red) 12%, var(--card)); border-color: var(--red); color: var(--red); }
+.choice[aria-disabled="true"] { cursor: default; }
+.wline { min-height: 58px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 2px dashed var(--line); }
+.wline.ok { border-color: var(--green); }
+.wline.no { border-color: var(--red); }
+.wtiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.wt { min-height: 46px; padding: 0 16px; border-radius: 12px; background: var(--soft); border: 1.5px solid var(--line); color: var(--ink); font: 19px var(--serif); }
+.wline .wt { background: var(--card); border-color: color-mix(in srgb, var(--gold) 70%, var(--line)); }
+.wt[aria-disabled="true"] { cursor: default; }
+.verdict { font-weight: 700; font-size: 17px; color: var(--green); display: flex; align-items: center; gap: 6px; }
+.verdict.no { color: var(--red); }
+
 .endbox { max-width: 640px; margin: 14px auto 0; background: var(--card); border: 1.5px solid var(--line); border-radius: 26px; padding: 30px 22px; text-align: center; display: grid; gap: 10px; box-shadow: var(--shadow); animation: rise .3s ease; }
 .ebig { font-size: 48px; line-height: 1; }
 .et { font-size: 26px; font-weight: 700; color: var(--acci); }
@@ -295,6 +317,9 @@ footer p { max-width: 70ch; margin: 0 auto; }
   .smode { display: none; }
   .opts { width: 100%; }
   .opts .vt { flex: 1; justify-content: center; }
+  .dtypes { width: 100%; }
+  .choices { grid-template-columns: 1fr; gap: 8px; }
+  .choice { min-height: 50px; }
   .prog { margin-top: 10px; }
   .flash { margin-top: 10px; padding: 16px; border-radius: 22px; min-height: max(260px, calc(100svh - 430px)); }
   /* The answer buttons stay at the bottom of the screen, under the thumb. */

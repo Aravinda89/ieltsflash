@@ -7,7 +7,7 @@
   The part of the address after "#" says which page is open:
     #/                  Your decks
     #/d/<deck>          a deck's Word list: read the phrases with their examples, mark the ones you know
-    #/d/<deck>/cards    a deck's Flashcards: Review (spaced repetition) or Practise (free rounds)
+    #/d/<deck>/cards    a deck's Flashcards: Review (spaced repetition), Practise (free rounds) or Exercises
     #/d/<deck>/review   the same, opened on Review with all topics
     #/mix               flashcards from every deck together (offered once there are two decks or more)
     #/settings          new cards per day, GitHub sync
@@ -37,15 +37,25 @@ const DEFAULT_TOPIC_ICON = "📘";
 // What the front of a flashcard shows.
 const MODE_NAMES = { cloze: "Fill the blank", meaning: "Meaning", mixed: "Mixed" };
 
-// The line under the Review / Practise switch.
+// The line under the Review / Practise / Exercises switch.
 const STUDY_HELP = {
   review: "Cards come back just before you would forget them. A few minutes a day is enough.",
   practise: "Free rounds through every card. They don't change your review schedule.",
+  exercises: "Short exercises made from your cards. They don't change your review schedule.",
 };
+
+// Exercises, made from the cards themselves (see makeExercise).
+const EXERCISES = {
+  blank: "Fill in the blank",     // an example sentence with the phrase missing: pick it from four
+  meaning: "Pick the meaning",    // a phrase: pick its meaning from four
+  build: "Build the phrase",      // an example sentence with the phrase missing: put its words in order
+};
+const EXERCISE_ROUND = 10;        // exercises in one round
 
 const DEFAULT_SETTINGS = {
   mode: "cloze",           // card front: "cloze", "meaning" or "mixed"
-  study: "review",         // flashcards: "review" or "practise"
+  study: "review",         // flashcards: "review", "practise" or "exercises"
+  exercise: "mixed",       // exercises: "mixed" or one of the EXERCISES
   newLimit: DEFAULT_NEW_PER_DAY,
   meanings: true,          // word list: show the meanings
   examples: true,          // word list: show the example sentences
@@ -409,6 +419,69 @@ function streak() {
 
 
 // =====================================================================
+// Exercises, made from the cards with no extra writing. Each one is an object:
+//   blank    { type, sentence: { before, after, inSentence }, answer, choices }
+//   meaning  { type, answer, choices }
+//   build    { type, sentence, answer, tiles }   (tiles: the phrase's words, mixed up)
+// plus what you did: picked (the choice you tapped), placed (tiles in order), done, ok.
+// =====================================================================
+
+// The other cards of the card's deck, the same topic first: their phrases and
+// meanings are the wrong answers to choose from.
+function otherCards(card) {
+  const deck = state.decks.find((d) => d.id === card.deck);
+  const others = shuffle(cardsOf(deck).filter((c) => c.id !== card.id));
+  return others.sort((a, b) => (a.topic === card.topic ? 0 : 1) - (b.topic === card.topic ? 0 : 1));
+}
+
+// Up to n different texts from a list, leaving out any that match one to avoid.
+function pickTexts(texts, avoid, n) {
+  const out = [];
+  for (const text of texts) {
+    if (!avoid(text) && !out.some((t) => normalise(t) === normalise(text))) out.push(text);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+// One exercise of this type for a card, or null if the card can't make it.
+function makeExercise(type, card) {
+  const others = otherCards(card);
+  const base = { type, picked: null, placed: [], done: false, ok: false };
+
+  if (type === "meaning") {
+    const wrong = pickTexts(others.map((c) => c.back), (t) => normalise(t) === normalise(card.back), 3);
+    if (wrong.length < 3) return null;
+    return { ...base, answer: card.back, choices: shuffle([card.back, ...wrong]) };
+  }
+
+  // The other two use an example sentence: try them both, in a random order.
+  for (const example of shuffle([...examplesOf(card)])) {
+    const { before, answer, after } = parseCloze(example);
+    const sentence = { text: example, before, after, inSentence: answer };
+    if (type === "blank") {
+      // The choices are phrases as you learn them (the sentence may use another form, like "poses").
+      const wrong = pickTexts(others.map((c) => c.front),
+        (t) => normalise(t) === normalise(card.front) || normalise(example).includes(normalise(t)), 3);
+      if (wrong.length === 3) return { ...base, sentence, answer: card.front, choices: shuffle([card.front, ...wrong]) };
+    } else if (type === "build") {
+      const words = answer.split(/\s+/);
+      if (words.length < 3 || new Set(words).size < 2) continue;   // two words are too easy to put in order
+      let tiles = shuffle([...words]);
+      while (tiles.join(" ") === words.join(" ")) tiles = shuffle([...words]);
+      return { ...base, sentence, answer: words.join(" "), tiles };
+    }
+  }
+  return null;
+}
+
+// The exercise types a card can make.
+function exerciseTypesFor(card, allowed) {
+  return allowed.filter((type) => makeExercise(type, card));
+}
+
+
+// =====================================================================
 // GitHub sync
 //
 // The progress file lives at data/progress.json in your repository.
@@ -595,7 +668,7 @@ function afterSync() {
     rerender();
   } else if (view === "cards") {
     const r = state.round;
-    if (!r || (!r.answered && !r.rev && !r.typed && !r.hint)) {
+    if (!r || (!r.answered && !r.rev && !r.typed && !r.hint && !r.ex?.done && !r.ex?.placed.length)) {
       state.round = null;
       rerender();
     } else {
@@ -669,10 +742,12 @@ function render() {
   } else if (p.name === "deck" || p.name === "mix") {
     app.innerHTML = studyPageHTML();
     document.title = `${p.name === "mix" ? "All decks" : p.deck.name} · IELTS Flash`;
-    // Scroll the row of chips so the picked one is in view.
-    const chips = $(".chips");
-    const picked = $('.chip[aria-pressed="true"]');
-    chips.scrollLeft = picked.offsetLeft - chips.offsetLeft - (chips.clientWidth - picked.offsetWidth) / 2;
+    // Scroll each row of chips (topics, exercise types) so the picked one is in view.
+    for (const row of app.querySelectorAll(".chips, .dtypes")) {
+      const picked = row.querySelector('[aria-pressed="true"]');
+      row.scrollLeft = picked.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft -
+        (row.clientWidth - picked.offsetWidth) / 2;
+    }
     if (p.view === "cards") renderStage();
   } else if (p.name === "settings") {
     app.innerHTML = settingsHTML();
@@ -927,31 +1002,42 @@ function studyButtonsHTML() {
   const study = state.settings.study;
   const waiting = toReview(pageCards());
   return `<button data-act="study" data-study="review" aria-pressed="${study === "review"}">Review${waiting ? ` <span class="cn">${waiting}</span>` : ""}</button>` +
-    `<button data-act="study" data-study="practise" aria-pressed="${study === "practise"}">Practise</button>`;
+    `<button data-act="study" data-study="practise" aria-pressed="${study === "practise"}">Practise</button>` +
+    `<button data-act="study" data-study="exercises" aria-pressed="${study === "exercises"}">Exercises</button>`;
 }
 
 function flashShellHTML() {
   const s = state.settings;
-  const modes = Object.keys(MODE_NAMES).map((m) =>
-    `<button data-act="mode" data-mode="${m}" aria-pressed="${s.mode === m}">${MODE_NAMES[m]}</button>`).join("");
-  const practising = s.study === "practise";
+  let bar;
+  if (s.study === "exercises") {
+    // Which exercise: Mixed, or one type.
+    const types = ["mixed", ...Object.keys(EXERCISES)].map((t) =>
+      `<button class="chip" data-act="exercise" data-type="${t}" aria-pressed="${s.exercise === t}">${t === "mixed" ? "Mixed" : EXERCISES[t]}</button>`).join("");
+    bar = `<div class="dtypes" role="group" aria-label="Exercise">${types}</div>
+    <div class="opts"><button class="vt plain" data-act="reshuffle">${ICON.shuffle} New round</button></div>`;
+  } else {
+    const modes = Object.keys(MODE_NAMES).map((m) =>
+      `<button data-act="mode" data-mode="${m}" aria-pressed="${s.mode === m}">${MODE_NAMES[m]}</button>`).join("");
+    bar = `<div class="seg2 modes" role="group" aria-label="Card front">${modes}</div>
+    ${s.study === "practise" ? `<div class="opts">
+      <button class="vt" data-act="toggle" data-opt="skipLearned" aria-pressed="${s.skipLearned}">Skip learned</button>
+      <button class="vt plain" data-act="reshuffle">${ICON.shuffle} Reshuffle</button>
+    </div>` : ""}`;
+  }
+  const keys = {
+    review: "Keys: Enter to show the answer · 1 Again · 2 Hard · 3 Good · 4 Easy",
+    practise: "Keys: Enter to show the answer · 1 or ← Again · 2 or → Got it",
+    exercises: "Keys: 1 to 4 to choose · Enter for the next one",
+  };
   return `
 <section class="wrap fc" aria-label="Flashcards">
   <div class="seg2 study" id="study-buttons" role="group" aria-label="How to study">${studyButtonsHTML()}</div>
   <p class="smode">${STUDY_HELP[s.study]}</p>
-  <div class="fcbar">
-    <div class="seg2 modes" role="group" aria-label="Card front">${modes}</div>
-    ${practising ? `<div class="opts">
-      <button class="vt" data-act="toggle" data-opt="skipLearned" aria-pressed="${s.skipLearned}">Skip learned</button>
-      <button class="vt plain" data-act="reshuffle">${ICON.shuffle} Reshuffle</button>
-    </div>` : ""}
-  </div>
+  <div class="fcbar">${bar}</div>
   <p class="prog" id="prog"></p>
   <div class="pbar"><i id="pfill"></i></div>
   <div id="stage"></div>
-  <p class="keys">${practising
-    ? "Keys: Enter to show the answer · 1 or ← Again · 2 or → Got it"
-    : "Keys: Enter to show the answer · 1 Again · 2 Hard · 3 Good · 4 Easy"}</p>
+  <p class="keys">${keys[s.study]}</p>
 </section>`;
 }
 
@@ -959,11 +1045,23 @@ function flashShellHTML() {
 function buildRound(onlyIds) {
   const kind = onlyIds ? "practise" : state.settings.study;
   let queue;
+  const exerciseTypes = {};   // exercises: the type each card gets
   if (onlyIds) {
     queue = shuffle([...onlyIds]);
   } else if (kind === "review") {
     const { due, fresh } = reviewPlan(pageCards());
     queue = mixIn(shuffle(due.map((c) => c.id)), fresh.map((c) => c.id));
+  } else if (kind === "exercises") {
+    // Ten random cards, each with an exercise it can make.
+    const allowed = state.settings.exercise === "mixed" ? Object.keys(EXERCISES) : [state.settings.exercise];
+    queue = [];
+    for (const card of shuffle([...pageCards()])) {
+      const types = exerciseTypesFor(card, allowed);
+      if (!types.length) continue;
+      exerciseTypes[card.id] = types[Math.floor(Math.random() * types.length)];
+      queue.push(card.id);
+      if (queue.length === EXERCISE_ROUND) break;
+    }
   } else {
     queue = shuffle(pageCards().filter((c) => !(state.settings.skipLearned && isLearned(c.id))).map((c) => c.id));
   }
@@ -971,6 +1069,7 @@ function buildRound(onlyIds) {
     kind, queue, pos: 0, total: queue.length,
     answered: 0, newCards: 0, misses: 0, got: 0, tricky: new Set(),
     rev: false, mode: "cloze", example: 0, typed: "", hint: false, syncText: "", syncError: false,
+    exerciseTypes, ex: null,
   };
   if (queue.length) startCard();
   return state.round;
@@ -990,6 +1089,8 @@ function startCard() {
   r.hint = false;
   r.mode = state.settings.mode === "mixed" ? (Math.random() < 0.5 ? "cloze" : "meaning") : state.settings.mode;
   r.example = Math.floor(Math.random() * examplesOf(card).length);
+  // An exercise is made fresh each time, so a card that comes back looks a little different.
+  if (r.kind === "exercises") r.ex = makeExercise(r.exerciseTypes[card.id], card);
 }
 
 function renderStage() {
@@ -1002,6 +1103,9 @@ function renderStage() {
   if (r.kind === "review") {
     $("#prog").textContent = left > 0 ? `${plural(left, "card")} to go${r.answered ? ` · ${r.answered} done` : ""}` : "";
     $("#pfill").style.width = `${percent(r.pos, r.queue.length)}%`;
+  } else if (r.kind === "exercises") {
+    $("#prog").textContent = !r.total ? "" : left > 0 ? `${r.got} of ${r.total} right · ${left} to go` : "Round complete";
+    $("#pfill").style.width = `${percent(r.pos, r.queue.length)}%`;
   } else {
     $("#prog").textContent = !r.total ? "" : left > 0 ? `${r.got} of ${r.total} got it · ${left} to go` : "Round complete";
     $("#pfill").style.width = `${percent(r.got, r.total)}%`;
@@ -1012,7 +1116,7 @@ function renderStage() {
     return;
   }
   const card = currentCard();
-  stage.innerHTML = flashHTML(card) + judgeHTML(card);
+  stage.innerHTML = r.kind === "exercises" ? exerciseHTML(card) : flashHTML(card) + judgeHTML(card);
 
   // Put the cursor in the answer box on laptops (not on phones, where it would pop up the keyboard).
   const input = $("#answer-input");
@@ -1023,8 +1127,7 @@ function flashHTML(card) {
   const r = state.round;
   const rec = state.progress.cards[card.id];
   const tag = r.kind !== "review" ? "" : !rec ? '<span class="stag new">New</span>' : !rec.interval ? '<span class="stag">Learning</span>' : "";
-  const deckName = state.page.name === "mix" ? `${esc(state.decks.find((d) => d.id === card.deck).name)} · ` : "";
-  const head = `<div class="fhead"><p class="ftop">${deckName}${topicName(card.topic)}</p>${tag}</div>`;
+  const head = cardHeadHTML(card, tag);
   const examples = examplesOf(card);
   const { before, answer, after } = parseCloze(examples[r.example]);
 
@@ -1088,6 +1191,108 @@ function judgeHTML(card) {
   return `<div class="judge four">${buttons.join("")}</div>`;
 }
 
+// The top line of a card: its topic (and deck, on the mixed page), and a tag.
+function cardHeadHTML(card, tag) {
+  const deckName = state.page.name === "mix" ? `${esc(state.decks.find((d) => d.id === card.deck).name)} · ` : "";
+  return `<div class="fhead"><p class="ftop">${deckName}${topicName(card.topic)}</p>${tag}</div>`;
+}
+
+// ---------- Exercises on screen ----------
+
+function exerciseHTML(card) {
+  const x = state.round.ex;
+  const head = cardHeadHTML(card, `<span class="stag">${EXERCISES[x.type]}</span>`);
+  // The example sentence with a gap, filled in once you have answered.
+  const gap = x.done ? `<mark>${esc(x.sentence?.inSentence)}</mark>` : '<span class="blank">_____</span>';
+  const sentence = x.sentence ? `<p class="sentence">${esc(x.sentence.before)}${gap}${esc(x.sentence.after)}</p>` : "";
+
+  let body;
+  if (x.type === "build") {
+    const placed = x.placed.map((k, i) =>
+      `<button class="wt" data-act="untile" data-i="${i}"${x.done ? ' aria-disabled="true"' : ""}>${esc(x.tiles[k])}</button>`).join("");
+    const waiting = x.tiles.map((word, k) =>
+      (x.placed.includes(k) ? "" : `<button class="wt" data-act="tile" data-k="${k}">${esc(word)}</button>`)).join("");
+    body = `${sentence}<p class="clue"><b>Meaning</b>${esc(card.back)}</p>
+      ${x.done && !x.placed.length ? "" : `<div class="wline${x.done ? (x.ok ? " ok" : " no") : ""}" aria-label="Your phrase">${placed}</div>`}
+      ${x.done ? "" : `<div class="wtiles">${waiting}</div><p class="tap">Tap the words in order. Tap a placed word to send it back.</p>`}`;
+  } else {
+    const choices = x.choices.map((text, k) => {
+      const mark = !x.done ? "" : text === x.answer ? " ok" : k === x.picked ? " no" : "";
+      return `<button class="choice${mark}" data-act="pick" data-k="${k}"${x.done ? ' aria-disabled="true"' : ""}><span class="kn" aria-hidden="true">${k + 1}</span><span>${esc(text)}</span></button>`;
+    }).join("");
+    body = x.type === "meaning"
+      ? `<div class="front center"><p class="phrase">${esc(card.front)}</p>${x.done ? "" : '<p class="tap">What does it mean?</p>'}</div>`
+      : `${sentence}${x.done ? "" : '<p class="tap">Pick the phrase that fills the gap.</p>'}`;
+    body += `<div class="choices${x.type === "meaning" ? " long" : ""}">${choices}</div>`;
+  }
+
+  // Once answered: right or not, then the whole card (the other example, if one was used above).
+  let answer = "";
+  if (x.done) {
+    const said = x.ok ? `${ICON.check} Right` : x.picked === -1 ? "Here it is" : "Not quite";
+    const examples = examplesOf(card).filter((ex) => ex !== x.sentence?.text);
+    answer = `
+  <div class="ans">
+    <p class="verdict${x.ok ? "" : " no"}">${said}</p>
+    ${x.type === "meaning" ? "" : `<p class="phrase">${esc(card.front)}</p><p class="meaning">${esc(card.back)}</p>`}
+    <div class="ex">${examples.map((ex) => `<p class="sentence">${markedHTML(ex)}</p>`).join("")}</div>
+  </div>`;
+  }
+  const button = x.done
+    ? '<button class="got" data-act="ex-next">Next</button>'
+    : '<button class="sec" data-act="ex-show">Show me</button>';
+  return `<div class="flash exq">${head}${body}${answer}</div><div class="judge one">${button}</div>`;
+}
+
+function exerciseDone(ok, picked) {
+  const x = state.round?.ex;
+  if (!x || x.done) return;
+  x.done = true;
+  x.ok = ok;
+  x.picked = picked;
+  // A little buzz on phones that support it (allowed only after you have tapped the page).
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ok ? 12 : [20, 40, 20]);
+  renderStage();
+}
+
+function pickChoice(k) {
+  const x = state.round?.ex;
+  if (!x || x.done || !x.choices || x.choices[k] === undefined) return;
+  exerciseDone(x.choices[k] === x.answer, k);
+}
+
+// Build the phrase: tap a word to place it; when all are placed, check the order.
+function placeTile(k) {
+  const x = state.round?.ex;
+  if (!x || x.done || !x.tiles || x.placed.includes(k)) return;
+  x.placed.push(k);
+  if (x.placed.length === x.tiles.length) exerciseDone(x.placed.map((i) => x.tiles[i]).join(" ") === x.answer, 0);
+  else renderStage();
+}
+
+function unplaceTile(i) {
+  const x = state.round?.ex;
+  if (!x || x.done) return;
+  x.placed.splice(i, 1);
+  renderStage();
+}
+
+// On to the next exercise. One you got wrong comes back once, a few cards later.
+function nextExercise() {
+  const r = state.round;
+  if (!r?.ex?.done) return;
+  const id = r.queue[r.pos];
+  if (!r.tricky.has(id)) {
+    if (r.ex.ok) r.got++;
+    else {
+      r.tricky.add(id);
+      putBack(r, id);
+    }
+  }
+  r.answered++;
+  nextCard();
+}
+
 function endHTML() {
   const r = state.round;
   const box = (icon, title, text, buttons, sync) => `
@@ -1104,7 +1309,8 @@ function endHTML() {
     const { unseen } = reviewPlan(cards);
     const more = unseen.length
       ? `<button class="got" data-act="more-new">Learn ${plural(Math.min(unseen.length, state.settings.newLimit || 10), "more new card")}</button>` : "";
-    const practise = '<button class="sec" data-act="study" data-study="practise">Practise freely</button>';
+    const practise = '<button class="sec" data-act="study" data-study="practise">Practise freely</button>' +
+      '<button class="sec" data-act="study" data-study="exercises">Do some exercises</button>';
     const next = upcoming(cards);
     if (!r.answered) {
       const notStarted = unseen.length ? ` ${plural(unseen.length, "phrase")} you haven't started yet.` : "";
@@ -1114,6 +1320,17 @@ function endHTML() {
     const days = streak();
     const streakText = days > 1 ? `🔥 ${days}-day streak!` : "Day 1 of your streak: come back tomorrow.";
     return box("🎉", "Done for now", `You answered ${plural(r.answered, "card")} and remembered ${score}%. ${streakText} ${next}`, more + practise, true);
+  }
+
+  if (r.kind === "exercises") {
+    if (!r.total) {
+      return box("", "No exercises here", "“Build the phrase” needs phrases of three words or more. Pick another exercise or topic.", "", false);
+    }
+    const t = r.tricky.size;
+    return box(t ? "💪" : "🎉", "Round complete",
+      `${r.got} of ${r.total} right the first time.${t ? ` ${t === 1 ? "One" : t} came back for another try.` : ""}`,
+      '<button class="got" data-act="reshuffle">New round</button><button class="sec" data-act="study" data-study="review">Back to review</button>',
+      false);
   }
 
   if (!r.total) {
@@ -1397,6 +1614,27 @@ function onClick(event) {
     case "grade":
       grade(el.dataset.rating);
       break;
+    case "exercise":        // which exercise: Mixed or one type
+      s.exercise = el.dataset.type;
+      saveSettings();
+      state.round = null;
+      rerender();
+      break;
+    case "pick":
+      pickChoice(Number(el.dataset.k));
+      break;
+    case "tile":
+      placeTile(Number(el.dataset.k));
+      break;
+    case "untile":
+      unplaceTile(Number(el.dataset.i));
+      break;
+    case "ex-show":
+      exerciseDone(false, -1);
+      break;
+    case "ex-next":
+      nextExercise();
+      break;
     case "practise":
       practiseAnswer(el.dataset.ok === "1");
       break;
@@ -1448,6 +1686,11 @@ function onKey(event) {
   const enter = key === "Enter" || key === " ";
   if (enter && event.target.closest?.("button, a")) return;         // a focused button handles Enter itself
 
+  if (r.kind === "exercises") {
+    if (!r.ex.done && /^[1-4]$/.test(key)) { event.preventDefault(); pickChoice(Number(key) - 1); }
+    else if (r.ex.done && enter) { event.preventDefault(); nextExercise(); }
+    return;
+  }
   if (!r.rev) {
     if (enter) { event.preventDefault(); reveal(); }
     return;

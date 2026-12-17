@@ -63,7 +63,7 @@ an **⚠️ Often missed** chip collects those phrases.
   **Hide learned** leaves only the phrases you are still working on. Search finds a phrase by its words or meaning.
 - Reading the word list does not change your review schedule.
 
-### Flashcards: review and practise
+### Flashcards: review, practise and exercises
 
 - **Review** is the spaced repetition: the cards that are due, plus up to 15 new ones a day.
   Rate each card **Again** (it comes back in a few cards), **Hard**, **Good** or **Easy**;
@@ -71,9 +71,18 @@ an **⚠️ Often missed** chip collects those phrases.
   When you are done, *Learn 15 more new cards* adds more for today.
 - **Practise** goes through every card of the topic in a free round (**Again** / **Got it**) and does not change
   the review schedule. **Skip learned** leaves out the phrases you have marked.
-- The card front can be **Fill the blank** (read a sentence and the meaning, say or type the missing phrase;
+- **Exercises** are rounds of 10, made from the cards of the topic. They don't change the review schedule either.
+  Pick one kind or **Mixed**:
+  - **Fill in the blank**: an example sentence with the phrase missing; pick it from four phrases.
+  - **Pick the meaning**: a phrase; pick its meaning from four.
+  - **Build the phrase**: an example sentence with the phrase missing; tap its words in the right order
+    (only phrases of three words or more).
+
+  *Show me* gives the answer. One you get wrong comes back once later in the round.
+- The card front (in Review and Practise) can be **Fill the blank** (read a sentence and the meaning, say or type the missing phrase;
   the answer shows the other example), **Meaning** (see the phrase, recall what it means) or **Mixed**.
-- Laptop keys: `Enter` shows the answer, `1`–`4` rate it in Review, `1` / `2` (or `←` / `→`) in Practise.
+- Laptop keys: `Enter` shows the answer, `1`–`4` rate it in Review, `1` / `2` (or `←` / `→`) in Practise;
+  in Exercises `1`–`4` choose and `Enter` goes on.
 - Every answer is saved as you give it, so you can leave a round at any time.
 
 ## One-time setup on GitHub
