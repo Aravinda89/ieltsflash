@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-cond-001",
+    "front": "If + present, present (always true)",
+    "back": "Zero conditional: something that always happens when a condition is met.",
+    "examples": [
+      "If people {{sleep|sleep}} badly, their concentration suffers.",
+      "If demand rises, prices usually {{go|go}} up."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-002",
+    "front": "If + present, will + verb (real future)",
+    "back": "First conditional: a real possibility in the future. No will after if. Not: “If the government will raise taxes…”",
+    "examples": [
+      "If the government raises taxes, people {{will spend|spend}} less.",
+      "If you {{practise|practise}} every day, your speaking will improve."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-003",
+    "front": "If + past simple, would + verb (imaginary now)",
+    "back": "Second conditional: an imaginary or unlikely situation now or in the future. would goes in the result, never after if.",
+    "examples": [
+      "If public transport were free, more people {{would use|use}} it.",
+      "If governments {{taxed|tax}} sugary drinks, people would buy fewer of them."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-004",
+    "front": "If I were …",
+    "back": "In formal English, use were for every person in imaginary conditions. If I was is common in speech but less formal.",
+    "examples": [
+      "If I {{were|be}} the mayor, I would build more cycle lanes.",
+      "If the city {{were|be}} less crowded, it would be a nicer place to live."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-005",
+    "front": "If + had + past participle, would have + past participle",
+    "back": "Third conditional: an imagined past that did not happen, and its result. Not: “If I would have known…”",
+    "examples": [
+      "If I had started earlier, I {{would have passed|pass}} the exam.",
+      "If the warnings {{had been|be}} taken seriously, the crisis could have been avoided."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-006",
+    "front": "If + had + past participle, would + verb now (mixed)",
+    "back": "Mixed conditional: an imagined past with a result in the present.",
+    "examples": [
+      "If I had studied medicine, I {{would be|be}} a doctor now.",
+      "If the city had built a metro years ago, traffic {{would not be|not / be}} so bad today."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-007",
+    "front": "unless = if … not",
+    "back": "unless already means ‘if not’, so do not add another not. Not: “unless you don't practise”.",
+    "examples": [
+      "{{Unless}} governments act now, sea levels will keep rising.",
+      "Students will not improve {{unless}} they practise regularly."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-008",
+    "front": "provided that / as long as (= only if)",
+    "back": "Both mean ‘only if’. provided that is more formal and suits essays.",
+    "examples": [
+      "Working from home can be productive, {{provided that}} staff have a quiet place to work.",
+      "Tourism benefits local people {{as long as}} it is well managed."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-009",
+    "front": "If + past, could / might + verb",
+    "back": "Use could or might instead of would when the result is possible but not certain.",
+    "examples": [
+      "If more people cycled, cities {{might become|become}} quieter.",
+      "If schools taught cooking, children {{could learn|learn}} to eat more healthily."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-010",
+    "front": "otherwise (= if not)",
+    "back": "otherwise means ‘if this does not happen’. Put it after a full stop or a semicolon, followed by a comma.",
+    "examples": [
+      "People need to save for retirement; {{otherwise}}, they may face poverty in old age.",
+      "The government must act quickly. {{Otherwise}}, the problem will get worse."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-011",
+    "front": "wish + past simple (I wish I had…)",
+    "back": "For a present situation you would like to be different, use wish + past. Not: “I wish I have more time.”",
+    "examples": [
+      "I wish I {{had|have}} more time to read.",
+      "Many workers wish they {{could|can}} work from home."
+    ],
+    "topic": "conditionals"
+  },
+  {
+    "id": "gr-cond-012",
+    "front": "even if",
+    "back": "even if means the result does not change, whatever happens.",
+    "examples": [
+      "{{Even if}} fuel prices rise, many people will still drive.",
+      "Some students struggle {{even if}} they study for hours every day."
+    ],
+    "topic": "conditionals"
+  }
+]

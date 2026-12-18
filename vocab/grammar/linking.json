@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-link-001",
+    "front": "although + clause",
+    "back": "although is followed by a subject and a verb. Do not add but in the other half. Not: “Although it is cheap, but…”",
+    "examples": [
+      "{{Although}} the city is expensive, it offers many job opportunities.",
+      "Many people still drive to work, {{although}} public transport is cheaper."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-002",
+    "front": "despite + noun / -ing",
+    "back": "despite (or in spite of) is followed by a noun or an -ing form, never subject + verb. Not: “Despite it is expensive…”",
+    "examples": [
+      "{{Despite}} its high cost, solar power is becoming more popular.",
+      "{{Despite having|have}} a degree, he struggled to find work."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-003",
+    "front": "whereas / while (contrasting two facts)",
+    "back": "Joins two contrasting facts in one sentence. Useful for comparing data in Task 1.",
+    "examples": [
+      "Sales of e-books rose, {{whereas}} sales of printed books fell.",
+      "{{While}} some people enjoy city life, others prefer the countryside."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-004",
+    "front": "However, … (new sentence)",
+    "back": "However links two sentences: put it at the start of the second one, with a comma. Not: “…is cheap, however it is slow.”",
+    "examples": [
+      "Online learning is cheap and flexible. {{However}}, it requires a lot of self-discipline.",
+      "Tourism creates jobs. {{However}}, it can also damage the environment."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-005",
+    "front": "despite the fact that + clause",
+    "back": "Before a full clause, despite and in spite of need the fact that.",
+    "examples": [
+      "{{In spite of the fact that|fact}} he was tired, he finished the report.",
+      "{{Despite the fact that|fact}} cars pollute the air, most families own one."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-006",
+    "front": "because + clause, because of + noun",
+    "back": "because + subject + verb; because of + noun. Not: “because of it is cheap”.",
+    "examples": [
+      "Many people moved to the city {{because of}} the jobs there.",
+      "Flights are popular {{because}} they are fast."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-007",
+    "front": "As a result, / therefore",
+    "back": "Shows a result. Use them after a full stop or semicolon, with a comma after. Not: “…rose, therefore people…”",
+    "examples": [
+      "Fuel prices rose sharply. {{As a result|result}}, more people used public transport.",
+      "The population is ageing; {{therefore}}, the pension system is under pressure."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-008",
+    "front": "Moreover, / In addition,",
+    "back": "Adds another point that supports the first one. Start a new sentence and put a comma after it.",
+    "examples": [
+      "Cycling is cheap. {{Moreover}}, it keeps people fit.",
+      "Working from home saves money. {{In addition|addition}}, it saves time on commuting."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-009",
+    "front": "in order to + verb / so that + clause",
+    "back": "Shows purpose. in order to + verb; so that + subject + verb (often can/could). Not: “for reduce”, “for to reduce”.",
+    "examples": [
+      "Many cities have built cycle lanes {{in order to reduce|reduce}} traffic.",
+      "Parents should limit screen time {{so that}} children sleep better."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-010",
+    "front": "On the other hand,",
+    "back": "Introduces the opposite side of an argument, often after On the one hand. It does not mean ‘in addition’.",
+    "examples": [
+      "City life is exciting. {{On the other hand|hand}}, it can be very stressful.",
+      "On the one hand, exams motivate students; {{on the other hand|hand}}, they cause stress."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-011",
+    "front": "such as + nouns / For example, + sentence",
+    "back": "such as introduces examples inside a sentence; For example, can start a new sentence. Not: “such as for example”.",
+    "examples": [
+      "Renewable sources {{such as}} wind and solar are getting cheaper.",
+      "Some jobs are hard to automate. {{For example|example}}, nurses need strong human skills."
+    ],
+    "topic": "linking"
+  },
+  {
+    "id": "gr-link-012",
+    "front": "not only … but also (Not only does…)",
+    "back": "Adds two points with emphasis. At the start of a sentence it needs question order: Not only does…",
+    "examples": [
+      "Cycling is {{not only}} cheap but also good for your health.",
+      "{{Not only does|do}} tourism create jobs, but it also brings in foreign money."
+    ],
+    "topic": "linking"
+  }
+]

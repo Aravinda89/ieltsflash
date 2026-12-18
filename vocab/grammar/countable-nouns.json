@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-cnt-001",
+    "front": "research / information + singular verb",
+    "back": "Uncountable nouns have no -s, no a/an, and take a singular verb. Not: “researches show”, “the informations are”.",
+    "examples": [
+      "Recent research {{shows|show}} that sleep improves memory.",
+      "The information on the website {{is|be}} out of date."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-002",
+    "front": "a piece of advice / equipment",
+    "back": "To count an uncountable noun, use a piece of. Not: “an advice”, “two equipments”.",
+    "examples": [
+      "My teacher gave me {{a useful piece of advice|useful / advice}} before the exam.",
+      "A laptop is {{an essential piece of equipment|essential / equipment}} for students."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-003",
+    "front": "few + plural, little + uncountable",
+    "back": "few and a few go with plural nouns; little and a little with uncountable nouns. Without a, they mean ‘not enough’.",
+    "examples": [
+      "There is {{little evidence|evidence}} that video games cause violence.",
+      "{{Few students|students}} can afford to live in the city centre."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-004",
+    "front": "many + plural, much + uncountable",
+    "back": "many with plural nouns, much with uncountable nouns (mostly in negatives and questions). Not: “much people”.",
+    "examples": [
+      "There are not {{many jobs|jobs}} for young people in rural areas.",
+      "Students today do not get {{much exercise|exercise}} at school."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-005",
+    "front": "a number of + plural, an amount of + uncountable",
+    "back": "number for things you can count, amount for things you cannot. Not: “a large amount of people”.",
+    "examples": [
+      "{{A large number of|large}} people now work from home.",
+      "Factories use {{a huge amount of|huge}} water every day."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-006",
+    "front": "fewer + plural, less + uncountable",
+    "back": "fewer with things you can count, less with things you cannot. Not: “less cars”.",
+    "examples": [
+      "Better public transport would mean {{fewer cars|cars}} on the roads.",
+      "People who work from home spend {{less time|time}} commuting."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-007",
+    "front": "news / economics: singular",
+    "back": "Some nouns end in -s but are singular: news, economics, mathematics, physics. Not: “The news are…”",
+    "examples": [
+      "The news {{is|be}} often depressing these days.",
+      "Economics {{is|be}} a popular subject at university."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-008",
+    "front": "work (uncountable) vs a job",
+    "back": "work is uncountable: no a, no -s. job is countable. Not: “find a work”, “works are hard to find”.",
+    "examples": [
+      "Many graduates struggle to {{find work|find / work}} after university.",
+      "She has just got {{a new job|new / job}} at a bank."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-009",
+    "front": "travel (uncountable) vs a trip / a journey",
+    "back": "travel, the activity, is uncountable. A trip and a journey are countable. Not: “a travel”, “a long travel”.",
+    "examples": [
+      "We went on {{a short trip|short / trip}} to the mountains last summer.",
+      "{{Air travel|air / travel}} has become much cheaper since the 1990s."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-010",
+    "front": "progress / homework / traffic: uncountable",
+    "back": "These are uncountable: no a, no -s, a singular verb. Not: “a progress”, “homeworks”, “traffics”.",
+    "examples": [
+      "Scientists have made {{great progress|great / progress}} in treating cancer.",
+      "Children in some countries get too {{much homework|homework}}."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-011",
+    "front": "crime (in general) vs a crime (one act)",
+    "back": "Some nouns are both: uncountable for the general idea, countable for one example. Also experience, time, business.",
+    "examples": [
+      "{{Crime|crime}} has fallen in most big cities.",
+      "Working abroad was {{a valuable experience|valuable / experience}}."
+    ],
+    "topic": "countable-nouns"
+  },
+  {
+    "id": "gr-cnt-012",
+    "front": "one of the + plural noun + singular verb",
+    "back": "After one of the, the noun is plural, but the verb agrees with one. Not: “one of the main reason”, “one of the reasons are”.",
+    "examples": [
+      "Traffic is one of the biggest {{problems|problem}} in my city.",
+      "One of the main reasons for the change {{is|be}} cost."
+    ],
+    "topic": "countable-nouns"
+  }
+]

@@ -13,7 +13,8 @@
     #/settings          new cards per day, GitHub sync
 
   - vocab/decks.json lists the decks. Each deck has an id, a name, an optional "about" line and a
-    list of topics; the cards for a topic are in vocab/<deck id>/<topic>.json.
+    list of topics; the cards for a topic are in vocab/<deck id>/<topic>.json. Optional: "unit"
+    (what a card is called, default "phrase") and "clue" (what its back is called, default "Meaning").
   - Your progress (the review schedule, and the phrases you marked as learned) is saved in this
     browser after every answer, and synced to data/progress.json in your GitHub repository.
   - Narration (the 🔊 buttons, Play all, Auto-play, the Listening exercise) uses the browser's
@@ -33,6 +34,10 @@ const TOPIC_ICONS = {
   work: "💼", cities: "🏙️", crime: "⚖️", government: "🏛️",
   media: "📺", travel: "✈️", globalisation: "🌍", family: "👪",
   science: "🔬", food: "🌾", culture: "🎭",
+  // the IELTS Grammar deck
+  tenses: "⏳", articles: "🔤", "countable-nouns": "🔢", agreement: "🤝",
+  conditionals: "🔀", "relative-clauses": "🔗", passive: "🔄", comparatives: "📊",
+  hedging: "🤔", linking: "🧩", "noun-phrases": "🧱", reporting: "💬",
 };
 const DEFAULT_TOPIC_ICON = "📘";
 
@@ -357,6 +362,8 @@ function mixIn(reviews, fresh) {
 // =====================================================================
 // Text helpers. Example sentences mark the phrase for the blank:
 // "Rising sea levels {{pose a serious threat to}} cities."
+// A blank can also give a clue after "|", shown next to the gap only:
+// "The number of cyclists {{has doubled|double}} since 2010."  ->  _____ (double)
 // =====================================================================
 
 function esc(text) {
@@ -366,8 +373,27 @@ function esc(text) {
 
 function parseCloze(example) {
   const match = example.match(/^(.*?)\{\{(.+?)\}\}(.*)$/);
-  if (!match) return { before: example, answer: "", after: "" };
-  return { before: match[1], answer: match[2], after: match[3] };
+  if (!match) return { before: example, answer: "", after: "", cue: "" };
+  const [answer, cue = ""] = match[2].split("|");
+  return { before: match[1], answer: answer.trim(), after: match[3], cue: cue.trim() };
+}
+
+// The gap in a sentence, with its clue if it has one.
+function blankHTML(answer, cue, hint) {
+  return `<span class="blank">${hint ? esc(letterHint(answer)) : "_____"}</span>${cue ? ` <span class="cue">(${esc(cue)})</span>` : ""}`;
+}
+
+// What the back of a card is called: "Meaning" for phrases, or the deck's own word
+// ("clue" in decks.json; the grammar deck says "Rule").
+function clueLabel(card) {
+  return state.decks.find((d) => d.id === card.deck).clue;
+}
+
+// Does the back of the card name the missing words? ("Use who for people" for "People _____ volunteer…")
+// Then fill the blank shows it only when you ask.
+function clueGivesAway(card, answer) {
+  const words = (text) => ` ${normalise(text).replace(/[^\p{L}\p{N}']+/gu, " ").trim()} `;
+  return words(card.back).includes(words(answer));
 }
 
 // Each card has two example sentences (older cards had one, in "example").
@@ -428,7 +454,8 @@ function plural(n, word) {
 }
 
 function titleCase(name) {
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  // "relative-clauses" -> "Relative clauses"
+  return name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, " ");
 }
 
 function topicIcon(name) {
@@ -496,8 +523,8 @@ function makeExercise(type, card) {
 
   // The other two use an example sentence: try them both, in a random order.
   for (const example of shuffle([...examplesOf(card)])) {
-    const { before, answer, after } = parseCloze(example);
-    const sentence = { text: example, before, after, inSentence: answer };
+    const { before, answer, after, cue } = parseCloze(example);
+    const sentence = { text: example, before, after, cue, inSentence: answer };
     if (type === "blank" || type === "listen") {
       // The choices are phrases as you learn them (the sentence may use another form, like "poses").
       const wrong = pickTexts(others.map((c) => c.front),
@@ -883,7 +910,7 @@ function afterSync() {
     rerender();
   } else if (view === "cards") {
     const r = state.round;
-    if (!r || (!r.answered && !r.rev && !r.typed && !r.hint && !r.ex?.done && !r.ex?.placed.length)) {
+    if (!r || (!r.answered && !r.rev && !r.typed && !r.hint && !r.clue && !r.ex?.done && !r.ex?.placed.length)) {
       state.round = null;
       rerender();
     } else {
@@ -1006,11 +1033,11 @@ function homeHTML() {
   <div class="wrap">
     ${topHTML()}
     <h1 class="brand">${logo(56)}IELTS Flash</h1>
-    <p class="tag">Phrases and collocations for IELTS Writing and Speaking</p>
+    <p class="tag">Phrases, collocations and grammar for IELTS Writing and Speaking</p>
     <p class="motto">Read a topic in the word list, then review it with flashcards. A few minutes every day is enough.</p>
     <div class="stats">
       <span>🔥 <b>${days}</b> day streak</span>
-      <span>📚 <b>${studied}</b> of ${cards.length} phrases studied</span>
+      <span>📚 <b>${studied}</b> of ${cards.length} cards studied</span>
     </div>
   </div>
 </header>
@@ -1038,7 +1065,7 @@ function deckTileHTML(deck) {
 <article class="tile">
   <a class="cover" href="${href}" tabindex="-1" aria-hidden="true">${deck.topics.slice(0, 8).map((t) => `<span>${topicIcon(t.name)}</span>`).join("")}</a>
   <div class="tbody">
-    <p class="tsrc">${plural(deck.topics.length, "topic")} · ${plural(cards.length, "phrase")}</p>
+    <p class="tsrc">${plural(deck.topics.length, "topic")} · ${plural(cards.length, deck.unit)}</p>
     <h3 class="tt"><a href="${href}">${esc(deck.name)}</a></h3>
     ${deck.about ? `<p class="ten">${esc(deck.about)}</p>` : ""}
     <div class="tprog">
@@ -1120,7 +1147,7 @@ function studyPageHTML() {
   } else {
     const view = (v, icon, label) => `<button data-act="view" data-view="${v}" aria-pressed="${p.view === v}">${icon} ${label}</button>`;
     title = `
-    <p class="from">${plural(p.deck.topics.length, "topic")} · ${plural(cardsOf(p.deck).length, "phrase")}</p>
+    <p class="from">${plural(p.deck.topics.length, "topic")} · ${plural(cardsOf(p.deck).length, p.deck.unit)}</p>
     <h1 class="ht">${esc(p.deck.name)}</h1>
     ${p.deck.about ? `<p class="sub">${esc(p.deck.about)}</p>` : ""}
     <div class="seg tabs" role="group" aria-label="View">${view("list", ICON.list, "Word list")}${view("cards", ICON.cards, "Flashcards")}</div>`;
@@ -1305,7 +1332,7 @@ function buildRound(onlyIds) {
   state.round = {
     kind, queue, pos: 0, total: queue.length,
     answered: 0, newCards: 0, misses: 0, got: 0, tricky: new Set(),
-    rev: false, mode: "cloze", example: 0, typed: "", hint: false, syncText: "", syncError: false,
+    rev: false, mode: "cloze", example: 0, typed: "", hint: false, clue: false, syncText: "", syncError: false,
     exerciseTypes, ex: null,
   };
   if (queue.length) startCard();
@@ -1324,6 +1351,7 @@ function startCard() {
   r.rev = false;
   r.typed = "";
   r.hint = false;
+  r.clue = false;
   r.mode = state.settings.mode === "mixed" ? (Math.random() < 0.5 ? "cloze" : "meaning") : state.settings.mode;
   r.example = Math.floor(Math.random() * examplesOf(card).length);
   // An exercise is made fresh each time, so a card that comes back looks a little different.
@@ -1375,27 +1403,32 @@ function flashHTML(card) {
   const tag = r.kind !== "review" ? "" : !rec ? '<span class="stag new">New</span>' : !rec.interval ? '<span class="stag">Learning</span>' : "";
   const head = cardHeadHTML(card, tag);
   const examples = examplesOf(card);
-  const { before, answer, after } = parseCloze(examples[r.example]);
+  const { before, answer, after, cue } = parseCloze(examples[r.example]);
+  const label = clueLabel(card);
 
   if (!r.rev && r.mode === "cloze") {
+    const clue = r.clue || !clueGivesAway(card, answer)
+      ? `<p class="clue"><b>${esc(label)}</b>${esc(card.back)}</p>`
+      : `<button class="hintb" type="button" data-act="clue">📖 Show the ${esc(label.toLowerCase())}</button>`;
     return `
 <div class="flash" id="flash">${head}
   <div class="front">
-    <p class="sentence">${esc(before)}<span class="blank">${r.hint ? esc(letterHint(answer)) : "_____"}</span>${esc(after)}</p>
-    <p class="clue"><b>Meaning</b>${esc(card.back)}</p>
+    <p class="sentence">${esc(before)}${blankHTML(answer, cue, r.hint)}${esc(after)}</p>
+    ${clue}
     <form class="answer" data-form="answer">
-      <input id="answer-input" value="${esc(r.typed)}" placeholder="Type the phrase (optional)" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <input id="answer-input" value="${esc(r.typed)}" placeholder="Type the missing words (optional)" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
     </form>
     ${r.hint ? "" : '<button class="hintb" type="button" data-act="hint">💡 Show first letters</button>'}
   </div>
 </div>`;
   }
   if (!r.rev) {
+    const ask = label === "Meaning" ? "What does it mean?" : `What is the ${label.toLowerCase()}?`;
     return `
 <div class="flash" id="flash" data-act="flip" role="button" tabindex="0" aria-label="Show the answer">${head}
   <div class="front">
     ${phraseHTML(card, "phrase")}
-    <p class="tap">What does it mean? Think of it, then tap to check.</p>
+    <p class="tap">${esc(ask)} Think of it, then tap to check.</p>
   </div>
 </div>`;
   }
@@ -1452,7 +1485,7 @@ function exerciseHTML(card) {
   // The example sentence with a gap, filled in (with a play button) once you have answered.
   let sentence = "";
   if (x.sentence && x.done) sentence = sentenceHTML(x.sentence.text);
-  else if (x.sentence) sentence = `<p class="sentence">${esc(x.sentence.before)}<span class="blank">_____</span>${esc(x.sentence.after)}</p>`;
+  else if (x.sentence) sentence = `<p class="sentence">${esc(x.sentence.before)}${blankHTML("", x.sentence.cue)}${esc(x.sentence.after)}</p>`;
 
   let body;
   if (x.type === "build") {
@@ -1469,7 +1502,7 @@ function exerciseHTML(card) {
       return `<button class="choice${mark}" data-act="pick" data-k="${k}"${x.done ? ' aria-disabled="true"' : ""}><span class="kn" aria-hidden="true">${k + 1}</span><span>${esc(text)}</span></button>`;
     }).join("");
     if (x.type === "meaning") {
-      body = `<div class="front">${phraseHTML(card, "phrase")}${x.done ? "" : '<p class="tap">What does it mean?</p>'}</div>`;
+      body = `<div class="front">${phraseHTML(card, "phrase")}${x.done ? "" : `<p class="tap">${clueLabel(card) === "Meaning" ? "What does it mean?" : `What is the ${esc(clueLabel(card).toLowerCase())}?`}</p>`}</div>`;
     } else if (x.type === "listen" && !x.done) {
       // Listening: the sentence is not shown until you answer.
       body = `<div class="front listen">${playHTML(plainSentence(x.sentence.text), "Listen to the sentence", " big")}
@@ -1613,6 +1646,13 @@ function giveHint() {
   const r = state.round;
   if (!r || r.rev) return;
   r.hint = true;
+  renderStage();
+}
+
+function showClue() {
+  const r = state.round;
+  if (!r || r.rev) return;
+  r.clue = true;
   renderStage();
 }
 
@@ -1905,6 +1945,9 @@ function onClick(event) {
     case "hint":
       giveHint();
       break;
+    case "clue":
+      showClue();
+      break;
     case "grade":
       grade(el.dataset.rating);
       break;
@@ -2065,6 +2108,8 @@ async function loadDecks() {
     id: deck.id,
     name: deck.name,
     about: deck.about || "",
+    unit: deck.unit || "phrase",    // what a card is called in counts: "304 phrases", "144 patterns"
+    clue: deck.clue || "Meaning",   // what the back of a card is called: "Meaning", "Rule"
     topics: await Promise.all(deck.topics.map(async (topic) => ({
       name: topic,
       cards: (await fetchJson(`vocab/${deck.id}/${topic}.json`)).map((card) => ({ ...card, deck: deck.id })),

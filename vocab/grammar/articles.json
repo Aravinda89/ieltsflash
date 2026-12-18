@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-art-001",
+    "front": "the + adjective = a whole group (the elderly, the poor)",
+    "back": "Means all people of that kind. It never takes -s, and it goes with a plural verb. Not: “the elderlies”, “the poor is”.",
+    "examples": [
+      "Governments should do more to support {{the elderly|elderly}}.",
+      "Rising food prices hit {{the poor|poor}} hardest."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-002",
+    "front": "no article for things in general",
+    "back": "To talk about something in general, use a plural or uncountable noun with no article. Not: “The technology has changed our lives.”",
+    "examples": [
+      "{{Technology|technology}} has changed the way we work.",
+      "Many people believe that {{children|children}} need more time outdoors."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-003",
+    "front": "a … the first time, then the",
+    "back": "Use a/an when you first mention something, then the once the reader knows which one you mean.",
+    "examples": [
+      "The city built a new bridge in 2015. {{The bridge|bridge}} cut journey times by half.",
+      "There is a park near my home. {{The park|park}} is busy every weekend."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-004",
+    "front": "the + superlative / only one (the most, the internet)",
+    "back": "Use the with superlatives, first / last / only, and things there is only one of: the internet, the government. Not: “It is most serious problem.”",
+    "examples": [
+      "Climate change is {{the most serious|serious}} problem facing the world today.",
+      "{{The internet|internet}} has made information available to everyone."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-005",
+    "front": "a / an + singular noun (and with jobs)",
+    "back": "A singular countable noun needs a word like a, the or my in front. Use a/an with jobs. Not: “She is teacher.”, “It is good idea.”",
+    "examples": [
+      "My sister works as {{an engineer|engineer}} in Singapore.",
+      "Banning cars from the city centre is {{a good idea|good idea}}."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-006",
+    "front": "a or an by the sound (an hour, a university)",
+    "back": "Choose a or an by the first sound, not the first letter: an hour, an MBA, a university, a European country.",
+    "examples": [
+      "The journey takes about {{an hour|hour}} by train.",
+      "She wants to study at {{a university|university}} abroad."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-007",
+    "front": "no the with most countries and cities (but the UK)",
+    "back": "No the with most country, city and language names. But: the UK, the USA, the Netherlands. Not: “the Japan”, “the English is difficult”.",
+    "examples": [
+      "Tourism is a major industry in {{Thailand|Thailand}}.",
+      "Many people in {{the UK|UK}} work in the service sector."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-008",
+    "front": "the environment / the public / the media",
+    "back": "These nouns normally take the. Not: “Environment is in danger.”, “Public should be told.”",
+    "examples": [
+      "{{The environment|environment}} is being damaged by plastic waste.",
+      "{{The public|public}} has a right to know how taxes are spent."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-009",
+    "front": "no article: go to school, at work, in hospital",
+    "back": "No article when we mean the usual purpose of the place: start school, at work, in hospital, in prison. Not: “He goes to the school” (as a pupil).",
+    "examples": [
+      "Most children in the country start {{school|school}} at the age of six.",
+      "My father spent two weeks {{in hospital|hospital}} after the accident."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-010",
+    "front": "the number of / the proportion of (Task 1)",
+    "back": "Nouns like number, rate, proportion and percentage take the before of. Not: “Number of tourists increased.”",
+    "examples": [
+      "{{The number of|number}} tourists rose sharply after 2010.",
+      "{{The proportion of|proportion}} older workers has grown steadily."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-011",
+    "front": "in the 1990s / in the 20th century",
+    "back": "Use the with decades and centuries. Not: “in 1990s”, “in 21st century”.",
+    "examples": [
+      "Mobile phones became common {{in the 1990s|1990s}}.",
+      "Life expectancy rose sharply {{in the 20th century|20th century}}."
+    ],
+    "topic": "articles"
+  },
+  {
+    "id": "gr-art-012",
+    "front": "the + singular noun for a whole type (the car, the smartphone)",
+    "back": "In formal writing, the + a singular noun can mean a whole type of thing, especially inventions.",
+    "examples": [
+      "{{The smartphone|smartphone}} has changed the way people communicate.",
+      "{{The car|car}} transformed the way cities were planned."
+    ],
+    "topic": "articles"
+  }
+]

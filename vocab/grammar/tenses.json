@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-ten-001",
+    "front": "has/have + past participle + since / for",
+    "back": "A change that started in the past and is still going on. since + a starting point, for + a length of time. Not: “since ten years”.",
+    "examples": [
+      "The number of cyclists in London {{has doubled|double}} since 2010.",
+      "Many families {{have lived|live}} in the area for generations."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-002",
+    "front": "past simple + finished time (in 2010, ago, last year)",
+    "back": "With a finished time in the past, use the past simple, not the present perfect. Not: “Sales have fallen in 2009.”",
+    "examples": [
+      "Car sales {{fell|fall}} sharply in 2009.",
+      "The government {{introduced|introduce}} the sugar tax three years ago."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-003",
+    "front": "has/have been + -ing (present perfect continuous)",
+    "back": "An activity that started in the past and is still happening, often to stress how long. Not: “I am studying English for five years.”",
+    "examples": [
+      "I {{have been studying|study}} English for about five years.",
+      "Prices {{have been rising|rise}} steadily since the start of the year."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-004",
+    "front": "had + past participle (past perfect)",
+    "back": "Something that happened before another past event or a past time. Not: “By 2000 the figure has doubled.”",
+    "examples": [
+      "By 2000, the figure {{had doubled|double}}.",
+      "When the factory closed, most of the workers {{had found|find}} new jobs elsewhere."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-005",
+    "front": "present simple for facts and habits",
+    "back": "Things that are generally true and things people usually do. Not: “Most people are using the internet every day.”",
+    "examples": [
+      "Most people {{use|use}} their phones for several hours a day.",
+      "In the UK, the school year {{starts|start}} in September."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-006",
+    "front": "past simple for past data (Task 1)",
+    "back": "When a chart shows past years, describe it in the past simple and keep that tense. Not: “In 1990 the figure is 20%.”",
+    "examples": [
+      "In 1990, coal {{accounted|account}} for almost half of the country's electricity.",
+      "The number of visitors {{peaked|peak}} at 2 million in 2015."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-007",
+    "front": "will / is expected to + verb (forecasts)",
+    "back": "For future figures in a chart, use will, or is expected / predicted to. Not: “In 2050 the population is rising to 10 billion.”",
+    "examples": [
+      "The world's population {{is expected to reach|reach}} 10 billion by 2050.",
+      "According to the forecast, car ownership {{will fall|fall}} slightly over the next decade."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-008",
+    "front": "will have + past participle (future perfect)",
+    "back": "Something that will be finished before a time in the future, usually with by.",
+    "examples": [
+      "By 2030, many countries {{will have banned|ban}} the sale of new petrol cars.",
+      "By the end of this year, the city {{will have built|build}} 5,000 new homes."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-009",
+    "front": "was/were + -ing (past continuous)",
+    "back": "An action in progress at a moment in the past, often interrupted by a shorter action in the past simple.",
+    "examples": [
+      "I {{was living|live}} in Dubai when I decided to study English seriously.",
+      "While the economy {{was growing|grow}}, unemployment fell to record lows."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-010",
+    "front": "used to + verb (past habit)",
+    "back": "Something that happened regularly or was true in the past, but not now. Not: “I use to live…”, “I am used to play…”",
+    "examples": [
+      "People {{used to write|write}} letters; now they send messages.",
+      "This area {{used to be|be}} farmland before the city expanded."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-011",
+    "front": "keep the same tense (tense consistency)",
+    "back": "Do not change tense in the middle of a description unless the time changes. Not: “The rate rose in 2000 and falls in 2001.”",
+    "examples": [
+      "The rate rose in 2000 and then {{fell|fall}} again in 2001.",
+      "When I was a child, I walked to school and {{played|play}} outside every afternoon."
+    ],
+    "topic": "tenses"
+  },
+  {
+    "id": "gr-ten-012",
+    "front": "present perfect for experience and recent news (ever, never, recently)",
+    "back": "Experience or recent news with no exact time. Add a finished time and it becomes past simple. Not: “I have visited Paris in 2019.”",
+    "examples": [
+      "Several recent studies {{have shown|show}} that exercise improves memory.",
+      "I {{have never tried|never / try}} online learning, but I would like to."
+    ],
+    "topic": "tenses"
+  }
+]

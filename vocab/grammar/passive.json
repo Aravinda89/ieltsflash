@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-pass-001",
+    "front": "It is widely believed / often argued that …",
+    "back": "Reports a common opinion without saying who holds it, which suits essay introductions. Also: It is generally accepted that…",
+    "examples": [
+      "{{It is widely believed|widely / believe}} that children learn languages more easily than adults.",
+      "{{It is often argued|often / argue}} that tourism damages local cultures."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-002",
+    "front": "is/are + past participle (present passive)",
+    "back": "Use the passive when the action matters more than who does it. Not: “English is speak in many countries.”",
+    "examples": [
+      "English {{is spoken|speak}} in more than 100 countries.",
+      "Around 40% of household waste {{is recycled|recycle}}."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-003",
+    "front": "was/were + past participle (past passive)",
+    "back": "The past passive: was/were + past participle. Not: “The bridge was build in 1890.”",
+    "examples": [
+      "The bridge {{was built|build}} in 1890.",
+      "Thousands of jobs {{were lost|lose}} when the factory closed."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-004",
+    "front": "has/have been + past participle",
+    "back": "The present perfect passive, for changes up to now: has/have been + past participle.",
+    "examples": [
+      "Many old factories {{have been turned|turn}} into flats.",
+      "Smoking {{has been banned|ban}} in all public places."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-005",
+    "front": "should / will / must be + past participle",
+    "back": "After will, can, should and must, the passive is be + past participle. Useful for recommendations: should be spent.",
+    "examples": [
+      "More money {{should be spent|spend}} on public transport.",
+      "The new hospital {{will be completed|complete}} by 2027."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-006",
+    "front": "is/are being + past participle (happening now)",
+    "back": "The present continuous passive: something being done at the moment or around now.",
+    "examples": [
+      "A new metro line {{is being built|build}} in the city centre.",
+      "Forests {{are being cleared|clear}} to make room for farms."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-007",
+    "front": "passive for processes (Task 1)",
+    "back": "Describe each stage of a process in the present simple passive, with first, then, after that, finally.",
+    "examples": [
+      "First, the cocoa beans {{are harvested|harvest}} and dried.",
+      "The bottles {{are then cleaned|then / clean}} and refilled."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-008",
+    "front": "by + who did it (only when it matters)",
+    "back": "Add by + the doer only when it is important or new information. Leave out by people, by someone.",
+    "examples": [
+      "The new museum was designed {{by a local architect|local architect}}.",
+      "Most road accidents are caused {{by human error|human error}}."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-009",
+    "front": "is thought / said to + verb",
+    "back": "Another way to report opinions: X is thought / said / believed to + verb.",
+    "examples": [
+      "Regular exercise {{is thought to reduce|think / reduce}} the risk of heart disease.",
+      "The city {{is said to be|say / be}} one of the safest in the world."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-010",
+    "front": "get + past participle (spoken passive)",
+    "back": "In speaking, get + past participle often replaces be, especially for things that happen to people: get paid, get stolen.",
+    "examples": [
+      "Many young people {{get paid|pay}} very little in their first job.",
+      "My phone {{got stolen|steal}} while I was travelling."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-011",
+    "front": "have something done",
+    "back": "Someone else does it for you: have + object + past participle. Not: “I cut my hair” when a hairdresser cut it.",
+    "examples": [
+      "I {{had my eyes tested|my eyes / test}} last month.",
+      "Many people now {{have their shopping delivered|their shopping / deliver}}."
+    ],
+    "topic": "passive"
+  },
+  {
+    "id": "gr-pass-012",
+    "front": "being + past participle (like being told)",
+    "back": "After a preposition or a verb like like, enjoy or avoid, the passive is being + past participle.",
+    "examples": [
+      "Nobody likes {{being told|tell}} what to do.",
+      "Children enjoy {{being praised|praise}} for their effort."
+    ],
+    "topic": "passive"
+  }
+]

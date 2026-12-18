@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-hedge-001",
+    "front": "tend to + verb",
+    "back": "Says something is usually true, not always. A safe way to make general claims in an essay.",
+    "examples": [
+      "Older people {{tend to be|be}} more careful online.",
+      "Young voters {{tend to care|care}} more about climate change."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-002",
+    "front": "may / might + verb (possible)",
+    "back": "Shows that something is possible, not certain. Softer than will.",
+    "examples": [
+      "Artificial intelligence {{may replace|replace}} many office jobs.",
+      "A sugar tax {{might reduce|reduce}} obesity, but this is not certain."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-003",
+    "front": "could + verb (a possible solution)",
+    "back": "Suggests a solution politely, without saying it is the only answer.",
+    "examples": [
+      "Governments {{could encourage|encourage}} cycling by building safer lanes.",
+      "Schools {{could teach|teach}} children how to manage money."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-004",
+    "front": "be likely to + verb / It is likely that …",
+    "back": "likely means probably. Use be likely to + verb, or It is likely that + clause.",
+    "examples": [
+      "House prices {{are likely to rise|rise}} again next year.",
+      "{{It is likely that|likely}} more people will work from home in the future."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-005",
+    "front": "seem to / appear to + verb",
+    "back": "Reports what the evidence shows without claiming it is proven. Use to have + past participle for the past.",
+    "examples": [
+      "Students who exercise {{seem to perform|perform}} better at school.",
+      "The new policy {{appears to have worked|work}}."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-006",
+    "front": "to some extent / to a large extent",
+    "back": "Shows partial agreement or a limited effect, instead of a full yes or no.",
+    "examples": [
+      "I agree {{to some extent|extent}} that technology makes people lonely.",
+      "The problem is caused {{to a large extent|large / extent}} by poor planning."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-007",
+    "front": "It could be argued that …",
+    "back": "Introduces an opinion carefully, often one you are about to discuss or reject.",
+    "examples": [
+      "{{It could be argued|argue}} that exams do not measure real ability.",
+      "{{It could be argued|argue}} that tourism does more harm than good."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-008",
+    "front": "generally / often + verb",
+    "back": "Adverbs like generally, usually and often make a claim less absolute. Put them before the main verb but after be.",
+    "examples": [
+      "City dwellers {{generally earn|earn}} more than people in rural areas.",
+      "Online friendships {{are often|be}} less close than real ones."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-009",
+    "front": "the majority of + plural noun",
+    "back": "Safer than all or everyone. The majority of + plural noun takes a plural verb.",
+    "examples": [
+      "{{The majority of|majority}} people now own a smartphone.",
+      "{{The vast majority of|vast / majority}} students passed the test."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-010",
+    "front": "there is a tendency for … to + verb",
+    "back": "A formal way to describe a general trend.",
+    "examples": [
+      "{{There is a tendency for|tendency}} young people to move to big cities.",
+      "In many countries, {{there is a tendency for|tendency}} families to have fewer children."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-011",
+    "front": "probably / perhaps",
+    "back": "Adverbs that soften a claim: probably (likely), perhaps (maybe). probably usually goes after be and before the main verb.",
+    "examples": [
+      "This is {{probably}} the main reason for the decline.",
+      "{{Perhaps}} the best solution is to tax plastic bags."
+    ],
+    "topic": "hedging"
+  },
+  {
+    "id": "gr-hedge-012",
+    "front": "This suggests / indicates that …",
+    "back": "Draw a careful conclusion from data with suggest or indicate, not prove.",
+    "examples": [
+      "The rise in sales {{suggests that|suggest}} the campaign worked.",
+      "These results {{indicate that|indicate}} more research is needed."
+    ],
+    "topic": "hedging"
+  }
+]

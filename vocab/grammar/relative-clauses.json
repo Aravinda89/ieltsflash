@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-rel-001",
+    "front": "who for people",
+    "back": "Use who for people. Not: “the people which…”",
+    "examples": [
+      "People {{who}} volunteer often feel happier.",
+      "The teacher {{who}} inspired me most taught history."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-002",
+    "front": ", which … , (extra information about a thing)",
+    "back": "A clause between commas adds extra information. Use which for things (who for people), never that.",
+    "examples": [
+      "The new law, {{which}} came into force in 2020, bans plastic bags.",
+      "Solar power, {{which}} is clean and renewable, is getting cheaper."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-003",
+    "front": "that (no commas: which one?)",
+    "back": "In a clause with no commas, which tells you which one, you can use that for people or things. Never use that after a comma.",
+    "examples": [
+      "The jobs {{that}} disappear first are usually the most routine.",
+      "Cities {{that}} invest in public transport have cleaner air."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-004",
+    "front": "where for places",
+    "back": "Use where for places. It replaces in which. Not: “the town where I grew up in”.",
+    "examples": [
+      "This is the town {{where}} I grew up.",
+      "Rural areas {{where}} there are few jobs often lose young people."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-005",
+    "front": "whose (possession)",
+    "back": "whose shows that something belongs to the person or thing before it. Not: “who's parents”, “that their parents”.",
+    "examples": [
+      "Children {{whose}} parents read to them usually learn to read earlier.",
+      "Companies {{whose}} staff work from home save on office costs."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-006",
+    "front": "when for times",
+    "back": "Use when after a time word: a time when, the year when, a period when.",
+    "examples": [
+      "The 1990s were a decade {{when}} the internet changed everyday life.",
+      "There are times {{when}} working alone is more productive."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-007",
+    "front": ", which … (about the whole idea before)",
+    "back": "A comma + which can comment on the whole previous clause. Not: “…, what is good.”",
+    "examples": [
+      "Many people now work from home, {{which reduces|reduce}} traffic.",
+      "House prices rose sharply, {{which made|make}} homes less affordable."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-008",
+    "front": "leave out who / which / that (the course I took)",
+    "back": "When who, which or that is the object of the clause, you can leave it out: the course (that) I took.",
+    "examples": [
+      "The course {{I took|I / take}} last year was very practical.",
+      "Most of the food {{we eat|we / eat}} is imported."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-009",
+    "front": "noun + -ing (people living in…)",
+    "back": "A shorter way to say who/which + active verb: people who live in → people living in.",
+    "examples": [
+      "People {{living|live}} in rural areas often have poor internet access.",
+      "Students {{taking|take}} the exam must arrive early."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-010",
+    "front": "noun + past participle (goods made in…)",
+    "back": "A shorter way to say who/which + passive verb: goods that are made in → goods made in.",
+    "examples": [
+      "Most of the goods {{sold|sell}} in this shop are imported.",
+      "Plastic {{thrown|throw}} into the sea harms wildlife."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-011",
+    "front": "preposition + which (the extent to which)",
+    "back": "In formal writing, put the preposition before which or whom: the extent to which, an issue about which.",
+    "examples": [
+      "The extent {{to which}} technology affects sleep is still unclear.",
+      "This is an issue {{about which}} many people feel strongly."
+    ],
+    "topic": "relative-clauses"
+  },
+  {
+    "id": "gr-rel-012",
+    "front": "most of whom / all of which",
+    "back": "To add information about part of a group: most of whom (people), all of which (things), some of which.",
+    "examples": [
+      "The company employs 200 people, {{most of whom|most}} work part-time.",
+      "The survey asked three questions, {{all of which|all}} were about diet."
+    ],
+    "topic": "relative-clauses"
+  }
+]

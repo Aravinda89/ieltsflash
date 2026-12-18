@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-np-001",
+    "front": "a rise / a fall in + noun",
+    "back": "Nouns of change take in before the thing that changes: a rise in prices, a fall in sales. Not: “a rise of prices”.",
+    "examples": [
+      "There was {{a sharp rise in|sharp / rise}} unemployment in 2009.",
+      "The chart shows {{a steady fall in|steady / fall}} birth rates."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-002",
+    "front": "verb → noun (the development of, the decision to)",
+    "back": "Turning a verb into a noun makes writing more formal and compact: develop → the development of, decide → the decision to.",
+    "examples": [
+      "{{The development of|develop}} the internet changed the way people work.",
+      "{{The decision to|decide}} close the factory shocked the town."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-003",
+    "front": "the reason for / the cause of",
+    "back": "reason takes for, cause takes of. Not: “the reason of”, “the cause for”.",
+    "examples": [
+      "{{The main reason for|main / reason}} the decline was the economic crisis.",
+      "Smoking is {{a major cause of|major / cause}} lung cancer."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-004",
+    "front": "the effect of X on Y",
+    "back": "effect, impact and influence take of (the cause) and on (what is affected). Not: “the effect to”, “an impact for”.",
+    "examples": [
+      "Many studies have looked at {{the effect of|effect}} screen time on sleep.",
+      "Social media has a strong influence {{on}} young people."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-005",
+    "front": "a lack of + noun (but: to lack + noun)",
+    "back": "The noun takes of: a lack of teachers. The verb does not: they lack experience. Not: “they lack of experience”.",
+    "examples": [
+      "Many rural schools suffer from {{a lack of|lack}} teachers.",
+      "Young people often {{lack|lack}} work experience."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-006",
+    "front": "noun + noun (a two-year course)",
+    "back": "When a noun describes another noun, it is usually singular: a car park, a two-year course. Not: “a two-years course”.",
+    "examples": [
+      "She is doing {{a two-year course|two / year / course}} in nursing.",
+      "Most big cities have serious {{traffic problems|traffic / problem}}."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-007",
+    "front": "the right to / the ability to + verb",
+    "back": "Some nouns are followed by to + verb: the right to, the ability to, the chance to, the decision to.",
+    "examples": [
+      "In most countries, citizens have {{the right to vote|right / vote}} at 18.",
+      "Employers value {{the ability to work|ability / work}} in a team."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-008",
+    "front": "compound adjective + noun (a well-paid job)",
+    "back": "A hyphenated adjective shortens a clause: a job that pays well → a well-paid job.",
+    "examples": [
+      "Many graduates are looking for {{well-paid|well / pay}} jobs.",
+      "Cities need more {{low-cost|low / cost}} housing."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-009",
+    "front": "access to / demand for",
+    "back": "Learn nouns with their prepositions: access to, demand for, a solution to, an increase in.",
+    "examples": [
+      "Millions of people still have no access {{to}} clean water.",
+      "There is growing demand {{for}} electric cars."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-010",
+    "front": "the importance of + -ing",
+    "back": "After a preposition like of, use the -ing form: the importance of reading, the cost of owning.",
+    "examples": [
+      "Parents should understand {{the importance of reading|importance / read}} to children.",
+      "Many people underestimate {{the cost of owning|cost / own}} a car."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-011",
+    "front": "’s for people, of for things",
+    "back": "Use ’s for people, groups and organisations (the government's plan); use of for things (the cost of living).",
+    "examples": [
+      "{{The government's plan|government / plan}} was widely criticised.",
+      "{{The cost of living|cost / living}} has risen sharply."
+    ],
+    "topic": "noun-phrases"
+  },
+  {
+    "id": "gr-np-012",
+    "front": "this + summary noun (this trend, these changes)",
+    "back": "Refer back to a whole idea with this / these + a noun. It links your sentences better than it or this alone.",
+    "examples": [
+      "Car use fell by 20%. {{This trend|trend}} is likely to continue.",
+      "Prices, wages and rents all rose. {{These changes|change}} hit young people hardest."
+    ],
+    "topic": "noun-phrases"
+  }
+]

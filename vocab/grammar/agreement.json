@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-agr-001",
+    "front": "The number of … is / A number of … are",
+    "back": "The number of is one number, so it takes a singular verb. A number of means ‘several’ and takes a plural verb.",
+    "examples": [
+      "The number of cars on the road {{is|be}} expected to fall by 2040.",
+      "A number of studies {{have|have}} linked screen time to poor sleep."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-002",
+    "front": "every / each + singular verb",
+    "back": "every and each go with a singular noun and a singular verb. Not: “Every students have…”",
+    "examples": [
+      "Every student {{has|have}} access to a computer at school.",
+      "Each country {{sets|set}} its own rules on immigration."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-003",
+    "front": "the verb agrees with the main noun, not the nearest one",
+    "back": "In a long subject, find the main noun: The quality (of schools) is… Not: “The quality of schools are…”",
+    "examples": [
+      "The quality of schools in rural areas {{is|be}} improving.",
+      "The effects of climate change {{are|be}} already visible."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-004",
+    "front": "there is / there are + the noun after",
+    "back": "After there, the verb agrees with the noun that follows. Not: “There is several reasons.”",
+    "examples": [
+      "There {{are|be}} several reasons for this trend.",
+      "There {{is|be}} a growing demand for online courses."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-005",
+    "front": "-ing subject + singular verb",
+    "back": "An -ing phrase as the subject counts as one thing, so the verb is singular. Not: “Learning languages take time.”",
+    "examples": [
+      "Learning a new language {{takes|take}} time.",
+      "Using public transport {{reduces|reduce}} pollution."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-006",
+    "front": "everyone / nobody + singular verb",
+    "back": "everyone, everybody, nobody, someone and anyone take a singular verb. Not: “Everyone have…”",
+    "examples": [
+      "Everyone {{has|have}} the right to education.",
+      "Nobody {{knows|know}} exactly how AI will change our jobs."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-007",
+    "front": "people / the police + plural verb",
+    "back": "people is the plural of person, and the police is always plural. Not: “people is”, “the police has”.",
+    "examples": [
+      "Young people {{are|be}} more likely to shop online.",
+      "The police {{have|have}} arrested two suspects."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-008",
+    "front": "the government / the team: usually singular",
+    "back": "Group nouns usually take a singular verb in formal writing (British English also allows plural). Choose one and keep it.",
+    "examples": [
+      "The government {{has|have}} promised to cut taxes.",
+      "The team {{was|be}} praised for its hard work."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-009",
+    "front": "A and B + plural verb",
+    "back": "Two subjects joined by and take a plural verb.",
+    "examples": [
+      "Education and health {{are|be}} the biggest areas of public spending.",
+      "Cost and convenience {{affect|affect}} how people choose to travel."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-010",
+    "front": "as well as / along with: the verb does not change",
+    "back": "as well as and along with add information but do not make the subject plural.",
+    "examples": [
+      "The teacher, as well as the students, {{was|be}} surprised by the results.",
+      "Pollution, along with traffic noise, {{makes|make}} city life stressful."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-011",
+    "front": "half of / 20% of + the noun decides the verb",
+    "back": "With fractions and percentages, the verb agrees with the noun after of: half of the students were, 20% of the land is.",
+    "examples": [
+      "Half of the students {{were|be}} women.",
+      "Twenty per cent of the land {{is|be}} used for farming."
+    ],
+    "topic": "agreement"
+  },
+  {
+    "id": "gr-agr-012",
+    "front": "who / that + verb agrees with the noun before",
+    "back": "In a relative clause, the verb agrees with the noun that who or that refers to. Not: “Anyone who want…”",
+    "examples": [
+      "Anyone who {{wants|want}} to apply must have a degree.",
+      "Students who {{work|work}} part-time often have less time to study."
+    ],
+    "topic": "agreement"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-rep-001",
+    "front": "tell someone / say (that)",
+    "back": "tell needs a person after it: tell someone (that)… say does not: say (that)… Not: “He said me…”",
+    "examples": [
+      "My teacher {{told me|tell / me}} to practise every day.",
+      "The minister {{said that|say}} taxes would not rise."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-002",
+    "front": "said that + one tense back (is → was, will → would)",
+    "back": "When the reporting verb is in the past, move the tense back: “I am busy” → He said he was busy.",
+    "examples": [
+      "He said that he {{was|be}} too busy to help.",
+      "The company announced that it {{would close|close}} two factories."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-003",
+    "front": "asked where I lived / asked if …",
+    "back": "Reported questions use normal word order and no question mark; use if or whether for yes/no questions. Not: “asked where did I live”.",
+    "examples": [
+      "The examiner asked me {{where I lived|where / I / live}}.",
+      "My friend asked {{if I wanted|if / I / want}} to join the course."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-004",
+    "front": "argue / claim that …",
+    "back": "Report other people's views in essays. argue: gives reasons; claim: says it is true, but you may doubt it.",
+    "examples": [
+      "Some experts {{argue that|argue}} homework is a waste of time.",
+      "Supporters of the plan {{claim that|claim}} it will create jobs."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-005",
+    "front": "suggest + -ing / suggest that someone (should) …",
+    "back": "suggest + -ing, or suggest that + person + (should) + verb. Not: “suggest someone to do”.",
+    "examples": [
+      "The report {{suggests building|suggest / build}} more cycle lanes.",
+      "Doctors suggest that people {{should walk|walk}} for at least 30 minutes a day."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-006",
+    "front": "advise / encourage someone to + verb",
+    "back": "These verbs take a person + to + verb: advise someone to, encourage someone to, warn someone not to.",
+    "examples": [
+      "Doctors advise patients {{to eat|eat}} less salt.",
+      "Teachers should encourage students {{to ask|ask}} questions."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-007",
+    "front": "According to …,",
+    "back": "Reports a fact from a source. Do not add says after it. Not: “According to the report, it says…”",
+    "examples": [
+      "{{According to}} the survey, most people would prefer to work from home.",
+      "{{According to}} the World Health Organization, air pollution kills millions every year."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-008",
+    "front": "deny / admit + -ing",
+    "back": "deny and admit are followed by -ing (or a that-clause). Not: “denied to cause”.",
+    "examples": [
+      "The company {{denied causing|deny / cause}} the pollution.",
+      "Many students {{admit spending|admit / spend}} too much time online."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-009",
+    "front": "promise / refuse / agree + to + verb",
+    "back": "These reporting verbs are followed by to + verb.",
+    "examples": [
+      "The government {{promised to cut|promise / cut}} taxes.",
+      "The workers {{refused to accept|refuse / accept}} the new contract."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-010",
+    "front": "accuse someone of / blame someone for",
+    "back": "accuse someone of + -ing; blame someone for + noun or -ing. Not: “accuse someone for”.",
+    "examples": [
+      "Critics accuse the media {{of spreading|spread}} fear.",
+      "Many people blame the government {{for}} rising prices."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-011",
+    "front": "told someone (not) to + verb",
+    "back": "Reported orders and requests: tell / ask + person + (not) to + verb. Not: “He told me don't go.”",
+    "examples": [
+      "The police told drivers {{not to use|not / use}} the motorway.",
+      "My manager asked me {{to finish|finish}} the report by Friday."
+    ],
+    "topic": "reporting"
+  },
+  {
+    "id": "gr-rep-012",
+    "front": "no tense change for facts that are still true",
+    "back": "If something is still true, you can keep the present tense after said or explained.",
+    "examples": [
+      "The scientist explained that the Earth {{orbits|orbit}} the Sun.",
+      "My teacher told us that practice {{is|be}} the key to fluency."
+    ],
+    "topic": "reporting"
+  }
+]

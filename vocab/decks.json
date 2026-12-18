@@ -13,5 +13,26 @@
       "crime",
       "government"
     ]
+  },
+  {
+    "id": "grammar",
+    "name": "IELTS Grammar",
+    "unit": "pattern",
+    "clue": "Rule",
+    "about": "The grammar patterns that count for Grammatical Range and Accuracy: each card gives the pattern, its rule, the usual mistake and two IELTS-style sentences.",
+    "topics": [
+      "tenses",
+      "articles",
+      "countable-nouns",
+      "agreement",
+      "conditionals",
+      "relative-clauses",
+      "passive",
+      "comparatives",
+      "hedging",
+      "linking",
+      "noun-phrases",
+      "reporting"
+    ]
   }
 ]

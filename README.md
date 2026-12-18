@@ -1,8 +1,14 @@
 # IELTS Flash
 
-My own flashcard app for IELTS vocabulary. Each deck has two parts: a **word list** to study the phrases
+My own flashcard app for IELTS vocabulary and grammar. Each deck has two parts: a **word list** to study the cards
 and their examples, and **flashcards** to review them with spaced repetition (15 new cards a day).
-The first deck, *IELTS Topic Collocations*, has 304 phrases across 8 topics, each with two example sentences.
+Two decks so far:
+
+- *IELTS Topic Collocations*: 304 phrases across 8 topics, each with two example sentences and a photo.
+- *IELTS Grammar*: 144 patterns across the 12 grammar topics (tenses, articles, countable nouns, agreement,
+  conditionals, relative clauses, the passive, comparatives, hedging, linking, noun phrases, reporting).
+  Each card is a pattern, its rule with the usual mistake, and two IELTS-style sentences.
+
 Works in the browser on laptop and phone.
 Progress is saved to `data/progress.json` in this repository, so every device stays in step
 and the commit history shows what I studied.
@@ -14,9 +20,10 @@ and the commit history shows what I studied.
 | `index.html`, `style.css`, `app.js` | The app (plain HTML/CSS/JS, no build step) |
 | `vocab/decks.json` | The list of decks the app loads: id, name, a short `about` line (optional) and the topics |
 | `vocab/<deck>/<topic>.json` | The cards: `id`, `front` (phrase), `back` (meaning), `examples` (two sentences, each with `{{…}}` around the phrase), `topic`, and optionally `pic` and `credit` (a photo) |
+| `vocab/grammar/<topic>.json` | The grammar deck's cards: same fields, with `front` the pattern and `back` the rule |
 | `pics/<deck>/<card id>.jpg` | The cards' photos (720 × 450, about 50 KB each) |
 | `data/progress.json` | My study progress, written by the app |
-| `grammar/` | Grammar notes (coming next) |
+| `grammar/` | Longer grammar notes (coming next) |
 
 A card looks like this:
 
@@ -42,10 +49,28 @@ A card looks like this:
    ```
    The deck gets its own tile on the home page. Once there are two decks or more, the home page also offers
    **Study all decks together**: one flashcard round with cards from every deck.
+   Two optional fields change the words the app uses for the deck: `"unit"` is what a card is called in counts
+   (default `"phrase"`; the grammar deck says `"pattern"`), and `"clue"` is what the back of a card is called
+   (default `"Meaning"`; the grammar deck says `"Rule"`).
 3. Optional: give each new topic an emoji in `TOPIC_ICONS` at the top of `app.js` (otherwise it gets 📘).
+   A topic id like `relative-clauses` is shown as "Relative clauses".
 
 Card `id`s must be unique across all decks (give each deck its own prefix, e.g. `awl-001`).
 Never change a card's `id` once you have studied it: progress is linked to it.
+
+### A clue next to the blank
+
+When the missing words could be guessed in more than one way, add a clue after `|` inside the marks.
+The clue is shown in brackets next to the gap and nowhere else:
+
+```json
+"The number of cyclists in London {{has doubled|double}} since 2010."
+```
+
+shows *The number of cyclists in London _____ (double) since 2010.* and the answer is *has doubled*.
+The grammar deck uses this for verb forms and word order (`{{have never tried|never / try}}`).
+If a card's meaning or rule names the missing words (*Use who for people* for *People _____ volunteer*),
+Fill the blank hides it behind a **Show the rule** button so it doesn't give the answer away.
 
 ### Photos
 
@@ -105,6 +130,8 @@ an **⚠️ Often missed** chip collects those phrases.
 - The photo appears on the answer side of each card and after each exercise, never on the front.
 - The card front (in Review and Practise) can be **Fill the blank** (read a sentence and the meaning, say or type the missing phrase;
   the answer shows the other example), **Meaning** (see the phrase, recall what it means) or **Mixed**.
+  In the grammar deck the same modes work with patterns: fill the gap in a sentence (with the rule as the clue),
+  or see the pattern and recall its rule. In its exercises, *Fill in the blank* asks which pattern fits the sentence.
 - Laptop keys: `Enter` shows the answer, `1`–`4` rate it in Review, `1` / `2` (or `←` / `→`) in Practise;
   in Exercises `1`–`4` choose and `Enter` goes on. `P` plays the sentence or phrase on the card.
 - Every answer is saved as you give it, so you can leave a round at any time.

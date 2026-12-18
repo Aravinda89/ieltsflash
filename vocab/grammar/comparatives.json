@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gr-comp-001",
+    "front": "-er than / more … than",
+    "back": "Short adjectives add -er; longer ones use more. Never both. Not: “more cheaper”.",
+    "examples": [
+      "Trains are {{cheaper|cheap}} than planes for short journeys.",
+      "Online courses are {{more flexible|flexible}} than classroom courses."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-002",
+    "front": "the -est / the most … (superlative)",
+    "back": "Superlatives need the: the largest, the most important. Not: “It was most important factor.”",
+    "examples": [
+      "Summer is {{the busiest|busy}} time of year for hotels.",
+      "Cost was {{the most important|important}} factor for most buyers."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-003",
+    "front": "twice as many / as much … as",
+    "back": "Compares two amounts: twice / three times as many (countable) or as much (uncountable) … as. Not: “two times more than” in formal writing.",
+    "examples": [
+      "In 2020, {{twice as many|twice / many}} students studied online as in 2015.",
+      "Men spent {{twice as much|twice / much}} time on sport as women."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-004",
+    "front": "much / far / significantly + comparative",
+    "back": "To make a comparative stronger, put much, far or significantly in front. Not: “very higher”.",
+    "examples": [
+      "Rents in the capital are {{much higher|high}} than in other cities.",
+      "Electric cars are {{significantly cheaper|cheap}} to run than petrol cars."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-005",
+    "front": "slightly / a little + comparative",
+    "back": "For a small difference, put slightly or a little in front of the comparative.",
+    "examples": [
+      "The figure for women was {{slightly lower|low}} than for men.",
+      "Sales in May were {{a little higher|high}} than in April."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-006",
+    "front": "as … as / not as … as",
+    "back": "Equal: as + adjective + as. Not equal: not as (or not so) … as. Not: “as convenient than”.",
+    "examples": [
+      "Public transport is not {{as convenient as|convenient}} driving.",
+      "The number of girls was almost {{as high as|high}} the number of boys."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-007",
+    "front": "the + comparative, the + comparative",
+    "back": "Shows that two things change together: the more…, the better…",
+    "examples": [
+      "The more people drive, {{the worse|bad}} the air quality becomes.",
+      "{{The older|old}} people get, the less they sleep."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-008",
+    "front": "better / worse / further / less",
+    "back": "Irregular comparatives: good → better, bad → worse, far → further, little → less. Not: “more good”, “badder”.",
+    "examples": [
+      "Air quality is {{worse|bad}} in winter than in summer.",
+      "Students who sleep well get {{better|good}} results."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-009",
+    "front": "compared with / in comparison with",
+    "back": "Linking phrases for comparing data. Put a comma after the phrase when it starts the sentence.",
+    "examples": [
+      "{{Compared with|compare}} 2010, far more people now shop online.",
+      "Car use fell sharply in 2020 {{compared with|compare}} the year before."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-010",
+    "front": "the same as / similar to / different from",
+    "back": "Learn the preposition with each: the same as, similar to, different from. Not: “the same with”, “similar with”.",
+    "examples": [
+      "The pattern for women was {{similar to|similar}} that for men.",
+      "Life in the city is very {{different from|different}} life in the countryside."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-011",
+    "front": "more and more / increasingly + adjective",
+    "back": "Shows something keeps growing: more and more + noun, or increasingly + adjective.",
+    "examples": [
+      "{{More and more}} people are choosing to work from home.",
+      "Housing is becoming {{increasingly expensive|expensive}}."
+    ],
+    "topic": "comparatives"
+  },
+  {
+    "id": "gr-comp-012",
+    "front": "by + the size of the difference (rose by 20%)",
+    "back": "Use by to give the size of a change or difference: rose by 20%, fell by half. Not: “rose with 20%”.",
+    "examples": [
+      "The price of bread rose {{by 20%|20%}} in two years.",
+      "Profits fell {{by half|half}} in just two years."
+    ],
+    "topic": "comparatives"
+  }
+]
