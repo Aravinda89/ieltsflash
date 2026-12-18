@@ -7,7 +7,9 @@
       "Older people {{tend to be|be}} more careful online.",
       "Young voters {{tend to care|care}} more about climate change."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-001.jpg",
+    "credit": "Francisco Amaral, Presidency of East Timor · public domain · https://commons.wikimedia.org/wiki/File:2019-09-24_Klimademonstration_in_Dili.jpg"
   },
   {
     "id": "gr-hedge-002",
@@ -17,7 +19,9 @@
       "Artificial intelligence {{may replace|replace}} many office jobs.",
       "A sugar tax {{might reduce|reduce}} obesity, but this is not certain."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-002.jpg",
+    "credit": "Salarchi123456 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Cubicles.shop.jpg"
   },
   {
     "id": "gr-hedge-003",
@@ -27,7 +31,9 @@
       "Governments {{could encourage|encourage}} cycling by building safer lanes.",
       "Schools {{could teach|teach}} children how to manage money."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-003.jpg",
+    "credit": "Arnold Reinhold · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Bicycle_parking_at_Alewife_station,_August_2001.jpg"
   },
   {
     "id": "gr-hedge-004",
@@ -37,7 +43,9 @@
       "House prices {{are likely to rise|rise}} again next year.",
       "{{It is likely that|likely}} more people will work from home in the future."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-004.jpg",
+    "credit": "Gryffindor · public domain · https://commons.wikimedia.org/wiki/File:Place_Vosges_Paris_Mai_2006_011.jpg"
   },
   {
     "id": "gr-hedge-005",
@@ -47,7 +55,9 @@
       "Students who exercise {{seem to perform|perform}} better at school.",
       "The new policy {{appears to have worked|work}}."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-005.jpg",
+    "credit": "Jjskarate · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:JJS_Karate_Kids.jpg"
   },
   {
     "id": "gr-hedge-006",
@@ -57,7 +67,9 @@
       "I agree {{to some extent|extent}} that technology makes people lonely.",
       "The problem is caused {{to a large extent|large / extent}} by poor planning."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-006.jpg",
+    "credit": "Jay Wennington · CC0 · https://commons.wikimedia.org/wiki/File:Reading_mail_at_night_(Unsplash).jpg"
   },
   {
     "id": "gr-hedge-007",
@@ -67,7 +79,9 @@
       "{{It could be argued|argue}} that exams do not measure real ability.",
       "{{It could be argued|argue}} that tourism does more harm than good."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-007.jpg",
+    "credit": "Onderwijsgek · CC BY-SA 2.5 nl · https://commons.wikimedia.org/wiki/File:Cito_Eindtoets_Basisonderwijs.JPG"
   },
   {
     "id": "gr-hedge-008",
@@ -77,7 +91,9 @@
       "City dwellers {{generally earn|earn}} more than people in rural areas.",
       "Online friendships {{are often|be}} less close than real ones."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-008.jpg",
+    "credit": "Brittany Silverstein · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Friendship_2010.jpg"
   },
   {
     "id": "gr-hedge-009",
@@ -87,7 +103,9 @@
       "{{The majority of|majority}} people now own a smartphone.",
       "{{The vast majority of|vast / majority}} students passed the test."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-009.jpg",
+    "credit": "DariaRomanova · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Europa-Institut_graduation.jpg"
   },
   {
     "id": "gr-hedge-010",
@@ -97,7 +115,9 @@
       "{{There is a tendency for|tendency}} young people to move to big cities.",
       "In many countries, {{there is a tendency for|tendency}} families to have fewer children."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-010.jpg",
+    "credit": "Kmchang28 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:The_Concourse_of_Shanghai_Hongqiao_Railway_Station_in_January_2025,_Chunyun.jpg"
   },
   {
     "id": "gr-hedge-011",
@@ -107,7 +127,9 @@
       "This is {{probably}} the main reason for the decline.",
       "{{Perhaps}} the best solution is to tax plastic bags."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-011.jpg",
+    "credit": "Martin Burns · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Shopping_Trolleys_(809290640).jpg"
   },
   {
     "id": "gr-hedge-012",
@@ -117,6 +139,8 @@
       "The rise in sales {{suggests that|suggest}} the campaign worked.",
       "These results {{indicate that|indicate}} more research is needed."
     ],
-    "topic": "hedging"
+    "topic": "hedging",
+    "pic": "pics/grammar/gr-hedge-012.jpg",
+    "credit": "Elrond · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Chemisches_Labor.jpg"
   }
 ]

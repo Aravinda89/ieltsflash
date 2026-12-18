@@ -7,7 +7,9 @@
       "Governments should do more to support {{the elderly|elderly}}.",
       "Rising food prices hit {{the poor|poor}} hardest."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-001.jpg",
+    "credit": "Diego Grez · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:My_Grandfather_Photo_from_January_17.JPG"
   },
   {
     "id": "gr-art-002",
@@ -17,7 +19,9 @@
       "{{Technology|technology}} has changed the way we work.",
       "Many people believe that {{children|children}} need more time outdoors."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-002.jpg",
+    "credit": "Harrison Keely · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Juniata_College_in_Huntingdon,_Pennsylvania_41.jpg"
   },
   {
     "id": "gr-art-003",
@@ -27,7 +31,9 @@
       "The city built a new bridge in 2015. {{The bridge|bridge}} cut journey times by half.",
       "There is a park near my home. {{The park|park}} is busy every weekend."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-003.jpg",
+    "credit": "Nougatine36 · CC0 · https://commons.wikimedia.org/wiki/File:Queensferry_Crossing_(Nouveau_pont_du_Forth).jpg"
   },
   {
     "id": "gr-art-004",
@@ -37,7 +43,9 @@
       "Climate change is {{the most serious|serious}} problem facing the world today.",
       "{{The internet|internet}} has made information available to everyone."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-004.jpg",
+    "credit": "USDA photo by Bob Nichols · public domain · https://commons.wikimedia.org/wiki/File:Corn_shows_the_effect_of_drought.jpg"
   },
   {
     "id": "gr-art-005",
@@ -47,7 +55,9 @@
       "My sister works as {{an engineer|engineer}} in Singapore.",
       "Banning cars from the city centre is {{a good idea|good idea}}."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-005.jpg",
+    "credit": "NACA · public domain · https://commons.wikimedia.org/wiki/File:Kitty_Joyner_-_Electrical_Engineer_-_GPN-2000-001933.jpg"
   },
   {
     "id": "gr-art-006",
@@ -57,7 +67,9 @@
       "The journey takes about {{an hour|hour}} by train.",
       "She wants to study at {{a university|university}} abroad."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-006.jpg",
+    "credit": "Sean Quinn · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:43002_Ealing_Broadway.jpg"
   },
   {
     "id": "gr-art-007",
@@ -67,7 +79,9 @@
       "Tourism is a major industry in {{Thailand|Thailand}}.",
       "Many people in {{the UK|UK}} work in the service sector."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-007.jpg",
+    "credit": "Luxure · CC BY 3.0 au · https://commons.wikimedia.org/wiki/File:KohPhiPhi.JPG"
   },
   {
     "id": "gr-art-008",
@@ -77,7 +91,9 @@
       "{{The environment|environment}} is being damaged by plastic waste.",
       "{{The public|public}} has a right to know how taxes are spent."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-008.jpg",
+    "credit": "Marek Ślusarczyk · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:004_Beach_pollution_in_Tenerife_-_Atlantic_Ocean_beach_plastic_garbage_debris.jpg"
   },
   {
     "id": "gr-art-009",
@@ -87,7 +103,9 @@
       "Most children in the country start {{school|school}} at the age of six.",
       "My father spent two weeks {{in hospital|hospital}} after the accident."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-009.jpg",
+    "credit": "Anke Klitzing · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Girl_with_Schult%C3%BCte.jpg"
   },
   {
     "id": "gr-art-010",
@@ -97,7 +115,9 @@
       "{{The number of|number}} tourists rose sharply after 2010.",
       "{{The proportion of|proportion}} older workers has grown steadily."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-010.jpg",
+    "credit": "Mattes · public domain · https://commons.wikimedia.org/wiki/File:Trevi_fountain_with_crowds.jpg"
   },
   {
     "id": "gr-art-011",
@@ -107,7 +127,9 @@
       "Mobile phones became common {{in the 1990s|1990s}}.",
       "Life expectancy rose sharply {{in the 20th century|20th century}}."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-011.jpg",
+    "credit": "Rico Shen · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:2007Computex_e21Forum-MartinCooper.jpg"
   },
   {
     "id": "gr-art-012",
@@ -117,6 +139,8 @@
       "{{The smartphone|smartphone}} has changed the way people communicate.",
       "{{The car|car}} transformed the way cities were planned."
     ],
-    "topic": "articles"
+    "topic": "articles",
+    "pic": "pics/grammar/gr-art-012.jpg",
+    "credit": "ModelTMitch · public domain · https://commons.wikimedia.org/wiki/File:1925_Ford_Model_T_touring.jpg"
   }
 ]

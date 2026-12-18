@@ -7,7 +7,9 @@
       "There was {{a sharp rise in|sharp / rise}} unemployment in 2009.",
       "The chart shows {{a steady fall in|steady / fall}} birth rates."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-001.jpg",
+    "credit": "Unknown author · public domain · https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg"
   },
   {
     "id": "gr-np-002",
@@ -17,7 +19,9 @@
       "{{The development of|develop}} the internet changed the way people work.",
       "{{The decision to|decide}} close the factory shocked the town."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-002.jpg",
+    "credit": "Tedder · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Amazon_AWS_us-west-2_morrow_east_AZ_01.jpg"
   },
   {
     "id": "gr-np-003",
@@ -27,7 +31,9 @@
       "{{The main reason for|main / reason}} the decline was the economic crisis.",
       "Smoking is {{a major cause of|major / cause}} lung cancer."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-003.jpg",
+    "credit": "Amin · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ashtray_and_lighter_in_hotel_room.jpg"
   },
   {
     "id": "gr-np-004",
@@ -37,7 +43,9 @@
       "Many studies have looked at {{the effect of|effect}} screen time on sleep.",
       "Social media has a strong influence {{on}} young people."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-004.jpg",
+    "credit": "François GOGLINS · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Aix-en-Provence-FR-13-cours_Mirabeau-femme_au_smartphone-01.jpg"
   },
   {
     "id": "gr-np-005",
@@ -47,7 +55,9 @@
       "Many rural schools suffer from {{a lack of|lack}} teachers.",
       "Young people often {{lack|lack}} work experience."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-005.jpg",
+    "credit": "Userhelp.ch 16:38, 10. Sep. 2008 · CC BY-SA 3.0 de · https://commons.wikimedia.org/wiki/File:Kaminfegerausbildung-2008_09_10_038.jpg"
   },
   {
     "id": "gr-np-006",
@@ -57,7 +67,9 @@
       "She is doing {{a two-year course|two / year / course}} in nursing.",
       "Most big cities have serious {{traffic problems|traffic / problem}}."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-006.jpg",
+    "credit": "Gene Hobbs · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Anesthesia_Resident_Simulation.jpg"
   },
   {
     "id": "gr-np-007",
@@ -67,7 +79,9 @@
       "In most countries, citizens have {{the right to vote|right / vote}} at 18.",
       "Employers value {{the ability to work|ability / work}} in a team."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-007.jpg",
+    "credit": "Rwendland · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Lower_Weston,_Bath,_church_as_polling_station,_2015.JPG"
   },
   {
     "id": "gr-np-008",
@@ -77,7 +91,9 @@
       "Many graduates are looking for {{well-paid|well / pay}} jobs.",
       "Cities need more {{low-cost|low / cost}} housing."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-008.jpg",
+    "credit": "Tarquin Binary · CC BY-SA 2.5 · https://commons.wikimedia.org/wiki/File:Stoke_newington_raines_court_1.jpg"
   },
   {
     "id": "gr-np-009",
@@ -87,7 +103,9 @@
       "Millions of people still have no access {{to}} clean water.",
       "There is growing demand {{for}} electric cars."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-009.jpg",
+    "credit": "SuSanA Secretariat · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Hand_water_pump_in_India_(3382861084).jpg"
   },
   {
     "id": "gr-np-010",
@@ -97,7 +115,9 @@
       "Parents should understand {{the importance of reading|importance / read}} to children.",
       "Many people underestimate {{the cost of owning|cost / own}} a car."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-010.jpg",
+    "credit": "Ildar Sagdejev · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2008-04-17_1989_Saab_900_Turbo_getting_new_tyres.jpg"
   },
   {
     "id": "gr-np-011",
@@ -107,7 +127,9 @@
       "{{The government's plan|government / plan}} was widely criticised.",
       "{{The cost of living|cost / living}} has risen sharply."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-011.jpg",
+    "credit": "roitberg · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Demonstration_against_Ahmadinejad_in_Rio.jpg"
   },
   {
     "id": "gr-np-012",
@@ -117,6 +139,8 @@
       "Car use fell by 20%. {{This trend|trend}} is likely to continue.",
       "Prices, wages and rents all rose. {{These changes|change}} hit young people hardest."
     ],
-    "topic": "noun-phrases"
+    "topic": "noun-phrases",
+    "pic": "pics/grammar/gr-np-012.jpg",
+    "credit": "LeRenartQuiPense · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Car_free_day_Tel_Aviv_Israel_Yom_Kippur.jpg"
   }
 ]

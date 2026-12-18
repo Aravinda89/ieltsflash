@@ -7,7 +7,9 @@
       "If people {{sleep|sleep}} badly, their concentration suffers.",
       "If demand rises, prices usually {{go|go}} up."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-001.jpg",
+    "credit": "Martin Falbisoner · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Yawning_Infant,_August_2018.jpg"
   },
   {
     "id": "gr-cond-002",
@@ -17,7 +19,9 @@
       "If the government raises taxes, people {{will spend|spend}} less.",
       "If you {{practise|practise}} every day, your speaking will improve."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-002.jpg",
+    "credit": "David Hume Kennerly · public domain · https://commons.wikimedia.org/wiki/File:Carter_and_Ford_in_a_debate,_September_23,_1976_(cropped).jpg"
   },
   {
     "id": "gr-cond-003",
@@ -27,7 +31,9 @@
       "If public transport were free, more people {{would use|use}} it.",
       "If governments {{taxed|tax}} sugary drinks, people would buy fewer of them."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-003.jpg",
+    "credit": "GilPe · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Luxembourg,_tram_2018-07_all%C3%A9e_Scheffer.jpg"
   },
   {
     "id": "gr-cond-004",
@@ -37,7 +43,9 @@
       "If I {{were|be}} the mayor, I would build more cycle lanes.",
       "If the city {{were|be}} less crowded, it would be a nicer place to live."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-004.jpg",
+    "credit": "SergiL · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:050529_Barcelona_033b.jpg"
   },
   {
     "id": "gr-cond-005",
@@ -47,7 +55,9 @@
       "If I had started earlier, I {{would have passed|pass}} the exam.",
       "If the warnings {{had been|be}} taken seriously, the crisis could have been avoided."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-005.jpg",
+    "credit": "Dennis Kwaria · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:SMATrinitasUlum.JPG"
   },
   {
     "id": "gr-cond-006",
@@ -57,7 +67,9 @@
       "If I had studied medicine, I {{would be|be}} a doctor now.",
       "If the city had built a metro years ago, traffic {{would not be|not / be}} so bad today."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-006.jpg",
+    "credit": "University of Michigan Medical School… · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Standardized-Patient-Program-examining-t_he-abdomen.jpg"
   },
   {
     "id": "gr-cond-007",
@@ -67,7 +79,9 @@
       "{{Unless}} governments act now, sea levels will keep rising.",
       "Students will not improve {{unless}} they practise regularly."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-007.jpg",
+    "credit": "Ernest Ankomah Frimpong · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:ANKOMAH_20221122-009.jpg"
   },
   {
     "id": "gr-cond-008",
@@ -77,7 +91,9 @@
       "Working from home can be productive, {{provided that}} staff have a quiet place to work.",
       "Tourism benefits local people {{as long as}} it is well managed."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-008.jpg",
+    "credit": "Harvey Barrison · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Tarangire_2012_05_28_1837_(7468547974).jpg"
   },
   {
     "id": "gr-cond-009",
@@ -87,7 +103,9 @@
       "If more people cycled, cities {{might become|become}} quieter.",
       "If schools taught cooking, children {{could learn|learn}} to eat more healthily."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-009.jpg",
+    "credit": "BiblioArchives / LibraryArchives · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:A_Canadian_home_economics_class_learning_cooking_skills.jpg"
   },
   {
     "id": "gr-cond-010",
@@ -97,7 +115,9 @@
       "People need to save for retirement; {{otherwise}}, they may face poverty in old age.",
       "The government must act quickly. {{Otherwise}}, the problem will get worse."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-010.jpg",
+    "credit": "GeorgHH · public domain · https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa02.jpg"
   },
   {
     "id": "gr-cond-011",
@@ -107,7 +127,9 @@
       "I wish I {{had|have}} more time to read.",
       "Many workers wish they {{could|can}} work from home."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-011.jpg",
+    "credit": "Onderwijsgek · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Boeken_Kringloop_Woerden_03.JPG"
   },
   {
     "id": "gr-cond-012",
@@ -117,6 +139,8 @@
       "{{Even if}} fuel prices rise, many people will still drive.",
       "Some students struggle {{even if}} they study for hours every day."
     ],
-    "topic": "conditionals"
+    "topic": "conditionals",
+    "pic": "pics/grammar/gr-cond-012.jpg",
+    "credit": "최광모 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:20150127%EA%B3%BC%EC%B2%9C%EC%A3%BC%EC%9C%A0%EC%86%8C27.jpg"
   }
 ]

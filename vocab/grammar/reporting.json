@@ -7,7 +7,9 @@
       "My teacher {{told me|tell / me}} to practise every day.",
       "The minister {{said that|say}} taxes would not rise."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-001.jpg",
+    "credit": "Andrew Yee · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Juilliard_Chamber_Orchestra.jpg"
   },
   {
     "id": "gr-rep-002",
@@ -17,7 +19,9 @@
       "He said that he {{was|be}} too busy to help.",
       "The company announced that it {{would close|close}} two factories."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-002.jpg",
+    "credit": "Amazingloong · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E8%87%AA%E8%B4%B8%E5%8C%BA%E6%96%B0%E9%97%BB%E5%8F%91%E5%B8%83%E4%BC%9A2015-04-21.jpg"
   },
   {
     "id": "gr-rep-003",
@@ -27,7 +31,9 @@
       "The examiner asked me {{where I lived|where / I / live}}.",
       "My friend asked {{if I wanted|if / I / want}} to join the course."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-003.jpg",
+    "credit": "Anna Frodesiak · CC0 · https://commons.wikimedia.org/wiki/File:Hainan_Medical_College_-_14.jpg"
   },
   {
     "id": "gr-rep-004",
@@ -37,7 +43,9 @@
       "Some experts {{argue that|argue}} homework is a waste of time.",
       "Supporters of the plan {{claim that|claim}} it will create jobs."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-004.jpg",
+    "credit": "Max Morse for TechCrunch · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:TC_Sessions_Robotics.jpg"
   },
   {
     "id": "gr-rep-005",
@@ -47,7 +55,9 @@
       "The report {{suggests building|suggest / build}} more cycle lanes.",
       "Doctors suggest that people {{should walk|walk}} for at least 30 minutes a day."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-005.jpg",
+    "credit": "Malcolm jarvis · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Nordic_Walkers_near_Ilkley_020.JPG"
   },
   {
     "id": "gr-rep-006",
@@ -57,7 +67,9 @@
       "Doctors advise patients {{to eat|eat}} less salt.",
       "Teachers should encourage students {{to ask|ask}} questions."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-006.jpg",
+    "credit": "Lexlex · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Comparison_of_Table_Salt_with_Kitchen_Salt.png"
   },
   {
     "id": "gr-rep-007",
@@ -67,7 +79,9 @@
       "{{According to}} the survey, most people would prefer to work from home.",
       "{{According to}} the World Health Organization, air pollution kills millions every year."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-007.jpg",
+    "credit": "Thorkild Tylleskar · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:WHO_HQ_main_building,_Geneva_from_Southwest.JPG"
   },
   {
     "id": "gr-rep-008",
@@ -77,7 +91,9 @@
       "The company {{denied causing|deny / cause}} the pollution.",
       "Many students {{admit spending|admit / spend}} too much time online."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-008.jpg",
+    "credit": "USDA · public domain · https://commons.wikimedia.org/wiki/File:Discharge_pipe.jpg"
   },
   {
     "id": "gr-rep-009",
@@ -87,7 +103,9 @@
       "The government {{promised to cut|promise / cut}} taxes.",
       "The workers {{refused to accept|refuse / accept}} the new contract."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-009.jpg",
+    "credit": "Chensiyuan · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Day113kstreetb.JPG"
   },
   {
     "id": "gr-rep-010",
@@ -97,7 +115,9 @@
       "Critics accuse the media {{of spreading|spread}} fear.",
       "Many people blame the government {{for}} rising prices."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-010.jpg",
+    "credit": "AMISOM Public Information · CC0 · https://commons.wikimedia.org/wiki/File:A_Mogadishu_offiicial_tastes_the_water_at_a_new_well_donated_by_the_African_Union_Mission_in_Somalia_in_front_of_local_journalists_in_the_country%27s_capital_on_June_6._AMISOM_Photo_-_Tobin_Jones_(14328499146).jpg"
   },
   {
     "id": "gr-rep-011",
@@ -107,7 +127,9 @@
       "The police told drivers {{not to use|not / use}} the motorway.",
       "My manager asked me {{to finish|finish}} the report by Friday."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-011.jpg",
+    "credit": "CEphoto, Uwe Aranas · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Traffic-police-03.jpg"
   },
   {
     "id": "gr-rep-012",
@@ -117,6 +139,8 @@
       "The scientist explained that the Earth {{orbits|orbit}} the Sun.",
       "My teacher told us that practice {{is|be}} the key to fluency."
     ],
-    "topic": "reporting"
+    "topic": "reporting",
+    "pic": "pics/grammar/gr-rep-012.jpg",
+    "credit": "NASA/Bill Anders · public domain · https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
   }
 ]

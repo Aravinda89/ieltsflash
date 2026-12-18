@@ -7,7 +7,9 @@
       "Trains are {{cheaper|cheap}} than planes for short journeys.",
       "Online courses are {{more flexible|flexible}} than classroom courses."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-001.jpg",
+    "credit": "MaedaAkihiko · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:N700a-Mt.Fuji.jpg"
   },
   {
     "id": "gr-comp-002",
@@ -17,7 +19,9 @@
       "Summer is {{the busiest|busy}} time of year for hotels.",
       "Cost was {{the most important|important}} factor for most buyers."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-002.jpg",
+    "credit": "Loadmaster · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Atlantic_Ocean_shoreline_in_Myrtle_Beach,_South_Carolina.jpg"
   },
   {
     "id": "gr-comp-003",
@@ -27,7 +31,9 @@
       "In 2020, {{twice as many|twice / many}} students studied online as in 2015.",
       "Men spent {{twice as much|twice / much}} time on sport as women."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-003.jpg",
+    "credit": "chensiyuan · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Indoor_soccer_singapore_z.JPG"
   },
   {
     "id": "gr-comp-004",
@@ -37,7 +43,9 @@
       "Rents in the capital are {{much higher|high}} than in other cities.",
       "Electric cars are {{significantly cheaper|cheap}} to run than petrol cars."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-004.jpg",
+    "credit": "Jakob Härter, Mariordo · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Model_S_charging_at_a_Tesla_station_cropped.jpg"
   },
   {
     "id": "gr-comp-005",
@@ -47,7 +55,9 @@
       "The figure for women was {{slightly lower|low}} than for men.",
       "Sales in May were {{a little higher|high}} than in April."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-005.jpg",
+    "credit": "matthew Hunt · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Souk_in_Tunisia_1.jpg"
   },
   {
     "id": "gr-comp-006",
@@ -57,7 +67,9 @@
       "Public transport is not {{as convenient as|convenient}} driving.",
       "The number of girls was almost {{as high as|high}} the number of boys."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-006.jpg",
+    "credit": "Frank Hank · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:People_waiting_at_bus_stop.jpg"
   },
   {
     "id": "gr-comp-007",
@@ -67,7 +79,9 @@
       "The more people drive, {{the worse|bad}} the air quality becomes.",
       "{{The older|old}} people get, the less they sleep."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-007.jpg",
+    "credit": "Fidel Gonzalez · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:AerialViewMexicoCity.jpg"
   },
   {
     "id": "gr-comp-008",
@@ -77,7 +91,9 @@
       "Air quality is {{worse|bad}} in winter than in summer.",
       "Students who sleep well get {{better|good}} results."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-008.jpg",
+    "credit": "Jacek Halicki · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2017_Smog_nad_Now%C4%85_Rud%C4%85.jpg"
   },
   {
     "id": "gr-comp-009",
@@ -87,7 +103,9 @@
       "{{Compared with|compare}} 2010, far more people now shop online.",
       "Car use fell sharply in 2020 {{compared with|compare}} the year before."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-009.jpg",
+    "credit": "Matti Blume · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:My_Post_24,_Olten_(BL7C0293).jpg"
   },
   {
     "id": "gr-comp-010",
@@ -97,7 +115,9 @@
       "The pattern for women was {{similar to|similar}} that for men.",
       "Life in the city is very {{different from|different}} life in the countryside."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-010.jpg",
+    "credit": "Louis Roving · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Barossa_Valley_South_Australia.jpg"
   },
   {
     "id": "gr-comp-011",
@@ -107,7 +127,9 @@
       "{{More and more}} people are choosing to work from home.",
       "Housing is becoming {{increasingly expensive|expensive}}."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-011.jpg",
+    "credit": "Tran Mau Tri Tam · CC0 · https://commons.wikimedia.org/wiki/File:Taking_notes_at_a_coffee_table_(Unsplash).jpg"
   },
   {
     "id": "gr-comp-012",
@@ -117,6 +139,8 @@
       "The price of bread rose {{by 20%|20%}} in two years.",
       "Profits fell {{by half|half}} in just two years."
     ],
-    "topic": "comparatives"
+    "topic": "comparatives",
+    "pic": "pics/grammar/gr-comp-012.jpg",
+    "credit": "kspoddar · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Breadindia.jpg"
   }
 ]

@@ -7,7 +7,9 @@
       "{{It is widely believed|widely / believe}} that children learn languages more easily than adults.",
       "{{It is often argued|often / argue}} that tourism damages local cultures."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-001.jpg",
+    "credit": "woodleywonderworks · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Kindergarten_is_fun_(2908834379).jpg"
   },
   {
     "id": "gr-pass-002",
@@ -17,7 +19,9 @@
       "English {{is spoken|speak}} in more than 100 countries.",
       "Around 40% of household waste {{is recycled|recycle}}."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-002.jpg",
+    "credit": "CEphoto, Uwe Aranas · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_KLIA-Recycling-Bin-01.jpg"
   },
   {
     "id": "gr-pass-003",
@@ -27,7 +31,9 @@
       "The bridge {{was built|build}} in 1890.",
       "Thousands of jobs {{were lost|lose}} when the factory closed."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-003.jpg",
+    "credit": "MrMasterKeyboard · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Forth_Bridge_2022.jpg"
   },
   {
     "id": "gr-pass-004",
@@ -37,7 +43,9 @@
       "Many old factories {{have been turned|turn}} into flats.",
       "Smoking {{has been banned|ban}} in all public places."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-004.jpg",
+    "credit": "Marek and Ewa Wojciechowscy · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:5_Lodz_068.jpg"
   },
   {
     "id": "gr-pass-005",
@@ -47,7 +55,9 @@
       "More money {{should be spent|spend}} on public transport.",
       "The new hospital {{will be completed|complete}} by 2027."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-005.jpg",
+    "credit": "Whiteghost.ink · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Construction_site_in_Cologne,_Germany_(2017).jpg"
   },
   {
     "id": "gr-pass-006",
@@ -57,7 +67,9 @@
       "A new metro line {{is being built|build}} in the city centre.",
       "Forests {{are being cleared|clear}} to make room for farms."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-006.jpg",
+    "credit": "Tambo · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:A_d%C3%A9li_pajzs_a_keresztez%C5%91kamr%C3%A1ban.jpg"
   },
   {
     "id": "gr-pass-007",
@@ -67,7 +79,9 @@
       "First, the cocoa beans {{are harvested|harvest}} and dried.",
       "The bottles {{are then cleaned|then / clean}} and refilled."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-007.jpg",
+    "credit": "pipeafcr · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Cacao_Beans_Drying.JPG"
   },
   {
     "id": "gr-pass-008",
@@ -77,7 +91,9 @@
       "The new museum was designed {{by a local architect|local architect}}.",
       "Most road accidents are caused {{by human error|human error}}."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-008.jpg",
+    "credit": "Andreas Ramseier · CC BY-SA 3.0 de · https://commons.wikimedia.org/wiki/File:11_Sonnenhof_Rapperswil.jpg"
   },
   {
     "id": "gr-pass-009",
@@ -87,7 +103,9 @@
       "Regular exercise {{is thought to reduce|think / reduce}} the risk of heart disease.",
       "The city {{is said to be|say / be}} one of the safest in the world."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-009.jpg",
+    "credit": "Kevin Wood · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Bushy_parkrun_27th_September_2014_(15194006519).jpg"
   },
   {
     "id": "gr-pass-010",
@@ -97,7 +115,9 @@
       "Many young people {{get paid|pay}} very little in their first job.",
       "My phone {{got stolen|steal}} while I was travelling."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-010.jpg",
+    "credit": "Usien · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Fast_Food_Restaurant_in_Malinska_im_Hafen.jpg"
   },
   {
     "id": "gr-pass-011",
@@ -107,7 +127,9 @@
       "I {{had my eyes tested|my eyes / test}} last month.",
       "Many people now {{have their shopping delivered|their shopping / deliver}}."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-011.jpg",
+    "credit": "Angélica Martínez · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:CCMDonation11.JPG"
   },
   {
     "id": "gr-pass-012",
@@ -117,6 +139,8 @@
       "Nobody likes {{being told|tell}} what to do.",
       "Children enjoy {{being praised|praise}} for their effort."
     ],
-    "topic": "passive"
+    "topic": "passive",
+    "pic": "pics/grammar/gr-pass-012.jpg",
+    "credit": "Bgubitz · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:HFE_Air_Five.JPG"
   }
 ]

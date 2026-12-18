@@ -7,7 +7,9 @@
       "The number of cyclists in London {{has doubled|double}} since 2010.",
       "Many families {{have lived|live}} in the area for generations."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-001.jpg",
+    "credit": "Carlton Reid · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:%5Ebikeboom_pic_negates_almost_every_wonky_stereotype_about_people_who_ride_bikes_in_London_-_Flickr_-_carltonreid.jpg"
   },
   {
     "id": "gr-ten-002",
@@ -17,7 +19,9 @@
       "Car sales {{fell|fall}} sharply in 2009.",
       "The government {{introduced|introduce}} the sugar tax three years ago."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-002.jpg",
+    "credit": "David Shay · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Coca-Cola_in_Israel.jpg"
   },
   {
     "id": "gr-ten-003",
@@ -27,7 +31,9 @@
       "I {{have been studying|study}} English for about five years.",
       "Prices {{have been rising|rise}} steadily since the start of the year."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-003.jpg",
+    "credit": "Gnarlycraig · public domain · https://commons.wikimedia.org/wiki/File:Studying.jpg"
   },
   {
     "id": "gr-ten-004",
@@ -37,7 +43,9 @@
       "By 2000, the figure {{had doubled|double}}.",
       "When the factory closed, most of the workers {{had found|find}} new jobs elsewhere."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-004.jpg",
+    "credit": "Patrickklida · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Fisher_Body_plant_21.jpg"
   },
   {
     "id": "gr-ten-005",
@@ -47,7 +55,9 @@
       "Most people {{use|use}} their phones for several hours a day.",
       "In the UK, the school year {{starts|start}} in September."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-005.jpg",
+    "credit": "Rawpixel.com · CC0 · https://commons.wikimedia.org/wiki/File:Digital_media_use.jpg"
   },
   {
     "id": "gr-ten-006",
@@ -57,7 +67,9 @@
       "In 1990, coal {{accounted|account}} for almost half of the country's electricity.",
       "The number of visitors {{peaked|peak}} at 2 million in 2015."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-006.jpg",
+    "credit": "Morgre · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Be%C5%82chat%C3%B3w_Elektrownia.jpg"
   },
   {
     "id": "gr-ten-007",
@@ -67,7 +79,9 @@
       "The world's population {{is expected to reach|reach}} 10 billion by 2050.",
       "According to the forecast, car ownership {{will fall|fall}} slightly over the next decade."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-007.jpg",
+    "credit": "Gatorfan252525 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Shibuya_Crossing_in_July_2026.jpg"
   },
   {
     "id": "gr-ten-008",
@@ -77,7 +91,9 @@
       "By 2030, many countries {{will have banned|ban}} the sale of new petrol cars.",
       "By the end of this year, the city {{will have built|build}} 5,000 new homes."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-008.jpg",
+    "credit": "Vauxford · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.3_1st_Front.jpg"
   },
   {
     "id": "gr-ten-009",
@@ -87,7 +103,9 @@
       "I {{was living|live}} in Dubai when I decided to study English seriously.",
       "While the economy {{was growing|grow}}, unemployment fell to record lows."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-009.jpg",
+    "credit": "Francisco Anzola · CC BY 2.0 · https://en.wikipedia.org/wiki/File:Burj_Khalifa_2021.jpg"
   },
   {
     "id": "gr-ten-010",
@@ -97,7 +115,9 @@
       "People {{used to write|write}} letters; now they send messages.",
       "This area {{used to be|be}} farmland before the city expanded."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-010.jpg",
+    "credit": "Ivan · public domain · https://commons.wikimedia.org/wiki/File:Betty_Bryant_1941_C19487_0013.jpg"
   },
   {
     "id": "gr-ten-011",
@@ -107,7 +127,9 @@
       "The rate rose in 2000 and then {{fell|fall}} again in 2001.",
       "When I was a child, I walked to school and {{played|play}} outside every afternoon."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-011.jpg",
+    "credit": "Horakvlado · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Restaurace_U_Li%C5%A1k%C5%AF,_u_vstupu_do_ZOO_Praha,_U_Trojsk%C3%A9ho_z%C3%A1mku_9,_Praha_-_Troja_01.JPG"
   },
   {
     "id": "gr-ten-012",
@@ -117,6 +139,8 @@
       "Several recent studies {{have shown|show}} that exercise improves memory.",
       "I {{have never tried|never / try}} online learning, but I would like to."
     ],
-    "topic": "tenses"
+    "topic": "tenses",
+    "pic": "pics/grammar/gr-ten-012.jpg",
+    "credit": "Marc van Woudenberg · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Cycling_in_Amsterdam_(893).jpg"
   }
 ]

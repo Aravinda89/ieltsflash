@@ -7,7 +7,7 @@ Two decks so far:
 - *IELTS Topic Collocations*: 304 phrases across 8 topics, each with two example sentences and a photo.
 - *IELTS Grammar*: 144 patterns across the 12 grammar topics (tenses, articles, countable nouns, agreement,
   conditionals, relative clauses, the passive, comparatives, hedging, linking, noun phrases, reporting).
-  Each card is a pattern, its rule with the usual mistake, and two IELTS-style sentences.
+  Each card is a pattern, its rule with the usual mistake, two IELTS-style sentences and a photo of one of them.
 
 Works in the browser on laptop and phone.
 Progress is saved to `data/progress.json` in this repository, so every device stays in step

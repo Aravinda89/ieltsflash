@@ -7,7 +7,9 @@
       "People {{who}} volunteer often feel happier.",
       "The teacher {{who}} inspired me most taught history."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-001.jpg",
+    "credit": "Augustas Didžgalvis · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Vilnius_Marathon_2015_volunteers_by_Augustas_Didzgalvis.jpg"
   },
   {
     "id": "gr-rel-002",
@@ -17,7 +19,9 @@
       "The new law, {{which}} came into force in 2020, bans plastic bags.",
       "Solar power, {{which}} is clean and renewable, is getting cheaper."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-002.jpg",
+    "credit": "Tony Webster · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Are_you_reusable_bag_ready_-_Target_Portland_plastic_bag_ban_ordinance_(16803680204).jpg"
   },
   {
     "id": "gr-rel-003",
@@ -27,7 +31,9 @@
       "The jobs {{that}} disappear first are usually the most routine.",
       "Cities {{that}} invest in public transport have cleaner air."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-003.jpg",
+    "credit": "Unknown author · public domain · https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913_(restored).jpg"
   },
   {
     "id": "gr-rel-004",
@@ -37,7 +43,9 @@
       "This is the town {{where}} I grew up.",
       "Rural areas {{where}} there are few jobs often lose young people."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-004.jpg",
+    "credit": "Fletcher6 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Downtown_Ipswich_MA.jpg"
   },
   {
     "id": "gr-rel-005",
@@ -47,7 +55,9 @@
       "Children {{whose}} parents read to them usually learn to read earlier.",
       "Companies {{whose}} staff work from home save on office costs."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-005.jpg",
+    "credit": "Ldorfman · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Bedtime_story_-_Madeline.JPG"
   },
   {
     "id": "gr-rel-006",
@@ -57,7 +67,9 @@
       "The 1990s were a decade {{when}} the internet changed everyday life.",
       "There are times {{when}} working alone is more productive."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-006.jpg",
+    "credit": "Larry D. Moore · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Internet_cafe_golden_princess.jpg"
   },
   {
     "id": "gr-rel-007",
@@ -67,7 +79,9 @@
       "Many people now work from home, {{which reduces|reduce}} traffic.",
       "House prices rose sharply, {{which made|make}} homes less affordable."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-007.jpg",
+    "credit": "SanjibLemar · public domain · https://commons.wikimedia.org/wiki/File:Big_single-family_home_2.jpg"
   },
   {
     "id": "gr-rel-008",
@@ -77,7 +91,9 @@
       "The course {{I took|I / take}} last year was very practical.",
       "Most of the food {{we eat|we / eat}} is imported."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-008.jpg",
+    "credit": "kees torn · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:MAERSK_MC_KINNEY_M%C3%96LLER_%26_MARSEILLE_MAERSK_(48694054418).jpg"
   },
   {
     "id": "gr-rel-009",
@@ -87,7 +103,9 @@
       "People {{living|live}} in rural areas often have poor internet access.",
       "Students {{taking|take}} the exam must arrive early."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-009.jpg",
+    "credit": "NATO Training Mission-Afghanistan · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Afghan_High_School_Class_of_2015_(5148199068).jpg"
   },
   {
     "id": "gr-rel-010",
@@ -97,7 +115,9 @@
       "Most of the goods {{sold|sell}} in this shop are imported.",
       "Plastic {{thrown|throw}} into the sea harms wildlife."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-010.jpg",
+    "credit": "NOAA · public domain · https://commons.wikimedia.org/wiki/File:Turtle_entangled_in_marine_debris_(ghost_net).jpg"
   },
   {
     "id": "gr-rel-011",
@@ -107,7 +127,9 @@
       "The extent {{to which}} technology affects sleep is still unclear.",
       "This is an issue {{about which}} many people feel strongly."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-011.jpg",
+    "credit": "picjumbo.com · CC0 · https://commons.wikimedia.org/wiki/File:Person_reading_an_ebook.jpg"
   },
   {
     "id": "gr-rel-012",
@@ -117,6 +139,8 @@
       "The company employs 200 people, {{most of whom|most}} work part-time.",
       "The survey asked three questions, {{all of which|all}} were about diet."
     ],
-    "topic": "relative-clauses"
+    "topic": "relative-clauses",
+    "pic": "pics/grammar/gr-rel-012.jpg",
+    "credit": "Petiatil · public domain · https://commons.wikimedia.org/wiki/File:Callcentre.jpg"
   }
 ]

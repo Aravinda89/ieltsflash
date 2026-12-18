@@ -7,7 +7,9 @@
       "{{Although}} the city is expensive, it offers many job opportunities.",
       "Many people still drive to work, {{although}} public transport is cheaper."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-001.jpg",
+    "credit": "The wub · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Bank_junction_-_2020-09-20_(2).jpg"
   },
   {
     "id": "gr-link-002",
@@ -17,7 +19,9 @@
       "{{Despite}} its high cost, solar power is becoming more popular.",
       "{{Despite having|have}} a degree, he struggled to find work."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-002.jpg",
+    "credit": "Georg Slickers · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Berlin_pv-system_block-103_20050309_p1010367.jpg"
   },
   {
     "id": "gr-link-003",
@@ -27,7 +31,9 @@
       "Sales of e-books rose, {{whereas}} sales of printed books fell.",
       "{{While}} some people enjoy city life, others prefer the countryside."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-003.jpg",
+    "credit": "Pierre André · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Nevski_prospekt_compagnie_Singer_(1).JPG"
   },
   {
     "id": "gr-link-004",
@@ -37,7 +43,9 @@
       "Online learning is cheap and flexible. {{However}}, it requires a lot of self-discipline.",
       "Tourism creates jobs. {{However}}, it can also damage the environment."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-004.jpg",
+    "credit": "Judgefloro · CC0 · https://commons.wikimedia.org/wiki/File:8938Filipino_homeschooling_students_01.jpg"
   },
   {
     "id": "gr-link-005",
@@ -47,7 +55,9 @@
       "{{In spite of the fact that|fact}} he was tired, he finished the report.",
       "{{Despite the fact that|fact}} cars pollute the air, most families own one."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-005.jpg",
+    "credit": "Geographer · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Car_Park_in_Dazaifu,_Fukuoka.jpg"
   },
   {
     "id": "gr-link-006",
@@ -57,7 +67,9 @@
       "Many people moved to the city {{because of}} the jobs there.",
       "Flights are popular {{because}} they are fast."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-006.jpg",
+    "credit": "Roger Price · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Suvarnabhumi_Airport,_Bangkok,_Thailand.jpg"
   },
   {
     "id": "gr-link-007",
@@ -67,7 +79,9 @@
       "Fuel prices rose sharply. {{As a result|result}}, more people used public transport.",
       "The population is ageing; {{therefore}}, the pension system is under pressure."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-007.jpg",
+    "credit": "Takeshi Aida · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Auckland_AT_Metro_AM_Class,_Parnell,_Auckland_(20240202a)_(cropped).jpg"
   },
   {
     "id": "gr-link-008",
@@ -77,7 +91,9 @@
       "Cycling is cheap. {{Moreover}}, it keeps people fit.",
       "Working from home saves money. {{In addition|addition}}, it saves time on commuting."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-008.jpg",
+    "credit": "Roman Bonnefoy · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Cycliste_%C3%A0_place_d%27Italie-Paris_crop.jpg"
   },
   {
     "id": "gr-link-009",
@@ -87,7 +103,9 @@
       "Many cities have built cycle lanes {{in order to reduce|reduce}} traffic.",
       "Parents should limit screen time {{so that}} children sleep better."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-009.jpg",
+    "credit": "Aaron Escobar · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:TV_highquality.jpg"
   },
   {
     "id": "gr-link-010",
@@ -97,7 +115,9 @@
       "City life is exciting. {{On the other hand|hand}}, it can be very stressful.",
       "On the one hand, exams motivate students; {{on the other hand|hand}}, they cause stress."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-010.jpg",
+    "credit": "Terabass · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg"
   },
   {
     "id": "gr-link-011",
@@ -107,7 +127,9 @@
       "Renewable sources {{such as}} wind and solar are getting cheaper.",
       "Some jobs are hard to automate. {{For example|example}}, nurses need strong human skills."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-011.jpg",
+    "credit": "林 慕尧 / Chris Lim · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Wind_power_plants_in_Xinjiang,_China.jpg"
   },
   {
     "id": "gr-link-012",
@@ -117,6 +139,8 @@
       "Cycling is {{not only}} cheap but also good for your health.",
       "{{Not only does|do}} tourism create jobs, but it also brings in foreign money."
     ],
-    "topic": "linking"
+    "topic": "linking",
+    "pic": "pics/grammar/gr-link-012.jpg",
+    "credit": "Beauwell · CC0 · https://commons.wikimedia.org/wiki/File:Aerial_view_Yacht_Harbour_Residence_Rostock_Yachthafenresidenz_Hohe_D%C3%BCne_6.jpg"
   }
 ]

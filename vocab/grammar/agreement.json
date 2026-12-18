@@ -7,7 +7,9 @@
       "The number of cars on the road {{is|be}} expected to fall by 2040.",
       "A number of studies {{have|have}} linked screen time to poor sleep."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-001.jpg",
+    "credit": "Elf · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:P3030027ParkingLot_wb.jpg"
   },
   {
     "id": "gr-agr-002",
@@ -17,7 +19,9 @@
       "Every student {{has|have}} access to a computer at school.",
       "Each country {{sets|set}} its own rules on immigration."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-002.jpg",
+    "credit": "PurchY0 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Contemporary_Computer_Lab.jpg"
   },
   {
     "id": "gr-agr-003",
@@ -27,7 +31,9 @@
       "The quality of schools in rural areas {{is|be}} improving.",
       "The effects of climate change {{are|be}} already visible."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-003.jpg",
+    "credit": "Richie Diesterheft · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Copper_Harbor_One_Room_School.jpg"
   },
   {
     "id": "gr-agr-004",
@@ -37,7 +43,9 @@
       "There {{are|be}} several reasons for this trend.",
       "There {{is|be}} a growing demand for online courses."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-004.jpg",
+    "credit": "Talento Tec · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:03212012Matitec_entrega_dispositivos_santafe083.jpg"
   },
   {
     "id": "gr-agr-005",
@@ -47,7 +55,9 @@
       "Learning a new language {{takes|take}} time.",
       "Using public transport {{reduces|reduce}} pollution."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-005.jpg",
+    "credit": "Neddy1234 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Spanish_class.jpg"
   },
   {
     "id": "gr-agr-006",
@@ -57,7 +67,9 @@
       "Everyone {{has|have}} the right to education.",
       "Nobody {{knows|know}} exactly how AI will change our jobs."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-006.jpg",
+    "credit": "AMISOM Public Information · CC0 · https://commons.wikimedia.org/wiki/File:2014_AMISOM_CIMIC_Schools_Visit-6_(13660432595).jpg"
   },
   {
     "id": "gr-agr-007",
@@ -67,7 +79,9 @@
       "Young people {{are|be}} more likely to shop online.",
       "The police {{have|have}} arrested two suspects."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-007.jpg",
+    "credit": "Stefan Müller · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Police_arrests_rebel_of_Extinction_Rebellion_at_Trafalgar_Square_(48866722773).jpg"
   },
   {
     "id": "gr-agr-008",
@@ -77,7 +91,9 @@
       "The government {{has|have}} promised to cut taxes.",
       "The team {{was|be}} praised for its hard work."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-008.jpg",
+    "credit": "U.S. Navy · public domain · https://commons.wikimedia.org/wiki/File:US_Navy_070425-N-4198C-002_Personnel_Specialist_1st_Class_Omar_Saliba_and_Hospital_Corpsman_1st_Class_Ryan_De_La_Cruz_lead_the_men%27s_Navy_rowing_team.jpg"
   },
   {
     "id": "gr-agr-009",
@@ -87,7 +103,9 @@
       "Education and health {{are|be}} the biggest areas of public spending.",
       "Cost and convenience {{affect|affect}} how people choose to travel."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-009.jpg",
+    "credit": "Dr.saptarshi · public domain · https://commons.wikimedia.org/wiki/File:AIIMS_central_lawn.jpg"
   },
   {
     "id": "gr-agr-010",
@@ -97,7 +115,9 @@
       "The teacher, as well as the students, {{was|be}} surprised by the results.",
       "Pollution, along with traffic noise, {{makes|make}} city life stressful."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-010.jpg",
+    "credit": "Mario Roberto Durán Ortiz · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Traffic_jam_Sao_Paulo_09_2006_30a.jpg"
   },
   {
     "id": "gr-agr-011",
@@ -107,7 +127,9 @@
       "Half of the students {{were|be}} women.",
       "Twenty per cent of the land {{is|be}} used for farming."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-011.jpg",
+    "credit": "Unknown author · public domain · https://commons.wikimedia.org/wiki/File:Elementary_education_of_Bosnian_women_in_1948.jpg"
   },
   {
     "id": "gr-agr-012",
@@ -117,6 +139,8 @@
       "Anyone who {{wants|want}} to apply must have a degree.",
       "Students who {{work|work}} part-time often have less time to study."
     ],
-    "topic": "agreement"
+    "topic": "agreement",
+    "pic": "pics/grammar/gr-agr-012.jpg",
+    "credit": "Liz Clayton · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Gwilym_Davies.jpg"
   }
 ]
