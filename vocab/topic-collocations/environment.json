@@ -7,7 +7,9 @@
       "Plastic waste {{has a detrimental effect on}} marine ecosystems.",
       "Noise from airports can {{have a detrimental effect on}} the health of nearby residents."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-001.jpg",
+    "credit": "Engelberger · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Basstoelpel-Helgoland_(cropped).JPG"
   },
   {
     "id": "env-002",
@@ -17,7 +19,9 @@
       "Rising sea levels {{pose a serious threat to}} low-lying coastal cities.",
       "Invasive species {{pose a serious threat to}} native wildlife on many islands."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-002.jpg",
+    "credit": "kewl · CC BY 2.0 · https://www.flickr.com/photos/58411470@N00/51313737196"
   },
   {
     "id": "env-003",
@@ -27,7 +31,9 @@
       "Governments must introduce stricter regulations to {{reduce carbon emissions}} from heavy industry.",
       "Switching to electric buses is one practical way for cities to {{reduce carbon emissions}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-003.jpg",
+    "credit": "MDRX · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:BCI_Citirider_Sydney.png"
   },
   {
     "id": "env-004",
@@ -37,7 +43,9 @@
       "Investing in {{renewable energy sources}} such as solar and wind power could lower energy costs in the long term.",
       "By 2030, the country aims to generate half of its electricity from {{renewable energy sources}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-004.jpg",
+    "credit": "kallerna · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Andasol_Guadix_4.jpg"
   },
   {
     "id": "env-005",
@@ -47,7 +55,9 @@
       "Unless governments {{take drastic measures}}, many species will become extinct within decades.",
       "Some cities have had to {{take drastic measures}}, such as banning cars on days of heavy smog."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-005.jpg",
+    "credit": "European Commission · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Brussels_Car_Free_Day_2022.jpg"
   },
   {
     "id": "env-006",
@@ -57,7 +67,9 @@
       "Campaigns that {{raise public awareness of}} recycling have proved effective in several countries.",
       "Documentaries can {{raise public awareness of}} the damage caused by plastic pollution."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-006.jpg",
+    "credit": "Terence Ong · CC BY 2.5 · https://commons.wikimedia.org/wiki/File:NEA_recycling_bins,_Orchard_Road.JPG"
   },
   {
     "id": "env-007",
@@ -67,7 +79,9 @@
       "Overfishing and deforestation {{deplete natural resources}} faster than they can be replaced.",
       "If consumption continues at this rate, we will {{deplete natural resources}} that future generations depend on."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-007.jpg",
+    "credit": "Ganesh Paudel · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Deforestration_premejung.JPG"
   },
   {
     "id": "env-008",
@@ -77,7 +91,9 @@
       "Scientists warn that some coral reefs have already {{suffered irreversible damage}}.",
       "Without urgent protection, the rainforest could {{suffer irreversible damage}} within a few decades."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-008.jpg",
+    "credit": "Acropora · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Keppelbleaching.jpg"
   },
   {
     "id": "env-009",
@@ -87,7 +103,9 @@
       "Cycling is often promoted as {{a sustainable alternative to}} driving in urban areas.",
       "Bamboo is increasingly used as {{a sustainable alternative to}} plastic in packaging."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-009.jpg",
+    "credit": "The Port of Authority · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Beijingbicylists.jpg"
   },
   {
     "id": "env-010",
@@ -97,7 +115,9 @@
       "Large corporations should {{be held accountable for}} the pollution they produce.",
       "Companies that dump toxic waste must {{be held accountable for}} the harm they cause."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-010.jpg",
+    "credit": "Raimond Spekking · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Power_plant_Burshtyn_TES,_Ukraine-6057a.jpg"
   },
   {
     "id": "env-011",
@@ -107,7 +127,9 @@
       "International cooperation is essential if we are to {{combat climate change}} effectively.",
       "Planting trees on a large scale is often suggested as a way to {{combat climate change}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-011.jpg",
+    "credit": "Samitakalla · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Tree_Plantation_Drive.jpg"
   },
   {
     "id": "env-012",
@@ -117,7 +139,9 @@
       "Local councils often lack the funding to {{tackle environmental problems}} such as air pollution.",
       "No single country can {{tackle environmental problems}} such as ocean pollution on its own."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-012.jpg",
+    "credit": "SYLLA Cheick 225 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Op%C3%A9rations_nettoyage_de_plage.jpg"
   },
   {
     "id": "env-013",
@@ -127,7 +151,9 @@
       "{{Fossil fuel consumption}} has risen sharply in many developing economies.",
       "Higher petrol prices have led to a slight fall in {{fossil fuel consumption}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-013.jpg",
+    "credit": "Mtaylor848 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Asda_self_service_petrol_station,_Middleton,_Leeds_(3rd_May_2015).JPG"
   },
   {
     "id": "env-014",
@@ -137,7 +163,9 @@
       "Individuals can {{reduce their carbon footprint}} by eating less meat and flying less often.",
       "Choosing locally grown food is a simple way to {{reduce your carbon footprint}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-014.jpg",
+    "credit": "Sstevenson24 · CC BY-SA 2.5 · https://commons.wikimedia.org/wiki/File:Farmers_and_Artisans_Market_at_Farmington_-_Michigan.jpg"
   },
   {
     "id": "env-015",
@@ -147,7 +175,9 @@
       "Stricter laws are needed to protect {{endangered species}} from illegal hunting.",
       "The giant panda is a well-known example of an {{endangered species}} that has been helped by conservation."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-015.jpg",
+    "credit": "Chen Wu · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Giant_Panda_Eating.jpg"
   },
   {
     "id": "env-016",
@@ -157,7 +187,9 @@
       "{{Habitat loss}} caused by urban expansion is the main reason for the decline in bird populations.",
       "Orangutan numbers have fallen sharply because of {{habitat loss}} caused by palm oil plantations."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-016.jpg",
+    "credit": "Cephas · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Burnt_forest_GJ.jpg"
   },
   {
     "id": "env-017",
@@ -167,7 +199,9 @@
       "Several species of tiger {{are on the verge of extinction}}.",
       "Without conservation programmes, the mountain gorilla would {{be on the verge of extinction}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-017.jpg",
+    "credit": "Seasoned Wedge · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Male_Sumatran_Tiger.jpg"
   },
   {
     "id": "env-018",
@@ -177,7 +211,9 @@
       "National parks play a vital role in helping to {{preserve biodiversity}}.",
       "Protecting wetlands is essential if we want to {{preserve biodiversity}}."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-018.jpg",
+    "credit": "U.S. Army Corps of Engineers · public domain · https://commons.wikimedia.org/wiki/File:Atchafalaya_Basin.jpg"
   },
   {
     "id": "env-019",
@@ -187,7 +223,9 @@
       "Many cities struggle to {{dispose of waste}} safely as their populations grow.",
       "Factories are legally required to {{dispose of waste}} in a safe and responsible way."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-019.jpg",
+    "credit": "Michelle Arseneault · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Landfill.jpg"
   },
   {
     "id": "env-020",
@@ -197,7 +235,9 @@
       "Many countries have banned {{single-use plastics}} such as straws and carrier bags.",
       "Supermarkets could cut down on {{single-use plastics}} by selling fruit and vegetables loose."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-020.jpg",
+    "credit": "Ewloskalw · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:HK_CWB_Tung_Lo_Wan_%E8%81%96%E9%A6%AC%E5%88%A9%E4%BA%9E%E5%A0%82_Saint_Mary%27s_Church_Bday_party_plastic_forks_May_2013.JPG"
   },
   {
     "id": "env-021",
@@ -207,7 +247,9 @@
       "{{Exhaust fumes}} from cars are a major cause of poor air quality in city centres.",
       "Cyclists in busy cities breathe in large amounts of {{exhaust fumes}} every day."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-021.jpg",
+    "credit": "Ruben de Rijcke · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Automobile_exhaust_gas.jpg"
   },
   {
     "id": "env-022",
@@ -217,7 +259,9 @@
       "{{Deteriorating air quality}} has been linked to a rise in breathing problems among children.",
       "Residents of the capital have complained about {{deteriorating air quality}} for years."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-022.jpg",
+    "credit": "Fidel Gonzalez · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:AerialViewPhotochemicalSmogMexicoCity_2.jpg"
   },
   {
     "id": "env-023",
@@ -227,7 +271,9 @@
       "Scientists predict that {{extreme weather events}} will become more frequent in the coming decades.",
       "Insurance costs are rising as {{extreme weather events}} cause more damage to homes."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-023.jpg",
+    "credit": "Daphne Zaras · public domain · https://commons.wikimedia.org/wiki/File:A_tornado_near_Anadarko,_Oklahoma,_on_May_3,_1999.jpg"
   },
   {
     "id": "env-024",
@@ -237,7 +283,9 @@
       "The government should {{impose strict regulations on}} factories that release chemicals into rivers.",
       "Many countries now {{impose strict regulations on}} the disposal of electronic waste."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-024.jpg",
+    "credit": "Zinneke · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:0ld_keyboards.JPG"
   },
   {
     "id": "env-025",
@@ -247,7 +295,9 @@
       "Some economists argue that the most effective policy would be to {{introduce a carbon tax}}.",
       "Sweden was one of the first countries to {{introduce a carbon tax}}, in 1991."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-025.jpg",
+    "credit": "Quintin Soloviev · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Bayside_Power_Station.jpg"
   },
   {
     "id": "env-026",
@@ -257,7 +307,9 @@
       "Many countries have pledged to {{phase out fossil fuels}} by 2050.",
       "It will be difficult for developing countries to {{phase out fossil fuels}} without financial support."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-026.jpg",
+    "credit": "Brylie Oxley · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:US-WA-Olympia-Capitol-StopCoalTrain-2013.01.14-013.JPG"
   },
   {
     "id": "env-027",
@@ -267,7 +319,9 @@
       "Younger consumers tend to be more {{environmentally conscious}} than older generations.",
       "{{Environmentally conscious}} shoppers are often willing to pay more for sustainable products."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-027.jpg",
+    "credit": "Kolforn · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:-2020-01-24_Morrisons_reusable_shopping_bag,_Trimingham.JPG"
   },
   {
     "id": "env-028",
@@ -277,7 +331,9 @@
       "Wealthy nations should {{shoulder the responsibility for}} most historical carbon emissions.",
       "Ordinary citizens should not have to {{shoulder the responsibility for}} problems created by large industries."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-028.jpg",
+    "credit": "Presidencia de la República Mexicana · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:COP21_participants_-_30_Nov_2015_(23430273715).jpg"
   },
   {
     "id": "env-029",
@@ -287,7 +343,9 @@
       "Deforestation in the Amazon could {{have far-reaching consequences}} for the global climate.",
       "The decision to build a new airport will {{have far-reaching consequences}} for the local environment."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-029.jpg",
+    "credit": "Ibama · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Opera%C3%A7%C3%A3o_Hymenaea,_Julho-2016_(29399454651).jpg"
   },
   {
     "id": "env-030",
@@ -297,7 +355,9 @@
       "Simple habits such as switching off lights help households {{conserve energy}}.",
       "Better insulation allows families to {{conserve energy}} and lower their bills."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-030.jpg",
+    "credit": "NIST · public domain · https://commons.wikimedia.org/wiki/File:Assorted_LED_Lamps.jpg"
   },
   {
     "id": "env-031",
@@ -307,7 +367,9 @@
       "Recent years have seen {{a shift towards}} plant-based diets in many Western countries.",
       "There has been {{a shift towards}} electric cars as battery prices have fallen."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-031.jpg",
+    "credit": "Raysonho · CC0 · https://commons.wikimedia.org/wiki/File:IBMTorontoSoftwareLabEVChargers4.jpg"
   },
   {
     "id": "env-032",
@@ -317,7 +379,9 @@
       "Economic growth should not {{come at the expense of}} the environment.",
       "Cheap fashion often {{comes at the expense of}} workers' rights and the environment."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-032.jpg",
+    "credit": "Stefan Müller · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Fast_Fashion_killt_das_Klima.jpg"
   },
   {
     "id": "env-033",
@@ -327,7 +391,9 @@
       "Governments must {{strike a balance between}} economic development and environmental protection.",
       "Parents need to {{strike a balance between}} protecting their children and giving them independence."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-033.jpg",
+    "credit": "Nikodem Nijaki · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Balance_scale_IMGP9755.jpg"
   },
   {
     "id": "env-034",
@@ -337,7 +403,9 @@
       "Building more landfill sites is merely {{a short-term solution}} to the waste problem.",
       "Giving out free bottled water is only {{a short-term solution}} to the city's water crisis."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-034.jpg",
+    "credit": "John Hill · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Bottled_drinking_water.Chercen,_Xinjiang,_China.jpg"
   },
   {
     "id": "env-035",
@@ -347,7 +415,9 @@
       "Chemicals used on farms can {{contaminate water supplies}} for entire communities.",
       "Leaking oil pipelines can {{contaminate water supplies}} for years."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-035.jpg",
+    "credit": "MrActiniuM · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Garbage_floating_around_in_Circular_Quay.jpg"
   },
   {
     "id": "env-036",
@@ -357,7 +427,9 @@
       "{{Urban sprawl}} has destroyed large areas of farmland and forest.",
       "Strict planning laws have helped to limit {{urban sprawl}} around some European cities."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-036.jpg",
+    "credit": "SimonP · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Derry_and_Thompson.JPG"
   },
   {
     "id": "env-037",
@@ -367,7 +439,9 @@
       "Overconsumption is arguably {{the root cause of}} many environmental problems.",
       "Poverty is often {{the root cause of}} poor health in developing countries."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-037.jpg",
+    "credit": "Aaron Escobar · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Exposed_mango_tree_roots.jpg"
   },
   {
     "id": "env-038",
@@ -377,6 +451,8 @@
       "Rapid industrialisation has led to severe {{environmental degradation}} in some regions.",
       "Mass tourism has contributed to {{environmental degradation}} on many popular beaches."
     ],
-    "topic": "environment"
+    "topic": "environment",
+    "pic": "pics/topic-collocations/env-038.jpg",
+    "credit": "Vmenkov · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Wallaroo-mines-0749.jpg"
   }
 ]

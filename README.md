@@ -13,7 +13,8 @@ and the commit history shows what I studied.
 |---|---|
 | `index.html`, `style.css`, `app.js` | The app (plain HTML/CSS/JS, no build step) |
 | `vocab/decks.json` | The list of decks the app loads: id, name, a short `about` line (optional) and the topics |
-| `vocab/<deck>/<topic>.json` | The cards: `id`, `front` (phrase), `back` (meaning), `examples` (two sentences, each with `{{…}}` around the phrase), `topic` |
+| `vocab/<deck>/<topic>.json` | The cards: `id`, `front` (phrase), `back` (meaning), `examples` (two sentences, each with `{{…}}` around the phrase), `topic`, and optionally `pic` and `credit` (a photo) |
+| `pics/<deck>/<card id>.jpg` | The cards' photos (720 × 450, about 50 KB each) |
 | `data/progress.json` | My study progress, written by the app |
 | `grammar/` | Grammar notes (coming next) |
 
@@ -46,6 +47,21 @@ A card looks like this:
 Card `id`s must be unique across all decks (give each deck its own prefix, e.g. `awl-001`).
 Never change a card's `id` once you have studied it: progress is linked to it.
 
+### Photos
+
+A card can have a photo that shows what the phrase means, or the scene of one of its example sentences
+(a speed camera for *act as a deterrent*). Two extra fields:
+
+```json
+  "pic": "pics/topic-collocations/env-002.jpg",
+  "credit": "Author · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:…"
+```
+
+Only use free-licence photos (CC0, public domain, CC BY, CC BY-SA, e.g. from Wikimedia Commons), never
+photos from Google Images or stock sites. `credit` is what the licence asks for: the author, the licence and
+a link to the photo's page. The app shows it in small print under the photo.
+The photos keep their own licences; the MIT licence covers the code and the cards' text.
+
 ## How to study
 
 The home page shows **Your decks**. Each deck's tile has its progress (phrases learned, cards to review today)
@@ -56,7 +72,9 @@ an **⚠️ Often missed** chip collects those phrases.
 
 ### Word list: study the phrases
 
-- Each phrase is shown with its meaning and both example sentences, grouped by topic.
+- Each phrase is shown with its photo, its meaning and both example sentences, grouped by topic.
+  **Pictures** turns the photos off (also on the flashcards). With **Meanings** off, the photo stays hidden
+  too until you tap the card, since it gives the meaning away.
 - **Mark as learned** when you know a phrase. The line under the chips counts them ("12 of 38 learned").
   Phrases you mark come first when Review gives you new cards.
 - Turn off **Meanings** to test yourself: tap a card to see its meaning. **Examples** works the same way.
@@ -84,6 +102,7 @@ an **⚠️ Often missed** chip collects those phrases.
   *Show me* gives the answer. One you get wrong comes back once later in the round.
 - **Auto-play** reads the answer aloud when you turn a card (the whole sentence, or the phrase and its meaning),
   reads the sentence after you answer an exercise, and plays each Listening sentence by itself.
+- The photo appears on the answer side of each card and after each exercise, never on the front.
 - The card front (in Review and Practise) can be **Fill the blank** (read a sentence and the meaning, say or type the missing phrase;
   the answer shows the other example), **Meaning** (see the phrase, recall what it means) or **Mixed**.
 - Laptop keys: `Enter` shows the answer, `1`–`4` rate it in Review, `1` / `2` (or `←` / `→`) in Practise;

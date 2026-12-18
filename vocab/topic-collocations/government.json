@@ -7,7 +7,9 @@
       "The government has {{allocated funds to}} repairing schools damaged by floods.",
       "Local councils should {{allocate funds to}} youth services in poorer areas."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-001.jpg",
+    "credit": "Oona Räisänen · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Harjun_nuorisotalo.jpg"
   },
   {
     "id": "gov-002",
@@ -17,7 +19,9 @@
       "Cuts in {{public spending}} have hit libraries and youth centres.",
       "Increased {{public spending}} on roads and railways can create jobs."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-002.jpg",
+    "credit": "Prefeitura de Olinda · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Biblioteca_Movel.jpg"
   },
   {
     "id": "gov-003",
@@ -27,7 +31,9 @@
       "{{Taxpayers' money}} should not be wasted on prestige projects.",
       "Many people believe that {{taxpayers' money}} should be spent on hospitals rather than on weapons."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-003.jpg",
+    "credit": "JIP · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:5_Euro_note_in_bad_condition.jpg"
   },
   {
     "id": "gov-004",
@@ -37,7 +43,9 @@
       "Governments often find it harder to {{implement a policy}} than to announce it.",
       "It takes time and money to {{implement a policy}} across a whole country."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-004.jpg",
+    "credit": "Terry Monrad · public domain · https://commons.wikimedia.org/wiki/File:FEMA_-_43019_-_FEMA_National_Advistory_Council_meets_in_Washington,_DC.jpg"
   },
   {
     "id": "gov-005",
@@ -47,7 +55,9 @@
       "Funding better healthcare may require the government to {{raise taxes}}.",
       "Politicians rarely promise to {{raise taxes}} before an election."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-005.jpg",
+    "credit": "Mattes · public domain · https://commons.wikimedia.org/wiki/File:Mantelb%C3%B6gen.JPG"
   },
   {
     "id": "gov-006",
@@ -57,7 +67,9 @@
       "{{The welfare state}} protects citizens from extreme poverty.",
       "An ageing population is putting pressure on {{the welfare state}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-006.jpg",
+    "credit": "Kaihsu · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Jericho_Health_Centre_20050326.jpg"
   },
   {
     "id": "gov-007",
@@ -67,7 +79,9 @@
       "Some people claim that generous {{welfare benefits}} discourage work.",
       "Unemployed people may be entitled to {{welfare benefits}} while they look for work."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-007.jpg",
+    "credit": "OathOn · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:The_white_and_cream_facade_of_Crown_House,_home_to_a_Jobcentre_Plus_office,_on_The_Brook_in_Chatham,_Kent.jpg"
   },
   {
     "id": "gov-008",
@@ -77,7 +91,9 @@
       "{{Income inequality}} has widened in most developed countries.",
       "Progressive taxation is one way to reduce {{income inequality}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-008.jpg",
+    "credit": "SuSanA Secretariat · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Dhaka_Bangladesh_Shanty_Slum_July_2011.jpg"
   },
   {
     "id": "gov-009",
@@ -87,7 +103,9 @@
       "Millions of children {{live below the poverty line}}.",
       "Many families who {{live below the poverty line}} cannot afford healthy food."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-009.jpg",
+    "credit": "Dorothea Lange · public domain · https://commons.wikimedia.org/wiki/File:Children_of_migrant_cotton_field_workers_from_Sweetwater,_Oklahoma,_8b15324.jpg"
   },
   {
     "id": "gov-010",
@@ -97,7 +115,9 @@
       "Some economists believe {{government intervention}} in the housing market is necessary.",
       "Some people believe that {{government intervention}} in the economy should be kept to a minimum."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-010.jpg",
+    "credit": "Wirbel1980 · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Bishan-Ang_Mo_Kio_Park.jpg"
   },
   {
     "id": "gov-011",
@@ -107,7 +127,9 @@
       "{{State-funded}} childcare would allow more parents to work.",
       "Should university education be {{state-funded}} or paid for by students?"
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-011.jpg",
+    "credit": "Airman 1st Class Hunter Brady · public domain · https://commons.wikimedia.org/wiki/File:Childcare_Development_Center-Crestwood_High_School_cheerleaders_120815-F-PG936-400.jpg"
   },
   {
     "id": "gov-012",
@@ -117,7 +139,9 @@
       "Nurses and teachers make up a large part of {{the public sector}}.",
       "Jobs in {{the public sector}} usually offer good pensions."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-012.jpg",
+    "credit": "Harrison Keely · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:A_college_professor_teaching_in_a_university_classroom_full_of_students_in_Tennessee,_United_States_02.jpg"
   },
   {
     "id": "gov-013",
@@ -127,7 +151,9 @@
       "Parliament {{passed a law}} banning smoking in public places.",
       "The government plans to {{pass a law}} that protects workers' personal data."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-013.jpg",
+    "credit": "Piotr VaGla Waglowski · public domain · https://commons.wikimedia.org/wiki/File:20070907_sejm_rp_100B5000.jpg"
   },
   {
     "id": "gov-014",
@@ -137,7 +163,9 @@
       "Authorities must have the resources to {{enforce regulations}} effectively.",
       "Environmental agencies need more staff to {{enforce regulations}} on factories."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-014.jpg",
+    "credit": "The U.S. Food and Drug Administration · public domain · https://commons.wikimedia.org/wiki/File:Safe_Shellfish_(4496)_(4493305743).jpg"
   },
   {
     "id": "gov-015",
@@ -147,7 +175,9 @@
       "Mass surveillance could threaten {{civil liberties}}.",
       "Some anti-terrorism laws have been criticised for restricting {{civil liberties}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-015.jpg",
+    "credit": "Digitale Gesellschaft · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:DigiGes_PRISM_Yes_we_scan_-_Demo_am_Checkpoint_Charlie_June_2013.jpg"
   },
   {
     "id": "gov-016",
@@ -157,7 +187,9 @@
       "{{Freedom of speech}} is a fundamental right in a democracy.",
       "Social media companies must balance {{freedom of speech}} with the need to remove harmful content."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-016.jpg",
+    "credit": "Elvert Barnes · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:24.FightTrump.BaltimoreMD.11February2017_(32468134010).jpg"
   },
   {
     "id": "gov-017",
@@ -167,7 +199,9 @@
       "{{In a democratic society}}, citizens are free to criticise their leaders.",
       "{{In a democratic society}}, every adult citizen should have the right to vote."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-017.jpg",
+    "credit": "Al-aradi · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:4bahrain22011.jpg"
   },
   {
     "id": "gov-018",
@@ -177,7 +211,9 @@
       "Fewer young people {{exercise their right to vote}} than in the past.",
       "Online voting could encourage more people to {{exercise their right to vote}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-018.jpg",
+    "credit": "Rama · CC BY-SA 2.0 fr · https://commons.wikimedia.org/wiki/File:Election_MG_3455.JPG"
   },
   {
     "id": "gov-019",
@@ -187,7 +223,9 @@
       "{{Voter turnout}} was the lowest in fifty years.",
       "In Australia, {{voter turnout}} is high because voting is compulsory."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-019.jpg",
+    "credit": "Master Sgt. Dave Ahlschwede · public domain · https://commons.wikimedia.org/wiki/File:Iraqi_voters_in_Baghdad2.jpg"
   },
   {
     "id": "gov-020",
@@ -197,7 +235,9 @@
       "{{Political apathy}} among young people is a growing concern.",
       "Some blame {{political apathy}} on the feeling that politicians never keep their promises."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-020.jpg",
+    "credit": "Dcoetzee · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Souvenir_Seller_-_Moscow_-_Russia_cropped.JPG"
   },
   {
     "id": "gov-021",
@@ -207,7 +247,9 @@
       "The new president promised to {{root out corruption}}.",
       "Independent courts are essential to {{root out corruption}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-021.jpg",
+    "credit": "Agência Brasil Fotografias · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Brazil_protest_2016_March.jpg"
   },
   {
     "id": "gov-022",
@@ -217,7 +259,9 @@
       "{{A lack of transparency}} in government reduces public trust.",
       "Critics complained about {{a lack of transparency}} in how the contracts were awarded."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-022.jpg",
+    "credit": "Linda Goldstein · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Shimer_College_dialogue_transparency_2010.jpg"
   },
   {
     "id": "gov-023",
@@ -227,7 +271,9 @@
       "Repeated scandals {{erode public trust in}} politicians.",
       "Broken election promises {{erode public trust in}} democracy."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-023.jpg",
+    "credit": "Sebastiandoe5 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Cromer_Coastal_Erosion.jpg"
   },
   {
     "id": "gov-024",
@@ -237,7 +283,9 @@
       "Cutting public services is one way to reduce {{a budget deficit}}.",
       "Years of high spending have left the country with {{a budget deficit}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-024.jpg",
+    "credit": "Kotsolis · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:2011_Greece_Uprising.jpg"
   },
   {
     "id": "gov-025",
@@ -247,7 +295,9 @@
       "Governments should {{subsidise public transport}} to make it affordable for everyone.",
       "If governments {{subsidise public transport}}, fewer people will need to drive."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-025.jpg",
+    "credit": "SIA321 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:LTZ1328-19-20241030-160332.jpg"
   },
   {
     "id": "gov-026",
@@ -257,7 +307,9 @@
       "The state could {{provide financial incentives}} for companies to hire older workers.",
       "Governments can {{provide financial incentives}} for people to install solar panels."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-026.jpg",
+    "credit": "U.S. Department of Energy · public domain · https://commons.wikimedia.org/wiki/File:Children_of_the_Sun_Solar_Initiative_(48132850231).jpg"
   },
   {
     "id": "gov-027",
@@ -267,7 +319,9 @@
       "Politicians must listen to the concerns of {{the electorate}}.",
       "The new tax proved unpopular with {{the electorate}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-027.jpg",
+    "credit": "Jan Kameníček · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2014_Olomouc_referendum_01.jpg"
   },
   {
     "id": "gov-028",
@@ -277,7 +331,9 @@
       "Free education is {{the cornerstone of}} a fair society.",
       "Trust is {{the cornerstone of}} any healthy relationship between a government and its citizens."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-028.jpg",
+    "credit": "Jacek Halicki · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:2018_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Antoniego_w_Las%C3%B3wce_1.jpg"
   },
   {
     "id": "gov-029",
@@ -287,7 +343,9 @@
       "Reducing child poverty must be {{a top priority}} for any government.",
       "For many voters, healthcare is {{a top priority}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-029.jpg",
+    "credit": "burgermac · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Enfants_des_rues.jpg"
   },
   {
     "id": "gov-030",
@@ -297,7 +355,9 @@
       "Politicians have failed to {{address the issue of}} rising rents.",
       "The new law aims to {{address the issue of}} online bullying."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-030.jpg",
+    "credit": "Unknown · public domain · https://commons.wikimedia.org/wiki/File:Glasgow_rent_strike_picket_on_October_20,_1915;_eviction_defense.webp"
   },
   {
     "id": "gov-031",
@@ -307,7 +367,9 @@
       "Critics see a sugar tax as an example of {{the nanny state}}.",
       "Opponents of {{the nanny state}} believe adults should make their own decisions about their health."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-031.jpg",
+    "credit": "Oregon Department of Transportation · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Wear_your_seat_belt_every_time_(52652668976).jpg"
   },
   {
     "id": "gov-032",
@@ -317,7 +379,9 @@
       "Compulsory ID cards may {{infringe on individual freedom}}.",
       "Some argue that compulsory vaccination would {{infringe on individual freedom}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-032.jpg",
+    "credit": "Mabit1 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Personalausweis_Britische_Besatzungszone.jpg"
   },
   {
     "id": "gov-033",
@@ -327,7 +391,9 @@
       "Some secret information should be released {{in the public interest}}.",
       "Journalists may publish private information if it is {{in the public interest}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-033.jpg",
+    "credit": "Conrad Poirier · public domain · https://commons.wikimedia.org/wiki/File:Radio._CBC_Offices_BAnQ_P48S1P23108_(cropped).jpg"
   },
   {
     "id": "gov-034",
@@ -337,7 +403,9 @@
       "Large income gaps can damage {{social cohesion}}.",
       "Shared public spaces such as parks and libraries can strengthen {{social cohesion}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-034.jpg",
+    "credit": "Quinn Dombrowski · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:2009_community_garden_Chicago_3626192664.jpg"
   },
   {
     "id": "gov-035",
@@ -347,7 +415,9 @@
       "Policies should protect {{marginalised groups}} such as refugees.",
       "Free legal advice can help {{marginalised groups}} defend their rights."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-035.jpg",
+    "credit": "Friedrich Gehrmann · CC BY-SA 3.0 de · https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-J19568,_Bei_Stalingrad,_russische_Fl%C3%BCchtlinge.jpg"
   },
   {
     "id": "gov-036",
@@ -357,7 +427,9 @@
       "{{It is the government's responsibility to}} ensure that every child is safe.",
       "Many people believe that {{it is the government's responsibility to}} provide free healthcare."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-036.jpg",
+    "credit": "Nesnad · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:CrossingguardinJapan-nearhigashimukojimastation-april28-2015.jpg"
   },
   {
     "id": "gov-037",
@@ -367,7 +439,9 @@
       "Immigration remains {{a highly controversial issue}} in many countries.",
       "Genetic modification of food is {{a highly controversial issue}}."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-037.jpg",
+    "credit": "Rosalee Yagihara · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:March_Against_Monsanto_Vancouver.jpg"
   },
   {
     "id": "gov-038",
@@ -377,6 +451,8 @@
       "Governments often neglect {{long-term planning}} in favour of quick wins before elections.",
       "Climate change requires {{long-term planning}} that goes beyond a single election cycle."
     ],
-    "topic": "government"
+    "topic": "government",
+    "pic": "pics/topic-collocations/gov-038.jpg",
+    "credit": "Joy Oil Co Ltd · public domain · https://commons.wikimedia.org/wiki/File:Joy_Oil_gas_station_blueprints.jpg"
   }
 ]

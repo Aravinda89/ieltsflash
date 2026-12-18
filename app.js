@@ -67,6 +67,7 @@ const DEFAULT_SETTINGS = {
   voice: "",               // narration: the chosen voice (its voiceURI), or "" for the best British one
   slow: false,             // narration: read more slowly
   autoplay: false,         // flashcards: read the answer aloud when it is shown
+  pictures: true,          // show the cards' photos (word list and answers)
   topic: {},               // the topic picked on each deck's page: { deck id: topic name, "all" or "missed" }
 };
 
@@ -378,6 +379,34 @@ function examplesOf(card) {
 function markedHTML(example) {
   const { before, answer, after } = parseCloze(example);
   return `${esc(before)}<mark>${esc(answer)}</mark>${esc(after)}`;
+}
+
+// ——— Photos. A card can have pic ("pics/<deck>/<card id>.jpg", a file in this repository)
+// and credit ("author · licence · link to the photo's page"), which the photo's licence asks for. ———
+
+const PHOTO_SITES = { "commons.wikimedia.org": "Wikimedia Commons", "www.flickr.com": "Flickr", "flickr.com": "Flickr" };
+
+function hasPic(card) {
+  return state.settings.pictures && /^pics\/[\w./-]+\.(jpe?g|png|webp)$/i.test(card.pic || "");
+}
+
+// The photo, then its credit in small print: "Photo: author · licence · Wikimedia Commons" (a link).
+function picHTML(card) {
+  if (!hasPic(card)) return "";
+  const parts = (card.credit || "").split(" · ").map((s) => s.trim()).filter(Boolean);
+  let link = "";
+  if (/^https:\/\/[^\s"'<>]+$/.test(parts[parts.length - 1] || "")) {
+    const url = parts.pop();
+    const host = new URL(url).hostname;
+    link = `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(PHOTO_SITES[host] || host)}</a>`;
+  }
+  const credit = parts.length || link ? `<p class="credit">Photo: ${[...parts.map(esc), link].filter(Boolean).join(" · ")}</p>` : "";
+  return `<figure class="pic"><img src="${esc(card.pic)}" alt="${esc(card.back)}" loading="lazy" decoding="async"></figure>${credit}`;
+}
+
+// Start loading the photo of the card that is coming, so the answer shows it at once.
+function preloadPic(card) {
+  if (card && hasPic(card)) new Image().src = card.pic;
 }
 
 function letterHint(answer) {
@@ -1139,6 +1168,7 @@ function wordListHTML() {
 <main class="wrap list">
   <div class="vopts" role="group" aria-label="What to show">
     ${toggle("meanings", "Meanings")}${toggle("examples", "Examples")}${toggle("hideLearned", "Hide learned")}
+    ${cardsOf(state.page.deck).some((c) => c.pic) ? toggle("pictures", "Pictures") : ""}
     <input class="search" type="search" data-input="search" placeholder="Search phrases" aria-label="Search phrases" value="${esc(state.search)}">
   </div>
   ${voice}
@@ -1178,6 +1208,7 @@ function wordCardHTML(card) {
   }
   return `
 <article class="card${learned ? " done" : ""}" id="w-${esc(card.id)}" data-id="${esc(card.id)}" data-act="peek">
+  ${picHTML(card)}
   ${phraseHTML(card, "wp")}
   <p class="wm">${esc(card.back)}</p>
   <p class="peek">Tap to show the meaning</p>
@@ -1297,6 +1328,7 @@ function startCard() {
   r.example = Math.floor(Math.random() * examplesOf(card).length);
   // An exercise is made fresh each time, so a card that comes back looks a little different.
   if (r.kind === "exercises") r.ex = makeExercise(r.exerciseTypes[card.id], card);
+  preloadPic(card);
 }
 
 function renderStage() {
@@ -1385,6 +1417,7 @@ function flashHTML(card) {
     ${top}
     ${phraseHTML(card, "phrase")}
     <p class="meaning">${esc(card.back)}</p>
+    ${picHTML(card)}
     ${others.length ? `<div class="ex">${others.map(sentenceHTML).join("")}</div>` : ""}
   </div>
 </div>`;
@@ -1456,6 +1489,7 @@ function exerciseHTML(card) {
   <div class="ans">
     <p class="verdict${x.ok ? "" : " no"}">${said}</p>
     ${x.type === "meaning" ? "" : `${phraseHTML(card, "phrase")}<p class="meaning">${esc(card.back)}</p>`}
+    ${picHTML(card)}
     <div class="ex">${examples.map(sentenceHTML).join("")}</div>
   </div>`;
   }
@@ -1995,6 +2029,10 @@ function bindEvents() {
   app.addEventListener("input", onInput);
   app.addEventListener("submit", onSubmit);
   document.addEventListener("keydown", onKey);
+  // A photo that can't load (e.g. offline) is hidden with its credit, instead of a broken picture.
+  app.addEventListener("error", (event) => {
+    if (event.target.tagName === "IMG") event.target.closest(".pic")?.classList.add("broken");
+  }, true);
   window.addEventListener("hashchange", () => {
     state.movedInApp = true;
     route();

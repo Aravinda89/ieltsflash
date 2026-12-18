@@ -140,10 +140,18 @@ main.list { padding-block: 18px 8px; }
 .learn[aria-pressed="true"] svg { color: #fff; opacity: 1; }
 .when { font-size: 13px; color: var(--mut); }
 .empty { color: var(--mut); text-align: center; padding: 40px 0; }
-/* "Meanings" or "Examples" off: hidden until you tap the card. */
+/* Photos: 16:9 at the top of a word card, a little shorter on an answer. The credit is small print under it. */
+.pic { margin: 0; border-radius: 14px; overflow: hidden; background: var(--soft); }
+.pic img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ans .pic img { aspect-ratio: 16 / 8; }
+.credit { font-size: 11px; line-height: 1.35; color: var(--mut); margin-top: -6px; overflow-wrap: anywhere; opacity: .85; }
+.credit a { color: inherit; }
+.pic.broken, .pic.broken + .credit { display: none; }
+
+/* "Meanings" or "Examples" off: hidden until you tap the card (the photo gives the meaning away too). */
 .peek { display: none; color: var(--acci); font-size: 14px; margin-top: -4px; }
 .nomeaning .list .card { cursor: pointer; }
-.nomeaning .list .card:not(.open) .wm { display: none; }
+.nomeaning .list .card:not(.open) .wm, .nomeaning .list .card:not(.open) .pic, .nomeaning .list .card:not(.open) .credit { display: none; }
 .nomeaning .list .card:not(.open) .peek { display: block; }
 .noex .list .card:not(.open) .ex { display: none; }
 

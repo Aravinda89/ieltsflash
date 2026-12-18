@@ -7,7 +7,9 @@
       "{{Technological advances}} have transformed the way people communicate.",
       "Recent {{technological advances}} have made solar panels much cheaper."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-001.jpg",
+    "credit": "U.S. Department of Energy · public domain · https://commons.wikimedia.org/wiki/File:Children_of_the_Sun_Solar_Initiative_(48132850231).jpg"
   },
   {
     "id": "tech-002",
@@ -17,7 +19,9 @@
       "Modern businesses {{are heavily reliant on}} digital systems.",
       "Many older people {{are heavily reliant on}} their families for help with technology."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-002.jpg",
+    "credit": "Hugovanmeijeren · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg"
   },
   {
     "id": "tech-003",
@@ -27,7 +31,9 @@
       "{{The digital divide}} prevents many rural families from using online services.",
       "Free public Wi-Fi could help to narrow {{the digital divide}}."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-003.jpg",
+    "credit": "Kamil Czaiński · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Bielsko-Bia%C5%82a,_Partyzant%C3%B3w_23,_kafejka_internetowa_01.jpg"
   },
   {
     "id": "tech-004",
@@ -37,7 +43,9 @@
       "The hospital uses {{cutting-edge technology}} to diagnose cancer earlier.",
       "Farmers are using {{cutting-edge technology}} such as drones to monitor their crops."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-004.jpg",
+    "credit": "Ptrump16 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Siemens_Magnetom_Aera_MRI_scanner.jpg"
   },
   {
     "id": "tech-005",
@@ -47,7 +55,9 @@
       "Companies increasingly {{automate routine tasks}} in order to cut costs.",
       "Software can {{automate routine tasks}} like data entry, freeing staff for more creative work."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-005.jpg",
+    "credit": "KUKA Roboter GmbH, Bachmann · public domain · https://commons.wikimedia.org/wiki/File:Factory_Automation_Robotics_Palettizing_Bread.jpg"
   },
   {
     "id": "tech-006",
@@ -57,7 +67,9 @@
       "Many fear that robots will eventually {{replace human workers}} in factories.",
       "Self-checkout machines have begun to {{replace human workers}} in supermarkets."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-006.jpg",
+    "credit": "pin add · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Self_checkout_using_NCR_Fastlane_machines.jpg"
   },
   {
     "id": "tech-007",
@@ -67,7 +79,9 @@
       "Some people regard constant online tracking as {{an invasion of privacy}}.",
       "Many employees see workplace monitoring software as {{an invasion of privacy}}."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-007.jpg",
+    "credit": "Hustvedt · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Three_Surveillance_cameras.jpg"
   },
   {
     "id": "tech-008",
@@ -77,7 +91,9 @@
       "Tech companies {{collect personal data}} in order to target advertisements.",
       "Smart speakers may {{collect personal data}} without users fully realising it."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-008.jpg",
+    "credit": "Jdubman · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Harman_Kardon_Invoke_Speaker_-_aerial.jpg"
   },
   {
     "id": "tech-009",
@@ -87,7 +103,9 @@
       "Hospitals and banks {{are vulnerable to cyberattacks}}.",
       "Power grids that are connected to the internet may {{be vulnerable to cyberattacks}}."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-009.jpg",
+    "credit": "Famartin · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:2021-05-15_14_33_28_Out-of-service_gas_pumps_due_to_panic_buying_after_the_Colonial_Pipeline_cyberattack_at_the_Wawa_along_Air_and_Space_Museum_Parkway_in_Oak_Hill,_Fairfax_County,_Virginia.jpg"
   },
   {
     "id": "tech-010",
@@ -97,7 +115,9 @@
       "Doctors recommend limiting children's {{screen time}} to two hours a day.",
       "Too much {{screen time}} before bed can disturb sleep."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-010.jpg",
+    "credit": "Oakknollschool · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Kindergarten_iPad.jpg"
   },
   {
     "id": "tech-011",
@@ -107,7 +127,9 @@
       "Many teenagers {{become addicted to}} social media.",
       "Some children {{become addicted to}} online games at a very young age."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-011.jpg",
+    "credit": "Andi Graf · CC0 · https://commons.wikimedia.org/wiki/File:Boysmartphone.jpg"
   },
   {
     "id": "tech-012",
@@ -117,7 +139,9 @@
       "{{Social media platforms}} have changed the way news spreads.",
       "Politicians increasingly use {{social media platforms}} to communicate directly with voters."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-012.jpg",
+    "credit": "Ashraf Siddiqui · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Bangladeshi_girls_taking_Selfie_at_Pohela_Falgun.jpg"
   },
   {
     "id": "tech-013",
@@ -127,7 +151,9 @@
       "Fake accounts are used to {{spread misinformation}} during elections.",
       "During the pandemic, some websites continued to {{spread misinformation}} about vaccines."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-013.jpg",
+    "credit": "Bobbie Johnson · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:British_tabloids_-_July_5_2011.jpg"
   },
   {
     "id": "tech-014",
@@ -137,7 +163,9 @@
       "Online communication can never fully replace {{face-to-face interaction}}.",
       "Remote workers sometimes miss the {{face-to-face interaction}} of the office."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-014.jpg",
+    "credit": "Ananian · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Two_young_people_demonstrating_a_lively_conversation.jpg"
   },
   {
     "id": "tech-015",
@@ -147,7 +175,9 @@
       "{{The widespread use of}} smartphones has changed daily life.",
       "{{The widespread use of}} bank cards has made cash far less common."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-015.jpg",
+    "credit": "Sage Ross · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Wikipedia_homepage_on_a_large_Android_phone,_2015-04-16.jpg"
   },
   {
     "id": "tech-016",
@@ -157,7 +187,9 @@
       "Many traditional jobs may {{become obsolete}} within a generation.",
       "Fax machines {{became obsolete}} with the arrival of email."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-016.jpg",
+    "credit": "Pittigrilli · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Panasonic_KX-F90.jpg"
   },
   {
     "id": "tech-017",
@@ -167,7 +199,9 @@
       "South Korea {{is at the forefront of}} robotics research.",
       "Universities should {{be at the forefront of}} research into artificial intelligence."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-017.jpg",
+    "credit": "Willy Jackson · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg"
   },
   {
     "id": "tech-018",
@@ -177,7 +211,9 @@
       "Banking apps have become far more {{user-friendly}} in recent years.",
       "Government websites should be {{user-friendly}} for elderly citizens."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-018.jpg",
+    "credit": "Santeri Viinamäki · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Instagram_app_on_smartphone_(grass_background)_(cropped).jpg"
   },
   {
     "id": "tech-019",
@@ -187,7 +223,9 @@
       "The internet is {{a double-edged sword}} for young people.",
       "Working from home can be {{a double-edged sword}}: it saves time but can be isolating."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-019.jpg",
+    "credit": "Tyssul · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Hallstatt_%27C%27_Swords_in_Wels_Museum,_Upper_Austria.jpg"
   },
   {
     "id": "tech-020",
@@ -197,7 +235,9 @@
       "Doctors are learning to {{harness the power of}} AI to detect disease.",
       "Countries with strong winds can {{harness the power of}} nature to produce clean energy."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-020.jpg",
+    "credit": "Erik Wilde · CC BY-SA 2.0 · https://commons.wikimedia.org/wiki/File:Wind_turbines_in_southern_California_2016.jpg"
   },
   {
     "id": "tech-021",
@@ -207,7 +247,9 @@
       "Basic {{computer literacy}} is now essential for almost every job.",
       "Many older workers take courses to improve their {{computer literacy}}."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-021.jpg",
+    "credit": "Girish.h · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:When_technology_meets_Community.jpg"
   },
   {
     "id": "tech-022",
@@ -217,7 +259,9 @@
       "Internet users {{are bombarded with}} advertisements every day.",
       "Children {{are bombarded with}} advertisements for unhealthy snacks."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-022.jpg",
+    "credit": "chensiyuan · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:1_times_square_night_2013.jpg"
   },
   {
     "id": "tech-023",
@@ -227,7 +271,9 @@
       "{{Information overload}} makes it difficult to concentrate.",
       "Constant notifications contribute to a feeling of {{information overload}}."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-023.jpg",
+    "credit": "Jorge Franganillo · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Information_overload1.jpg"
   },
   {
     "id": "tech-024",
@@ -237,7 +283,9 @@
       "{{An over-reliance on}} calculators may weaken pupils' mental arithmetic.",
       "{{An over-reliance on}} GPS may weaken people's sense of direction."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-024.jpg",
+    "credit": "Mc681 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Casio_calculator_JS-20WK_in_201901_002.jpg"
   },
   {
     "id": "tech-025",
@@ -247,7 +295,9 @@
       "Genetic engineering {{raises serious ethical concerns}}.",
       "The use of facial recognition by the police {{raises ethical concerns}} about privacy."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-025.jpg",
+    "credit": "Delta News Hub · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Customer_cleared_to_board_flight_(46092017161).jpg"
   },
   {
     "id": "tech-026",
@@ -257,7 +307,9 @@
       "Electric vehicles could {{revolutionise the way}} we travel.",
       "Online banking has {{revolutionised the way}} people manage their money."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-026.jpg",
+    "credit": "Hbmallin · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Brammo_Empulse_at_charging_station,_August_2012.jpg"
   },
   {
     "id": "tech-027",
@@ -267,7 +319,9 @@
       "{{Online anonymity}} encourages some people to behave aggressively.",
       "Some argue that {{online anonymity}} protects whistle-blowers and political activists."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-027.jpg",
+    "credit": "JamesHarrison · public domain · https://commons.wikimedia.org/wiki/File:London_QVS_April_12_2008_0010_Anons.jpg"
   },
   {
     "id": "tech-028",
@@ -277,7 +331,9 @@
       "Governments are struggling to regulate {{the tech giants}}.",
       "{{The tech giants}} have been accused of avoiding taxes in many countries."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-028.jpg",
+    "credit": "Austin McKinley · CC BY 3.0 · https://commons.wikimedia.org/wiki/File:Google_Campus,_Mountain_View,_CA.jpg"
   },
   {
     "id": "tech-029",
@@ -287,7 +343,9 @@
       "Children may {{be exposed to}} violent content online.",
       "Workers in some factories {{are exposed to}} dangerous chemicals."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-029.jpg",
+    "credit": "CEphoto, Uwe Aranas · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:High-Pressure-Cleaning-with-Personal-Protective-Equipment.jpg"
   },
   {
     "id": "tech-030",
@@ -297,7 +355,9 @@
       "{{The growth of e-commerce}} has forced many small shops to close.",
       "{{The growth of e-commerce}} has created thousands of jobs in delivery and warehousing."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-030.jpg",
+    "credit": "Álvaro Ibáñez · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Amazon_Espa%C3%B1a_por_dentro_(San_Fernando_de_Henares).JPG"
   },
   {
     "id": "tech-031",
@@ -307,7 +367,9 @@
       "Smartphones have become {{an integral part of}} everyday life.",
       "Teamwork is {{an integral part of}} most modern jobs."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-031.jpg",
+    "credit": "N509FZ · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:A_woman_crossing_G103_for_Huoma_Rd_at_Huoxian_Town,_Beijing_(20240412141828).jpg"
   },
   {
     "id": "tech-032",
@@ -317,7 +379,9 @@
       "Early space research {{paved the way for}} satellite navigation.",
       "The success of the first electric cars {{paved the way for}} cheaper models."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-032.jpg",
+    "credit": "Unknown author · public domain · https://commons.wikimedia.org/wiki/File:AF-asphalt-laying-machine.jpg"
   },
   {
     "id": "tech-033",
@@ -327,7 +391,9 @@
       "{{A data breach}} at the company exposed millions of customers' passwords.",
       "The hospital was fined after {{a data breach}} exposed patients' medical records."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-033.jpg",
+    "credit": "Carlos Pacheco · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Cafe_wifi_sign_in_Christchurch,_New_Zealand_(52385843342).jpg"
   },
   {
     "id": "tech-034",
@@ -337,7 +403,9 @@
       "{{The advent of}} the internet changed the publishing industry for ever.",
       "{{The advent of}} smartphones has transformed the way we take photographs."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-034.jpg",
+    "credit": "PantheraLeo1359531 · CC BY 4.0 · https://commons.wikimedia.org/wiki/File:Handyaufnahme_des_Sonnenuntergangs_als_Zeitraffer_20200909_DSC3277.jpg"
   },
   {
     "id": "tech-035",
@@ -347,7 +415,9 @@
       "Rural areas often lack {{access to high-speed internet}}.",
       "Students without {{access to high-speed internet}} were at a disadvantage during online learning."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-035.jpg",
+    "credit": "Hustvedt · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Fiber_optic_illuminated.jpg"
   },
   {
     "id": "tech-036",
@@ -357,7 +427,9 @@
       "In my view, the benefits of technology {{outweigh the drawbacks}}.",
       "For most companies, the advantages of remote working {{outweigh the drawbacks}}."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-036.jpg",
+    "credit": "Slick-o-bot · public domain · https://commons.wikimedia.org/wiki/File:USMC-100324-M-6847A-001.jpg"
   },
   {
     "id": "tech-037",
@@ -367,7 +439,9 @@
       "{{Labour-saving devices}} such as washing machines have given people more free time.",
       "Dishwashers and other {{labour-saving devices}} have reduced the time spent on housework."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-037.jpg",
+    "credit": "Piotrus · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Dishwasher_with_dishes.JPG"
   },
   {
     "id": "tech-038",
@@ -377,6 +451,8 @@
       "{{In the digital age}}, privacy is harder to protect than ever.",
       "{{In the digital age}}, many children learn to use tablets before they can read."
     ],
-    "topic": "technology"
+    "topic": "technology",
+    "pic": "pics/topic-collocations/tech-038.jpg",
+    "credit": "Bin im Garten · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:IFA_2010_Internationale_Funkausstellung_Berlin_18.JPG"
   }
 ]
